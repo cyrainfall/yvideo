@@ -106,11 +106,37 @@ def make_project(dst: Path) -> Path:
 </body></html>
 ''', encoding="utf-8")
 
+    (dst / "receipts").mkdir()
+    (dst / "receipts" / "facts.json").write_text(
+        '{"source": "selftest", "total_entries": 248}\n', encoding="utf-8")
+    (dst / "src").mkdir()
+    (dst / "src" / "lib.ts").write_text(
+        "// fixture\n// fixture\nexport const inject = ['shell', 'tools'];\n", encoding="utf-8")
+    (dst / "CONTENT.md").write_text('''# CONTENT — 自测夹具
+
+> 屏上内容的唯一载体：这里没有的字，frame HTML 里不许出现。
+
+## F1 第一帧
+
+| id | 角色 | 屏上文字 | 出处 |
+|---|---|---|---|
+| f01-01 | 标题 | 这句话在第一帧里。 | 文案 |
+| f01-02 | 数据 | 248 条配置条目 | 采集:receipts/facts.json |
+
+## F2 第二帧
+
+| id | 角色 | 屏上文字 | 出处 |
+|---|---|---|---|
+| f02-01 | 标题 | 这句话在第二帧里。 | 文案 |
+''', encoding="utf-8")
+
     for n, sent in ((1, SENT1), (2, SENT2)):
+        n_note = '<div id="f1-n">248 条配置条目</div>' if n == 1 else ""
         (dst / "compositions" / "frames" / f"frame-0{n}.html").write_text(f'''<!doctype html>
 <html><body>
 <div data-composition-id="frame-0{n}">
-<script>
+<div id="f{n}-h">{sent}</div>
+{n_note}<script>
   const tl = gsap.timeline();
   // 0.00 {sent}
   tl.to("#x", {{opacity: 1, duration: 0.4}});
@@ -238,6 +264,43 @@ def delivery_bvid(d: Path) -> None:
     edit(d / "README.md", "`BV1selftest`", "`BV1wrong`")
 
 
+def content_extra(d: Path) -> None:
+    edit(d / "compositions" / "frames" / "frame-01.html",
+         '<div id="f1-h">', '<div>清单里没有这一句。</div><div id="f1-h">')
+
+
+def content_missing(d: Path) -> None:
+    edit(d / "compositions" / "frames" / "frame-01.html",
+         '<div id="f1-n">248 条配置条目</div>', '')
+
+
+def content_stale(d: Path) -> None:
+    (d / "content-lock.json").write_text(json.dumps({
+        "ep": "fixture", "sha256": "0" * 64, "by": "自测",
+        "at": "2026-11-28T00:00:00+08:00", "frames": 2, "blocks": 3}, ensure_ascii=False),
+        encoding="utf-8")
+
+
+def content_value(d: Path) -> None:
+    edit(d / "receipts" / "facts.json", "248", "251")
+
+
+def content_code(d: Path) -> None:
+    edit(d / "compositions" / "frames" / "frame-01.html",
+         '<div id="f1-h">',
+         '<div id="f1-c">3export const inject = [\'shell\']</div><div id="f1-h">')
+    p = d / "CONTENT.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "| f01-02 | 数据 | 248 条配置条目 | 采集:receipts/facts.json |",
+        "| f01-02 | 数据 | 248 条配置条目 | 采集:receipts/facts.json |\n"
+        "| f01-03 | 代码 | 3export const inject = ['shell'] | 文件:src/lib.ts:3 |"),
+        encoding="utf-8")
+
+
+def content_absent(d: Path) -> None:
+    (d / "CONTENT.md").unlink()
+
+
 # ── 用例表 ────────────────────────────────────────────
 CASES: list[dict] = [
     {"name": "裸工程应全绿", "tool": ["tools/gate_chain.py"], "mutate": None,
@@ -272,6 +335,20 @@ CASES: list[dict] = [
      "exit": 1, "text": "bvid 不一致"},
     {"name": "交付表：整张表不见了", "tool": ["tools/delivery_table.py"],
      "mutate": delivery_no_table, "exit": 1, "text": "一行都没解析到"},
+    {"name": "内容：裸工程全绿", "tool": ["tools/content_check.py", "--strict"], "mutate": None,
+     "exit": 0, "text": "屏上内容与清单一致"},
+    {"name": "内容：屏上多一句", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": content_extra, "exit": 1, "text": "G10.extra"},
+    {"name": "内容：屏上少一块", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": content_missing, "exit": 1, "text": "G10.missing"},
+    {"name": "内容：确认后改清单", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": content_stale, "exit": 1, "text": "G9.stale"},
+    {"name": "内容：数字与出处不符", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": content_value, "exit": 1, "text": "G11.value"},
+    {"name": "内容：屏上代码与原文不符", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": content_code, "exit": 1, "text": "G11.code"},
+    {"name": "内容：没有清单就跳过", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": content_absent, "exit": 0, "text": "跳过"},
 ]
 
 # 有 --selftest 的工具：直接调它自己（规则表改坏了它会红）

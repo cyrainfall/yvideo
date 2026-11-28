@@ -51,6 +51,10 @@ G7 让错误的位置根本不出现。老工程用 `python3 ../../tools/migrate
 ```bash
 make readonly   # 读法 + 多音字 + 自检（秒级，改稿时反复跑）
 make chain      # G1–G8：旁白覆盖 / 新鲜度 / 音轨 / 帧时长 / 时间轴 / 生成物指纹
+                #        + G9–G11：屏上内容（清单 ↔ HTML / 出处回链 / 确认未作废）
+make content    # 只跑屏上内容闸门（改内容时秒级反复用）
+make content-approve  # 确认这一版屏上内容（写 content-lock.json，改稿即作废）
+make stills     # 每帧静帧（只截图不编码，十几秒）——配音之前先看这一屏
 make narrate    # 按句合成旁白（句级缓存，改一句只重配一句）
 make index      # 重建 index.html 时间轴（依赖 timing）
 make frames     # 按旁白帧数铺 frame-NN.html，并校准每帧时长
@@ -64,6 +68,10 @@ make review     # 验收包（渲染后、发布前跑；约 40s）
 make review-check  # 验收包是否还描述着当前这一版
 make delivery   # 「已交付」表 vs publish/*/result.json 全表对账
 ```
+
+**改内容的顺序**：`CONTENT.md`（屏上出现哪些字）→ `make content` → `make stills` 看图 →
+`make content-approve` → 再动 frame HTML。反过来做（先写 HTML 再想内容）是这一集最贵的返工：
+改一句话要重排版式、重设帧内锚点，配完音还要重配、重算时间轴、重分字幕。
 
 顺序由 make 的依赖图保证。跨集命令在仓库根：`make new-episode EP=08 TITLE=…` /
 `make verify-all` / `make list` / `make gc`（磁盘体检，默认只报告）。

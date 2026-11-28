@@ -10,7 +10,7 @@ MODE  ?= line
 # 仓库级共享工具：一集一工程，tools/ 只有一份（在仓库根）
 TOOLS ?= ../../tools
 
-.PHONY: help verify readonly chain narrate timing index frames captions listen asr check check-full preview render review review-check delivery
+.PHONY: help verify readonly chain narrate timing index frames captions listen asr check check-full preview render review review-check delivery content content-approve content-status stills
 
 help:
 	@echo "make verify    全部闸门：读法 + 多音字 + 链路 G1–G8 + hyperframes check"
@@ -29,6 +29,10 @@ help:
 	@echo "make review    验收包：画面/时长/字幕/波形/复听 → renders/$(EP)-review/（给人判）"
 	@echo "make review-check  验收包是否还描述着当前这一版（改稿或重渲后过期）"
 	@echo "make delivery  交付表对账全表（含「本地成片与表内时长不同」这类提示）"
+	@echo "make content   屏上内容闸门（清单 ↔ HTML，出处回链）"
+	@echo "make content-approve  确认这一版屏上内容（写 content-lock.json）"
+	@echo "make content-status   这一版确认了没有 / 确认后被改过没有"
+	@echo "make stills    每帧静帧（不渲视频），用来先看清这一屏播什么"
 	@echo ""
 	@echo "改一句文案的正确顺序：make narrate && make timing && make captions && make verify"
 
@@ -49,6 +53,24 @@ readonly:
 chain:
 	@echo "── 链路一致性（G1–G8）"
 	@python3 $(TOOLS)/gate_chain.py --strict
+	@echo "── 屏上内容（G9–G11）"
+	@python3 $(TOOLS)/content_check.py --strict
+
+## ── 屏上内容（先确认，再生成）────────────────────────────
+# 内容错得越晚发现，代价越大一个量级：改清单是一行字，改 HTML 是重排版式 + 重设锚点，
+# 配完音再改还要重配、重算时间轴、重分字幕。所以内容先锁在这里，HTML 只承载版式。
+content:
+	@python3 $(TOOLS)/content_check.py --strict
+
+content-approve:
+	@python3 $(TOOLS)/content_lock.py approve
+
+content-status:
+	@python3 $(TOOLS)/content_lock.py status
+
+# 静帧：只截图不编码，七帧十几秒。确认"这一屏长什么样"的最便宜方式。
+stills:
+	@python3 $(TOOLS)/frames_stills.py --ep $(EP)
 
 ## ── 重建链 ────────────────────────────────────────────
 narrate:

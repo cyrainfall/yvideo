@@ -123,7 +123,7 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 
 | 层 | 文件 | 能否手改 |
 |---|---|---|
-| **源** | `SCRIPT.md`、`frame.md`、`STORYBOARD.md`、`BRIEF.md`、`FACTS.md`、`compositions/frames/*.html`、`voice/读法规则.md` | ✅ 只改这里 |
+| **源** | `CONTENT.md`、`SCRIPT.md`、`frame.md`、`STORYBOARD.md`、`BRIEF.md`、`FACTS.md`、`compositions/frames/*.html`、`voice/读法规则.md` | ✅ 只改这里 |
 | **生成** | `generated/voice_takes.json`、`generated/audio_meta.json`、`generated/caption_groups.json`、`index.html`、`compositions/captions.html` | ❌ 改了必出错 |
 | **交付** | `renders/`、`renders/__EP__-review/`（验收包）、`publish/` | ❌ 只读 |
 
@@ -135,6 +135,28 @@ G6 会在 `make chain` 里校验：手改或漏跑都会红。G7 校验这些生
 入口是 `REVIEW.md`——画面（每帧 + 每个切点 + 360px 宽）、时长账（含成片实测偏差）、
 字幕语速、音轨波形、♪ 复听清单。这是**给人判**的目录，机器判不了的才是它存在的理由。
 改了文案或重渲成片之后，`make review-check` 会告诉你这个包已过期。
+
+### 屏上内容先确认，再动 HTML（G9–G11）
+
+`CONTENT.md` 逐帧列出**这一屏上会出现的每一块字**，每块带出处。它是 HTML 的上游：
+
+```bash
+make content         # 清单 ↔ HTML 双向对账 + 出处回链（G9–G11，秒级）
+make stills          # 每帧静帧（只截图不编码，十几秒）——先看清这一屏
+make content-approve # 确认这一版（写 content-lock.json）；之后再改一个字，确认即作废
+```
+
+顺序：写 `CONTENT.md` → `make content` → `make stills` 看图 → `make content-approve` → 写 HTML。
+
+- **G10**：HTML 里出现清单外的字 → 红；清单里有、屏上没有 → 红。所以 HTML 的每个字都必须
+  先在清单上被确认过——这一条替代了"记得改完 HTML 同步清单"这种靠不住的口头约定。
+- **G11**：`素材`类出处必须能回链——`采集:` 的数字要在回执文件里找得到，`文件:行` 的屏上代码
+  必须与仓库原文一致（第 N 行以屏上文字开头）。
+- **G9**：确认后改清单 → 那次确认作废，必须重新 `make content-approve`。
+
+新集不要用 `tools/content_bootstrap.py`（它是给老集反向抽清单的）；新集先写清单。
+内容错得越晚发现代价越大：改清单是一行字，改 HTML 是重排版式 + 重设锚点，
+配完音还要重配、重算时间轴、重分字幕。
 
 ### 帧内时间码注释（G8）
 
