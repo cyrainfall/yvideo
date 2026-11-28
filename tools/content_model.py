@@ -516,6 +516,7 @@ def check(doc: Doc, proj: Path | None = None) -> list[Issue]:
         if html is None:
             continue
         got = blocks_from_html(html)
+        shown = display_blocks_from_html(html)   # 报错里给人看原样的全角标点
         want = [(r, r.key) for r in fr.rows if r.key]
 
         pool: dict[str, int] = {}
@@ -540,8 +541,9 @@ def check(doc: Doc, proj: Path | None = None) -> list[Issue]:
         for i, t in left_html:
             near = _near(t, [r.key for r in left_md])
             hint = f"\n      清单里最像的是：{near}" if near else ""
+            raw = shown[i] if i < len(shown) else t
             issues.append(Issue("err", "G10.extra",
-                                f"F{n} 屏上有、清单没有：「{t[:40]}」——先加到清单里确认，再上屏{hint}"))
+                                f"F{n} 屏上有、清单没有：「{raw[:40]}」——先加到清单里确认，再上屏{hint}"))
     return issues
 
 
