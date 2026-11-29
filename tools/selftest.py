@@ -256,6 +256,10 @@ def poly_hard(d: Path) -> None:
     edit(d / "SCRIPT.md", SENT1, "重载这个插件。")
 
 
+def poly_mei(d: Path) -> None:
+    edit(d / "SCRIPT.md", SENT1, "这个是逻辑上没收尾。")
+
+
 def poly_listen(d: Path) -> None:
     edit(d / "SCRIPT.md", SENT1, "这条接缝很细。")
 
@@ -379,6 +383,8 @@ CASES: list[dict] = [
      "exit": 0, "text": "已记账"},
     {"name": "多音字：需改写", "tool": ["tools/polyphone_check.py", "--strict"], "mutate": poly_hard,
      "exit": 1, "text": "需改写"},
+    {"name": "多音字：没／没收", "tool": ["tools/polyphone_check.py", "--strict"],
+     "mutate": poly_mei, "exit": 1, "text": "需改写"},
     {"name": "多音字：复听档不阻断", "tool": ["tools/polyphone_check.py", "--strict"],
      "mutate": poly_listen, "exit": 0, "text": "复听"},
     {"name": "交付表：已发布没列", "tool": ["tools/delivery_table.py"], "mutate": delivery_missing,

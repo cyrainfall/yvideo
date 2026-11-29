@@ -29,8 +29,26 @@ ROOT = Path.cwd()
 if not (ROOT / "hyperframes.json").exists():
     raise SystemExit(f"✗ 请在某一集的工程目录里运行（{ROOT} 下没有 hyperframes.json）")
 
-README = ROOT / "README.md"
 SECTION_RE = re.compile(r"^##\s+已交付\s*$")
+
+
+def find_readme() -> Path:
+    """交付表只有一个家：工程自己的 README，没有就回落到系列（dsh-anatomy）的。
+
+    单集工程不重复维护一张表——EP11/EP12 发布后这里的对账之所以一直没红，
+    只是因为那时还没人在**工程目录**里跑过它。
+    """
+    own = ROOT / "README.md"
+    if own.is_file() and SECTION_RE.search(own.read_text(encoding="utf-8", errors="ignore")):
+        return own
+    series = ROOT.parent / "dsh-anatomy" / "README.md"
+    if series.is_file():
+        return series
+    return own
+
+
+README = find_readme()
+DOCBASE = README.parent if README.exists() else ROOT   # 表里的相对路径按「表所在目录」解析
 EP_RE = re.compile(r"ep(\d+)", re.I)   # 表里写 EP07，目录是小写 ep07
 TIME_RE = re.compile(r"^(?:(\d+):)?(\d+(?:\.\d+)?)$")
 TICK = re.compile(r"`([^`]+)`")
@@ -115,10 +133,10 @@ def audit() -> tuple[list[str], list[str], dict[int, dict], dict[int, dict]]:
         if row["bvid"] != data["bvid"]:
             errors.append(f"EP{ep:02d} bvid 不一致：表里 {row['bvid'] or '（空）'} vs "
                           f"publish/ep{ep:02d}/result.json 的 {data['bvid']}")
-        if row["render"] and not (ROOT / row["render"]).exists():
+        if row["render"] and not (DOCBASE / row["render"]).exists():
             errors.append(f"EP{ep:02d} 表里写的成片不见了：{row['render']}"
                           f"（重渲过？还是文件被移走？）")
-        if row["archive"] and not (ROOT / row["archive"]).exists():
+        if row["archive"] and not (DOCBASE / row["archive"]).exists():
             errors.append(f"EP{ep:02d} 表里写的归档目录不存在：{row['archive']}")
         want = parse_time(row["duration"])
         reported = data.get("duration_reported")
@@ -128,7 +146,7 @@ def audit() -> tuple[list[str], list[str], dict[int, dict], dict[int, dict]]:
                 errors.append(f"EP{ep:02d} 时长与平台报的不一致：表 {row['duration']}"
                               f"（{want:.1f}s） vs 平台 {reported}s")
         if row["render"]:
-            local = ffprobe(ROOT / row["render"])
+            local = ffprobe(DOCBASE / row["render"])
             if local is not None and want is not None and abs(local - want) > 0.5:
                 notes.append(f"EP{ep:02d} 本地成片 {local:.1f}s ≠ 表内 {row['duration']}"
                              f"（{want:.1f}s）：本地这一版可能重渲过，表写的是发布那一版")
@@ -137,7 +155,7 @@ def audit() -> tuple[list[str], list[str], dict[int, dict], dict[int, dict]]:
         if ep not in pub:
             notes.append(f"EP{ep:02d} 在表里但没有 publish/ep{ep:02d}/result.json："
                          f"发布回执丢了，或这集没真发过")
-        if row["render"] and not (ROOT / row["render"]).exists() and ep not in pub:
+        if row["render"] and not (DOCBASE / row["render"]).exists() and ep not in pub:
             errors.append(f"EP{ep:02d} 表里的成片不存在：{row['render']}")
 
     return errors, notes, rows, pub
@@ -170,7 +188,7 @@ def main() -> int:
         print(f"  表里 {len(rows)} 行，发布回执 {len(pub)} 份")
         for ep, row in sorted(rows.items()):
             flag = "✓" if ep in pub and row["bvid"] == pub[ep]["bvid"] else "·"
-            local = ffprobe(ROOT / row["render"]) if row["render"] else None
+            local = ffprobe(DOCBASE / row["render"]) if row["render"] else None
             local_s = f"{local:6.1f}s" if local is not None else "   —   "
             print(f"  {flag} EP{ep:02d}  {row['duration']:>7}  本地 {local_s}  "
                   f"{row['bvid'] or '（无 bvid）'}")

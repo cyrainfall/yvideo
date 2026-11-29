@@ -71,7 +71,8 @@ def do_approve(proj: Path, by: str, note: str, yes: bool) -> int:
     md = proj / "CONTENT.md"
     doc = cm.read(md)
     issues, _ = cm.report(doc, proj)
-    errs = [i for i in issues if i.level == "err"]
+    # G9 是「确认已作废」——它正是 approve 要解决的那件事，不能反过来阻断重新确认。
+    errs = [i for i in issues if i.level == "err" and not i.code.startswith("G9.")]
     if errs:
         print(f"✗ 有 {len(errs)} 条不一致，不能确认。先修：")
         for i in errs[:20]:
