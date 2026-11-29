@@ -1,0 +1,30 @@
+{
+  "bvid": "BV1xa1jzsEzk",
+  "aid": 117698444921634,
+  "url": "https://www.bilibili.com/video/BV1xa1jzsEzk",
+  "tid": 231,
+  "human_type2": 1012,
+  "declaration_id": 1,
+  "cover": "https://archive.biliimg.com/bfs/archive/b36176b1e10177ad750b8dbf76b5a8cd16274855.png",
+  "upload_filename": "n261129tx1inbp1hjvflz9k3fanmvfft",
+  "cid": 44018634682,
+  "submitted_at": "2026-11-29T15:05:00+08:00",
+  "state_after_submit": "审核中",
+  "duration_reported": 246,
+  "tags": [
+    "DeepSeek",
+    "DeepSeek Harness",
+    "源码解析",
+    "TypeScript",
+    "插件系统",
+    "架构设计",
+    "Cordis",
+    "热重载",
+    "程序员",
+    "知识分享"
+  ],
+  "title": "拆开 DSH EP09：可逆的世界｜热替换凭什么不漏，三轮重挂不多出一份回调",
+  "video_bytes": 32628687,
+  "checked_at": "2026-11-29T15:06+08:00",
+  "state_checked": "审核中"
+}

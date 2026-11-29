@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-05 · 三轮对照</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f5{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f5 *{box-sizing:border-box;margin:0;padding:0}
+        #f5 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f5 .plane{position:absolute;inset:0}
+
+        #f5 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f5 .chrome .r{color:var(--muted)}
+        #f5 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f5 .h{position:absolute;left:6cqw;top:14.0%;font-weight:800;font-size:4.2cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+        #f5 .sub{position:absolute;left:6cqw;top:24.4%;font-size:1.5cqw;font-weight:400;color:var(--muted);white-space:nowrap}
+
+        /* 账本两行：A 裸 timer（泄漏）/ B ctx.effect（干净） */
+        #f5 .lane{position:absolute;left:6cqw;right:6cqw;height:1px;background:var(--line)}
+        #f5 .lane-a{top:47.6%}
+        #f5 .lane-b{top:63.4%}
+        #f5 .tag{position:absolute;font-family:'JB',monospace;font-size:1.6cqw;color:var(--muted);white-space:nowrap}
+        #f5 .tag-a{left:6cqw;top:42.8%}
+        #f5 .tag-b{left:6cqw;top:58.6%}
+        #f5 .num{position:absolute;right:6cqw;font-family:'JB',monospace;font-size:2.6cqw;color:var(--text);white-space:nowrap}
+        #f5 .num-a{top:41.2%}
+        #f5 .num-b{top:57.0%}
+        #f5 .num .a2,#f5 .num .a3,#f5 .num .s2,#f5 .num .s3{opacity:0}
+        #f5 .num em{font-style:normal;color:var(--accent)}
+
+        #f5 .say{position:absolute;left:6cqw;top:69.6%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f5 .say b{font-weight:400;color:var(--paper)}
+
+        #f5 .pend{position:absolute;left:6cqw;top:75.4%;font-family:'JB',monospace;font-size:1.8cqw;
+          color:var(--text);white-space:nowrap}
+        #f5 .pend em{font-style:normal;color:var(--accent)}
+        #f5 .pendnote{position:absolute;left:6cqw;top:81.0%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+
+        #f5 .cite{position:absolute;right:6cqw;top:81.0%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f5 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f5" data-composition-id="frame-05" data-width="1920" data-height="1080" data-duration="37.043">
+        <div id="f5-clip" class="clip" data-start="0" data-duration="37.043" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f5-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.09</span><span class="r">05 — 10</span></div>
+            <div class="rule" id="f5-rule"></div>
+
+            <div class="h" id="f5-h">三轮对照</div>
+            <div class="sub" id="f5-sub">同一插件，两种写法，各 restart 三轮</div>
+
+            <div class="lane lane-a" id="f5-laneA"></div>
+            <div class="tag tag-a" id="f5-tagA">A 裸 timer</div>
+            <div class="num num-a" id="f5-numA">1<span class="a2"> → 2</span><span class="a3"> → 3</span></div>
+
+            <div class="lane lane-b" id="f5-laneB"></div>
+            <div class="tag tag-b" id="f5-tagB">B ctx.effect</div>
+            <div class="num num-b" id="f5-numB"><em>1</em><span class="s2"> → 1</span><span class="s3"> → 1</span></div>
+
+            <div class="say" id="f5-say">每轮重挂前，<b>归还单先兑现</b>，旧实例拆得干干净净</div>
+
+            <div class="pend" id="f5-pend">fiber state: <em>PENDING</em></div>
+            <div class="pendnote" id="f5-pendnote">从头到尾，没有一声报错</div>
+
+            <div class="cite" id="f5-cite">demo/receipts-s2/E03-lifecycle/leak-probe.txt</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f5");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 现场跑一遍。
+          tl.fromTo(q("#f5-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f5-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 1.10 同一个插件，两种写法，各重挂三轮。
+          tl.fromTo(q("#f5-sub"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .45, ease: P }, 1.25);
+
+          // 5.33 第一种：apply 里直接起一个裸定时器，谁也不告诉。
+          tl.fromTo(q("#f5-laneA"), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: P }, 5.5);
+          tl.fromTo(q("#f5-tagA"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .45, ease: P }, 5.7);
+          tl.fromTo(q("#f5-numA"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 6.0);
+
+          // 10.19 第一轮过后两份回调，第二轮三份；三次采样，一、二、三，旧实例一个都没拆掉。
+          tl.to(q("#f5-numA .a2"), { opacity: 1, duration: .4, ease: P }, 11.6);
+          tl.to(q("#f5-numA .a3"), { opacity: 1, duration: .4, ease: P }, 14.6);
+          tl.to(q("#f5-numA"), { color: "#E9E4D8", duration: .5, ease: P }, 16.4);
+
+          // 19.45 第二种：用 effect 登记，交出归还单。
+          tl.fromTo(q("#f5-laneB"), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: P }, 19.6);
+          tl.fromTo(q("#f5-tagB"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .45, ease: P }, 19.8);
+          tl.fromTo(q("#f5-numB"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 20.1);
+
+          // 23.53 同样三轮，采样始终是一。
+          tl.to(q("#f5-numB .s2"), { opacity: 1, duration: .4, ease: P }, 24.4);
+          tl.to(q("#f5-numB .s3"), { opacity: 1, duration: .4, ease: P }, 27.4);
+
+          // 26.01 每次重挂之前，归还单先兑现，旧实例拆得干干净净。
+          tl.fromTo(q("#f5-say"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 26.2);
+
+          // 31.61 缺依赖的那个呢？
+          // 32.94 状态就是 pending，从头到尾没有一声报错。
+          tl.fromTo(q("#f5-pend"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 33.0);
+          tl.fromTo(q("#f5-pendnote"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 33.9);
+          tl.fromTo(q("#f5-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 34.0);
+
+          tl.fromTo(q("#f5-prog"), { scaleX: 0 }, { scaleX: 1, duration: 37.043, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

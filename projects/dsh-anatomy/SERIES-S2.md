@@ -36,11 +36,16 @@
 **发布**：`BV1mC1VzJEBt`（2026-11-29 13:30 投稿 · aid 117698075822966）· 分区 科技/计算机技术 · 声明 含AI生成内容 · 标签 10 个 · 回执 `publish/ep08/result.json`。
 **留的钩子**：事件挂上了，插件挂错了会怎样？→ 生命周期（EP09）。
 
-## EP09 可逆的世界：热重载凭什么不漏 ⬜
+## EP09 可逆的世界：热重载凭什么不漏 ✅
 
-**问题**：改一行配置就重挂载，凭什么不多出一份回调？
-**答案链**：effect 带回 disposer、逆序清理 → `inject` 不满足停 PENDING → Config 双重身份与三态 → `.volatile()` → HMR = 卸载旧实例再加载；裸 timer 不进 `ctx.effect()` 就一轮多一份回调。
-**现场演示**：同一插件两个版本，裸 timer 版三轮 1→2→3，effect 版 1→1→1。
+**问题**：改一条配置就重挂载，凭什么不多出一份回调？
+**答案链**：一切注册都是 effect（连 `ctx.on` 都是，`events.ts:269`）、带回 disposer、逆序回卷（`fiber.ts:459`）；异步归还单并发，顺序依赖并进同一张单 → `inject` 缺失静默停 PENDING（`dsh-tools` 自己 inject `systemPrompt`，缺一个下游全停）→ Config 双面人（interface + schema，普通对象不行）与三态（`rawConfig` 原文 / `effectiveConfig` 卸载后仍可读、判活看 state / `resolveConfig` 试算不落账）→ `.volatile()` 换电池不停机，读值只在本操作内有效 → HMR = 删旧插件 → 等归还单兑现完 → 装新代码，失败回滚（`hmr/src/index.ts:711-719`）。
+**证据**：`projects/ep09-生命周期/FACTS.md`（已回仓库核 file:line，含 HMR 行号勘误 711/712）；ch16/ch19/ch22/ch24 索引。
+**现场演示**：`demo/receipts-s2/E03-lifecycle/leak-probe.txt`——同一插件两种写法各重挂三轮：裸 timer 采样 1 → 2 → 3（旧实例全活），effect 版 1 → 1 → 1；缺依赖的 `fiber state: PENDING` 全程无报错。
+**成片**：`projects/ep09-生命周期/renders/ep09.mp4`（4:06.1，10 帧 / 55 句）· 工作区归档 `episodes/ep09/`（含 `NOTE.md`）· 封面 `publish/cover.png`（鲸鱼娘，母题「插件与装配」）。
+**发布**：`BV1xa1jzsEzk`（2026-11-29 15:05 投稿 · aid 117698444921634）· 分区 科技/计算机技术 · 声明 含AI生成内容 · 标签 10 个 · 回执 `publish/result.json`。
+**新增闸门**：`make narrate` 前置 `script-gate`（§7.3 脚本定稿人签）——本集首发跳过了人审，纠正记录见 `doc/corrections.md` 2026-11-29。
+**留的钩子**：语法讲完了。现在把镜头转向干活的——一个 agent 怎么变成一队 agent。→ 编排栈（EP10）。
 
 ## EP10 一台机器的五个刻度：多智能体怎么编 ⬜
 

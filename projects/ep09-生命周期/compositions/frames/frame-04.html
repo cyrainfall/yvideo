@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-04 · 等着，不是坏了</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f4{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f4 *{box-sizing:border-box;margin:0;padding:0}
+        #f4 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f4 .plane{position:absolute;inset:0}
+
+        #f4 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f4 .chrome .r{color:var(--muted)}
+        #f4 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f4 .h{position:absolute;left:6cqw;top:15.4%;font-weight:800;font-size:4.6cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+        #f4 .vsplit{position:absolute;left:50cqw;top:36.0%;bottom:26.0%;width:1px;background:var(--line)}
+
+        /* 左：状态机三节点，PENDING 大字当班 */
+        #f4 .st{position:absolute;top:40.0%;font-family:'JB',monospace;font-size:2.4cqw;color:var(--text);
+          white-space:nowrap;display:inline-block}
+        #f4 .st-p{left:6cqw;color:var(--accent)}
+        #f4 .st-l{left:22cqw;color:var(--faint)}
+        #f4 .st-a{left:37cqw;color:var(--faint)}
+        #f4 .stbox{position:absolute;top:38.2%;left:6cqw;width:12.4cqw;height:6.0cqh;border:1px solid var(--line2)}
+        #f4 .stdash{position:absolute;top:38.2%;left:21cqw;width:12.4cqw;height:6.0cqh;border:1px dashed var(--line)}
+        #f4 .stdash.a{left:36cqw}
+        #f4 .say1{position:absolute;left:6cqw;top:57.4%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f4 .say2{position:absolute;left:6cqw;top:63.0%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f4 .say b{font-weight:400;color:var(--paper)}
+
+        /* 右：连锁 systemPrompt → dsh-tools → agent-loop */
+        #f4 .chain{position:absolute;left:56cqw;top:40.0%;font-family:'JB',monospace;font-size:1.9cqw;
+          color:var(--text);white-space:nowrap}
+        #f4 .chain .arrow{color:var(--faint)}
+        #f4 .cchain{position:absolute;left:56cqw;top:53.2%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f4 .ccode{position:absolute;left:56cqw;top:58.6%;font-family:'JB',monospace;font-size:1.6cqw;
+          color:var(--text);white-space:nowrap}
+        #f4 .cnote{position:absolute;left:56cqw;top:47.2%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f4 .csay{position:absolute;left:56cqw;top:65.4%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f4 .csay b{font-weight:400;color:var(--paper)}
+
+        #f4 .cite{position:absolute;left:6cqw;top:81.2%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f4 .cite2{position:absolute;left:6cqw;top:85.2%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f4 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f4" data-composition-id="frame-04" data-width="1920" data-height="1080" data-duration="27.751">
+        <div id="f4-clip" class="clip" data-start="0" data-duration="27.751" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f4-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.09</span><span class="r">04 — 10</span></div>
+            <div class="rule" id="f4-rule"></div>
+
+            <div class="h" id="f4-h">等着，不是坏了</div>
+            <div class="vsplit" id="f4-vsplit"></div>
+
+            <div class="stbox" id="f4-stbox"></div>
+            <div class="stdash" id="f4-stbox2"></div>
+            <div class="stdash a" id="f4-stbox3"></div>
+            <div class="st st-p" id="f4-stp">PENDING</div>
+            <div id="f4-later"><span class="st st-l">LOADING</span><span class="st st-a">ACTIVE</span></div>
+
+            <div class="say1 say" id="f4-say1">不报错，不退出，apply 从不运行</div>
+            <div class="say2 say" id="f4-say2">它在等——<b>提供方可能稍后才挂上</b></div>
+
+            <div class="cnote" id="f4-cnote">dsh-tools 自己的硬依赖</div>
+            <div class="chain" id="f4-chain"><span class="n1">systemPrompt</span><span class="arrow"> → </span><span class="n2">dsh-tools</span><span class="arrow"> → </span><span class="n3">agent-loop</span></div>
+            <div class="ccode" id="f4-ccode">static inject = ['systemPrompt']</div>
+            <div class="cchain" id="f4-cchain">缺一个，工具停摆，下游六个全停</div>
+            <div class="csay" id="f4-csay">全程一声不吭，所以 pending 最容易背锅</div>
+
+            <div class="cite" id="f4-cite">packages/core/tools/src/index.ts:100</div>
+            <div class="cite2" id="f4-cite2">packages/core/agent-loop/src/index.ts:291</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f4");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 硬依赖写进 inject，缺了提供方，插件就停在 pending。
+          tl.fromTo(q("#f4-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f4-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+          tl.fromTo(q("#f4-vsplit"), { scaleY: 0 }, { scaleY: 1, duration: .5, ease: P }, .5);
+          tl.fromTo(q("#f4-stbox"), { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: .45, ease: P }, .8);
+          tl.fromTo(q("#f4-stp"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, .95);
+
+          // 5.58 不报错，不退出，apply 一条都不会跑。
+          tl.fromTo(q("#f4-say1"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 5.7);
+
+          // 10.04 它在等——提供方可能稍后才挂上。
+          tl.fromTo(q("#f4-say2"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 10.2);
+          tl.fromTo(q("#f4-stbox2"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 11.0);
+          tl.fromTo(q("#f4-stbox3"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 11.3);
+          tl.fromTo(q("#f4-later"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 11.2);
+
+          // 12.87 这台机器里有现成的连锁：工具包，自己依赖系统提示词。
+          tl.fromTo(q("#f4-cnote"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 13.1);
+          tl.fromTo(q("#f4-chain"), { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: .55, ease: P }, 13.5);
+          tl.fromTo(q("#f4-ccode"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 15.6);
+
+          // 18.24 缺一个，工具停摆，下游六个依赖全跟着停。
+          tl.fromTo(q("#f4-cchain"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 18.4);
+          tl.to(q("#f4-chain"), { opacity: .38, duration: .6, ease: P }, 19.6);
+
+          // 23.16 全程一声不吭，所以 pending 最容易背锅。
+          tl.fromTo(q("#f4-csay"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 23.3);
+          tl.fromTo(q("#f4-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 24.6);
+          tl.fromTo(q("#f4-cite2"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 24.9);
+
+          tl.fromTo(q("#f4-prog"), { scaleX: 0 }, { scaleX: 1, duration: 27.751, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

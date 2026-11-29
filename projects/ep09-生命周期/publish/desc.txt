@@ -1,0 +1,33 @@
+拆开 DSH · 第二季第三集。EP08 说插件靠事件名说话，这一集接住那个钩子：它们卸载的时候，留下的东西谁收走？
+
+这一集只回答一个问题：改一条配置就重挂载，凭什么不多出一份回调？
+
+· 可逆的世界：插件加载期间建立的一切注册都叫 effect，每一份带回一张归还单（disposer）。连事件监听器都是——ctx.on 内部就是 fiber.effect。卸载时逆序回卷，作者一条清理代码都不用写。
+· 逆序有坑：多张异步归还单是并发跑的，几步拆除有先后依赖，就并进同一张单里依次等待。
+· 缺依赖不是坏了：inject 缺失就静默停在 PENDING，apply 一条都不会跑、没有一声报错。dsh-tools 自己 inject systemPrompt，缺一个整条工具线全停。
+· 配置是双面人：同一个名字导出两次——类型给编译器、校验表给加载器；普通对象冒充它校验形同虚设。三种读法：rawConfig 原文 / effectiveConfig（卸载后仍可读，判活看 state）/ resolveConfig 试算不落账。
+· volatile 换电池不停机：值变只更新引用，读到的值只在本操作内有效。
+· 热替换没有魔法：删旧插件 → 等所有归还单兑现完 → 才加载新代码；失败就回滚。反讽：HMR 自己也 inject timer，缺了它自己停在 PENDING。
+· 现场对照：同一插件两种写法各重挂三轮——裸 timer 采样 1→2→3（旧实例全活着），effect 版 1→1→1（每轮 disposer 先兑现）；缺依赖的 fiber state: PENDING，全程无报错。
+
+屏幕上的出处（HEAD d98f5d6851）：
+vendor/cordis/src/fiber.ts:177-184 / :459 / :669-702
+vendor/cordis/src/events.ts:269-273
+packages/core/tools/src/index.ts:100
+packages/core/agent-loop/src/index.ts:291
+packages/llm/llm-deepseek-api-key/src/config.ts:18-26 / :25,44
+packages/boot/hmr/src/index.ts:212,711-719
+
+时间轴
+00:00 改一条，拆一遍
+00:19 领资源，签归还单
+00:43 正着建，倒着拆
+01:02 等着，不是坏了
+01:30 三轮对照
+02:07 一份配置，两个身份
+02:30 三种读法
+02:54 换电池，不停机
+03:16 热替换没有魔法
+03:42 带走什么
+
+封面角色：DeepSeek 鲸鱼娘；原型上善无形「溟月」、女仆装二创 ZipZipPipe，CC BY-NC-SA 4.0。

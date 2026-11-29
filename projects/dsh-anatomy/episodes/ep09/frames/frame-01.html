@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-01 · 改一条，拆一遍</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f1{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f1 *{box-sizing:border-box;margin:0;padding:0}
+        #f1 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f1 .plane{position:absolute;inset:0}
+
+        #f1 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f1 .chrome .r{color:var(--muted)}
+        #f1 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f1 .h{position:absolute;left:6cqw;top:15.4%;font-weight:800;font-size:4.6cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+        #f1 .sub{position:absolute;left:6cqw;top:27.2%;font-size:1.6cqw;font-weight:400;color:var(--muted);white-space:nowrap}
+
+        /* 一条发丝线代表整棵插件树；一枚节点被改配置命中 */
+        #f1 .wire{position:absolute;left:6cqw;right:6cqw;top:52.6%;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f1 .node{position:absolute;left:61cqw;top:51.2%;width:.55cqw;height:.55cqw;background:var(--paper);transform:translate(-50%,0)}
+        #f1 .hit{position:absolute;left:61cqw;top:40.8%;transform:translateX(-50%);
+          font-family:'JB',monospace;font-size:1.85cqw;color:var(--accent);white-space:nowrap}
+        #f1 .hit-wire{position:absolute;left:61cqw;top:44.6%;width:1px;height:6.2cqh;background:var(--accent);
+          transform:translateX(-50%);transform-origin:50% 0}
+
+        #f1 .say{position:absolute;left:6cqw;top:62.0%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f1 .say b{font-weight:400;color:var(--paper)}
+
+        #f1 .tick{position:absolute;left:61cqw;top:66.4%;transform:translateX(-50%);
+          font-family:'JB',monospace;font-size:1.9cqw;color:var(--text);white-space:nowrap}
+        #f1 .tick-note{position:absolute;left:61cqw;top:72.8%;transform:translateX(-50%);
+          font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+
+        #f1 .cite{position:absolute;left:6cqw;top:81.2%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f1 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f1" data-composition-id="frame-01" data-width="1920" data-height="1080" data-duration="18.599">
+        <div id="f1-clip" class="clip" data-start="0" data-duration="18.599" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f1-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.09</span><span class="r">01 — 10</span></div>
+            <div class="rule" id="f1-rule"></div>
+
+            <div class="h" id="f1-h">改一条，拆一遍</div>
+            <div class="sub" id="f1-sub">热替换凭什么不漏</div>
+
+            <div class="wire" id="f1-wire"></div>
+            <div class="node" id="f1-node"></div>
+            <div class="hit-wire" id="f1-hitwire"></div>
+            <div class="hit" id="f1-hit">改一条配置 → 整棵插件树重新挂载</div>
+
+            <div class="say" id="f1-say">挂上去不难，<b>难的是拆</b></div>
+            <div class="say" style="top:66.0%" id="f1-leak">拆不干净：每改一次，多漏一份</div>
+
+            <div class="tick" id="f1-tick">setInterval</div>
+            <div class="tick-note" id="f1-ticknote">一个裸定时器，重挂三轮，三份回调在同时跑</div>
+
+            <div class="cite" id="f1-cite">vendor/cordis/src/fiber.ts:177-184</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f1");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 改一条配置，整棵插件树可能重新挂载。
+          tl.fromTo(q("#f1-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f1-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+          tl.fromTo(q("#f1-wire"), { scaleX: 0 }, { scaleX: 1, duration: .65, ease: P }, .35);
+          tl.fromTo(q("#f1-hitwire"), { scaleY: 0 }, { scaleY: 1, duration: .4, ease: P }, .8);
+          tl.fromTo(q("#f1-node"), { opacity: 0 }, { opacity: 1, duration: .3, ease: P }, .95);
+          tl.fromTo(q("#f1-hit"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 1.0);
+
+          // 3.60 挂上去不难，难的是拆：拆不干净，每改一次就多漏一份。
+          tl.fromTo(q("#f1-sub"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .45, ease: P }, .6);
+          tl.fromTo(q("#f1-say"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 3.6);
+          tl.fromTo(q("#f1-leak"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 5.9);
+
+          // 8.81 一个裸定时器，重挂三轮，就是三份回调在同时跑。
+          tl.fromTo(q("#f1-tick"), { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: .5, ease: P }, 8.81);
+          tl.fromTo(q("#f1-ticknote"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 9.6);
+
+          // 14.59 这一集，看这台机器怎么把「拆」做成制度。
+          tl.fromTo(q("#f1-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 14.7);
+
+          tl.fromTo(q("#f1-prog"), { scaleX: 0 }, { scaleX: 1, duration: 18.599, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-01"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

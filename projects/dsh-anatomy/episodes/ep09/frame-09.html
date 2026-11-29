@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-09 · 热替换没有魔法</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f9{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f9 *{box-sizing:border-box;margin:0;padding:0}
+        #f9 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f9 .plane{position:absolute;inset:0}
+
+        #f9 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f9 .chrome .r{color:var(--muted)}
+        #f9 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f9 .h{position:absolute;left:6cqw;top:15.4%;font-weight:800;font-size:4.6cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+        #f9 .sub{position:absolute;left:6cqw;top:27.2%;font-size:1.6cqw;font-weight:400;color:var(--muted);white-space:nowrap}
+
+        /* 三步流程，纵向 */
+        #f9 .step{position:absolute;left:34cqw;font-family:'JB',monospace;font-size:1.8cqw;color:var(--text);white-space:nowrap}
+        #f9 .s1{top:41.8%}
+        #f9 .s2{top:49.0%}
+        #f9 .s3{top:56.2%;color:var(--accent)}
+        #f9 .stepno{position:absolute;left:20cqw;font-size:1.5cqw;color:var(--faint);white-space:nowrap}
+        #f9 .n1{top:42.4%}
+        #f9 .n2{top:49.6%}
+        #f9 .n3{top:56.8%}
+        #f9 .arrow{position:absolute;left:38.6cqw;width:1px;height:3.4cqh;background:var(--line2)}
+        #f9 .a1{top:45.4%}
+        #f9 .a2{top:52.6%}
+
+        #f9 .rollback{position:absolute;right:6cqw;top:72.0%;font-size:1.5cqw;color:var(--muted);white-space:nowrap;text-align:right}
+        #f9 .rollback b{font-weight:400;color:var(--paper)}
+
+        #f9 .irony{position:absolute;left:6cqw;top:66.0%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f9 .irony b{font-weight:400;color:var(--paper)}
+
+        #f9 .cite{position:absolute;left:6cqw;top:81.2%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f9 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f9" data-composition-id="frame-09" data-width="1920" data-height="1080" data-duration="25.949">
+        <div id="f9-clip" class="clip" data-start="0" data-duration="25.949" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f9-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.09</span><span class="r">09 — 10</span></div>
+            <div class="rule" id="f9-rule"></div>
+
+            <div class="h" id="f9-h">热替换没有魔法</div>
+            <div class="sub" id="f9-sub">HMR</div>
+
+            <div class="stepno n1" id="f9-n1">1 删掉旧插件</div>
+            <div class="step s1" id="f9-s1">this.ctx.registry.delete(plugin)</div>
+            <div class="arrow a1" id="f9-a1"></div>
+            <div class="stepno n2" id="f9-n2">2 等所有归还单兑现完</div>
+            <div class="step s2" id="f9-s2">await Promise.all(fibers.map(({ fiber }) ...</div>
+            <div class="arrow a2" id="f9-a2"></div>
+            <div class="stepno n3" id="f9-n3">3 才加载新代码</div>
+            <div class="step s3" id="f9-s3">await reload(replacement, fibers, replacements, activated)</div>
+
+            <div class="rollback" id="f9-rb">失败 → <b>回滚</b>，把旧插件重新挂回去</div>
+
+            <div class="irony" id="f9-irony">HMR 自己 inject timer —— <b>缺了它，自己停 PENDING</b></div>
+
+            <div class="cite" id="f9-cite">packages/boot/hmr/src/index.ts:212,711-719</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f9");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 回到开头的问题：热替换凭什么不漏？
+          tl.fromTo(q("#f9-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f9-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+          tl.fromTo(q("#f9-sub"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, .55);
+
+          // 3.33 因为它没有魔法。
+          // 4.66 看代码只有三步：删掉旧插件；等所有归还单兑现完；才加载新代码。
+          tl.fromTo(q("#f9-n1"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .4, ease: P }, 4.9);
+          tl.fromTo(q("#f9-s1"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 5.2);
+          tl.fromTo(q("#f9-a1"), { scaleY: 0 }, { scaleY: 1, duration: .3, ease: P }, 6.4);
+          tl.fromTo(q("#f9-n2"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .4, ease: P }, 6.8);
+          tl.fromTo(q("#f9-s2"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 7.1);
+          tl.fromTo(q("#f9-a2"), { scaleY: 0 }, { scaleY: 1, duration: .3, ease: P }, 8.3);
+          tl.fromTo(q("#f9-n3"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .4, ease: P }, 8.7);
+          tl.fromTo(q("#f9-s3"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 9.0);
+
+          // 11.85 失败就回滚，把旧插件重新挂回去。
+          tl.fromTo(q("#f9-rb"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 12.0);
+
+          // 15.55 有个反讽：热替换插件自己，也依赖一个定时器服务。
+          tl.fromTo(q("#f9-irony"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .5, ease: P }, 15.7);
+
+          // 21.16 缺了它，热替换自己停在 pending，同样一声不吭。
+          tl.to(q("#f9-irony b"), { color: "#4D6BFE", duration: .45, ease: P }, 21.6);
+          tl.fromTo(q("#f9-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 22.9);
+
+          tl.fromTo(q("#f9-prog"), { scaleX: 0 }, { scaleX: 1, duration: 25.949, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-09"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

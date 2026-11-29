@@ -1,0 +1,73 @@
+
+=== 对照 A：裸 timer（不经 ctx.effect） ===
+  [apply] 实例 A-1 开始运行（裸 timer，没人管它）
+    tick ← A-1
+    tick ← A-1
+  [第 1 次采样] 窗口内 tick 的实例：[A-1]
+  [重挂载] restart：先卸载旧实例，再按当前配置加载
+  [apply] 实例 A-2 开始运行（裸 timer，没人管它）
+    tick ← A-1
+    tick ← A-2
+    tick ← A-1
+    tick ← A-2
+  [第 2 次采样] 窗口内 tick 的实例：[A-1, A-2]
+  [重挂载] restart：先卸载旧实例，再按当前配置加载
+  [apply] 实例 A-3 开始运行（裸 timer，没人管它）
+    tick ← A-1
+    tick ← A-2
+    tick ← A-3
+    tick ← A-1
+    tick ← A-2
+    tick ← A-3
+  [第 3 次采样] 窗口内 tick 的实例：[A-1, A-2, A-3]
+  [汇总] 三次采样的活跃回调数：1 → 2 → 3
+
+=== 对照 B：ctx.effect 交出 disposer ===
+  [apply] 实例 B-1 开始运行（ctx.effect 登记）
+    tick ← A-1
+    tick ← A-2
+    tick ← A-3
+    tick ← B-1
+    tick ← A-1
+    tick ← A-2
+    tick ← A-3
+    tick ← B-1
+    tick ← A-1
+  [第 1 次采样] 窗口内 tick 的实例：[B-1]
+  [重挂载] restart：先卸载旧实例，再按当前配置加载
+  [disposer] 实例 B-1 被清理
+  [apply] 实例 B-2 开始运行（ctx.effect 登记）
+    tick ← A-2
+    tick ← A-3
+    tick ← A-1
+    tick ← B-2
+    tick ← A-2
+    tick ← A-3
+    tick ← A-1
+    tick ← B-2
+    tick ← A-2
+  [第 2 次采样] 窗口内 tick 的实例：[B-2]
+  [重挂载] restart：先卸载旧实例，再按当前配置加载
+  [disposer] 实例 B-2 被清理
+  [apply] 实例 B-3 开始运行（ctx.effect 登记）
+    tick ← A-3
+    tick ← A-1
+    tick ← A-2
+    tick ← B-3
+    tick ← A-3
+    tick ← A-1
+    tick ← A-2
+    tick ← B-3
+    tick ← A-3
+  [第 3 次采样] 窗口内 tick 的实例：[B-3]
+  [汇总] 三次采样的活跃回调数：1 → 1 → 1
+  [disposer] 实例 B-3 被清理
+
+=== 对照 C：inject 不满足，停在 PENDING ===
+    tick ← A-1
+    tick ← A-2
+    tick ← A-3
+    tick ← A-1
+  [fiber state] PENDING —— apply 从未运行，进程无任何报错
+
+[结论] 裸 timer 三轮采样 1 → 2 → 3；effect 三轮采样 1 → 1 → 1；缺依赖的插件停在 PENDING 静默等待。

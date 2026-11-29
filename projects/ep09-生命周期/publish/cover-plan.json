@@ -1,0 +1,73 @@
+{
+  "video_key": "739332f687",
+  "title": "BRIEF — ep09《生命周期》",
+  "sources": [
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/frame.md",
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/STORYBOARD.md",
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/AGENTS.md",
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/BRIEF.md",
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/CONTENT.md",
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/FACTS.md",
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/SCRIPT.md",
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/content-lock.json",
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/meta.json",
+    "/Users/cyx/repo/yvideo/projects/ep09-生命周期/script-lock.json"
+  ],
+  "keywords_matched": [
+    "插件",
+    "plugin",
+    "加载",
+    "注册",
+    "依赖",
+    "component",
+    "生命周期",
+    "挂载"
+  ],
+  "motif": {
+    "id": "plugins",
+    "name": "插件与装配"
+  },
+  "props_kind": "panels",
+  "alternatives": [
+    {
+      "id": "anatomy",
+      "name": "拆解与解剖",
+      "score": 80
+    },
+    {
+      "id": "network",
+      "name": "网络与协议",
+      "score": 34
+    },
+    {
+      "id": "tools-permission",
+      "name": "工具与权限",
+      "score": 33
+    }
+  ],
+  "scene": "floating translucent UI panels around her, glowing module blocks, blueprint lines, dark background, blue holographic light, holding a small glowing cube, floating panel frames, near-black background, single deepseek blue rim light, warm white highlights, high contrast, cinematic",
+  "pose": "three_quarter",
+  "pose_tags": "upper body, three-quarter view, looking at viewer, gentle smile",
+  "palette": "tech-dark",
+  "warm": 1.0,
+  "side": "right",
+  "char_ratio": 0.45,
+  "denoise": 0.6,
+  "width": 1280,
+  "height": 720,
+  "out_width": 1920,
+  "out_height": 1080,
+  "seed": 1059538201,
+  "text_zone": {
+    "side": "left",
+    "width_pct": 42,
+    "safe_margin_pct": 6,
+    "colors": {
+      "accent": "#4D6BFE",
+      "text": "#EDEAE3",
+      "muted": "#9BA2AD"
+    },
+    "note": "标题叠在暗区一侧；颜色取自本期视频 frame.md 的强调色与暖白字色"
+  },
+  "why": "内容命中母题「插件与装配」（关键词：插件、plugin、加载、注册、依赖、component）；姿态 three_quarter / 取景 0.45 / 朝向 right，与最近 3 期保持差异。"
+}

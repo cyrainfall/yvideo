@@ -336,6 +336,23 @@ def content_absent(d: Path) -> None:
     (d / "CONTENT.md").unlink()
 
 
+def script_tamper(d: Path) -> None:
+    edit(d / "SCRIPT.md", "这句话在第一帧里。", "这句话在第一帧里，改过。")
+
+
+def script_sign(d: Path) -> None:
+    import subprocess, sys
+    out = subprocess.run([sys.executable, "tools/script_lock.py", "approve",
+                           "--project", str(d), "--by", "自测", "-y"],
+                          capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout + out.stderr
+
+
+def script_sign_then_tamper(d: Path) -> None:
+    script_sign(d)
+    script_tamper(d)
+
+
 # ── 用例表 ────────────────────────────────────────────
 CASES: list[dict] = [
     {"name": "裸工程应全绿", "tool": ["tools/gate_chain.py"], "mutate": None,
@@ -392,6 +409,12 @@ CASES: list[dict] = [
      "mutate": cover_title, "exit": 1, "text": "G12.title"},
     {"name": "封面：版式缺一个槽", "tool": ["tools/content_check.py", "--strict"],
      "mutate": cover_layout, "exit": 1, "text": "G12.layout"},
+    {"name": "脚本：未签就配音，拦", "tool": ["tools/script_lock.py", "require"],
+     "mutate": None, "exit": 1, "text": "script-lock 缺失"},
+    {"name": "脚本：签过且未改，放行", "tool": ["tools/script_lock.py", "require"],
+     "mutate": script_sign, "exit": 0, "text": ""},
+    {"name": "脚本：签过后改稿，作废", "tool": ["tools/script_lock.py", "require"],
+     "mutate": script_sign_then_tamper, "exit": 1, "text": "确认已作废"},
 ]
 
 # 有 --selftest 的工具：直接调它自己（规则表改坏了它会红）

@@ -13,13 +13,14 @@ MODE  ?= line
 # 仓库级共享工具：一集一工程，tools/ 只有一份（在仓库根）
 TOOLS ?= ../../tools
 
-.PHONY: help verify readonly chain narrate timing index frames captions listen asr check check-full preview render review review-check delivery content content-approve content-status stills cover cover-check
+.PHONY: help verify readonly chain narrate script-gate script-approve script-status timing index frames captions listen asr check check-full preview render review review-check delivery content content-approve content-status stills cover cover-check
 
 help:
 	@echo "make verify    全部闸门：读法 + 多音字 + 链路 G1–G8 + hyperframes check"
 	@echo "make readonly  只跑静态闸门（秒级，改稿时反复用）"
 	@echo "make chain     链路一致性 G1–G8（旁白/新鲜度/音轨/帧时长/时间轴/生成物指纹）"
-	@echo "make narrate   合成旁白（按句缓存，改一句只重配一句）"
+	@echo "make script-approve  人签这版旁白（脚本定稿节点，配音前置）"
+	@echo "make narrate   合成旁白（前置 script-gate；按句缓存，改一句只重配一句）"
 	@echo "make timing    重算词级时间（改了文案必须跑）"
 	@echo "make index     重建 index.html 时间轴（依赖 timing）"
 	@echo "make frames    按旁白帧数铺 frame-NN.html 骨架，并校准每帧 DUR"
@@ -89,7 +90,17 @@ cover-check:
 	@python3 $(TOOLS)/cover_build.py --check
 
 ## ── 重建链 ────────────────────────────────────────────
-narrate:
+# §7.3 的人工节点「脚本定稿」落在链路上：旁白没被人读过（或确认后被改过）就不许烧 GPU。
+script-gate:
+	@python3 $(TOOLS)/script_lock.py require
+
+script-approve:
+	@python3 $(TOOLS)/script_lock.py approve
+
+script-status:
+	@python3 $(TOOLS)/script_lock.py status
+
+narrate: script-gate
 	python3 $(TOOLS)/voice_build.py
 
 timing: narrate

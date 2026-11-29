@@ -1,0 +1,86 @@
+<template id="captions-template" data-composition-id="captions" data-width="1920" data-height="1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face{font-family:'Inter';src:url('assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+  #captions-root{position:absolute;inset:0;pointer-events:none}
+  .caption-stage{position:absolute;left:0;right:0;top:900px;height:180px;display:flex;align-items:center;justify-content:center}
+  .caption-group{position:absolute;left:0;right:0;top:0;height:100%;display:flex;align-items:center;justify-content:center;opacity:0}
+  .caption-line{font-family:'Inter',sans-serif;font-weight:500;font-size:31px;line-height:1.2;letter-spacing:.005em;
+    color:#E9E4D8;display:flex;flex-wrap:nowrap;gap:.02em;white-space:nowrap;max-width:92%}
+  .caption-word{display:inline-block;color:#6E747F;will-change:transform}
+  #captions-root[data-mode="line"] .caption-word,
+  #captions-root[data-mode="keyword"] .caption-word,
+  #captions-root[data-mode="reveal"] .caption-word{color:#E9E4D8}
+  .caption-word.is-active{color:#5C78FF}
+  .caption-word.is-spoken{color:#E9E4D8;box-shadow:none}
+  #captions-root[data-mode="keyword"] .caption-word.cap-key{color:#6F86FF}
+</style>
+<div id="captions-root" data-mode="line" data-composition-id="captions" data-timeline-locked data-start="0" data-duration="245.425" data-fps="30" data-width="1920" data-height="1080">
+  <div class="caption-layer" aria-hidden="true"><div id="caption-stage" class="caption-stage"></div></div>
+</div>
+<script>
+  var GROUPS = [{"id":"caption-group-0","frame":1,"start":0.0,"end":3.595,"text":"改一条配置，整棵插件树可能重新挂载。","words":[{"id":"caption-word-0-0","text":"改一条配置，整棵插件树可能重新挂载。","start":0.0,"end":3.375,"key":false}]},{"id":"caption-group-1","frame":1,"start":3.595,"end":8.81,"text":"挂上去不难，难的是拆：拆不干净，每改一次就多漏一份。","words":[{"id":"caption-word-1-0","text":"挂上去不难，难的是拆：拆不干净，每改一次就多漏一份。","start":3.595,"end":8.59,"key":false}]},{"id":"caption-group-2","frame":1,"start":8.81,"end":14.591,"text":"一个裸定时器，重挂三轮，就是三份回调在同时跑。","words":[{"id":"caption-word-2-0","text":"一个裸定时器，重挂三轮，就是三份回调在同时跑。","start":8.81,"end":14.371,"key":false}]},{"id":"caption-group-3","frame":1,"start":14.591,"end":18.599,"text":"这一集，看这台机器怎么把「拆」做成制度。","words":[{"id":"caption-word-3-0","text":"这一集，看这台机器怎么把「拆」做成制度。","start":14.591,"end":18.099,"key":false}]},{"id":"caption-group-4","frame":2,"start":18.599,"end":24.119,"text":"插件加载期间建立的一切注册，都叫 effect，副作用单元。","words":[{"id":"caption-word-4-0","text":"插件加载期间建立的一切注册，都叫 effect，副作用单元。","start":18.599,"end":23.899,"key":false}]},{"id":"caption-group-5","frame":2,"start":24.119,"end":28.288,"text":"每一份都带回一张归还单，拆的时候逐张兑现。","words":[{"id":"caption-word-5-0","text":"每一份都带回一张归还单，拆的时候逐张兑现。","start":24.119,"end":28.068,"key":false}]},{"id":"caption-group-6","frame":2,"start":28.288,"end":32.383,"text":"你可能以为只有定时器算；其实连事件监听器都是。","words":[{"id":"caption-word-6-0","text":"你可能以为只有定时器算；其实连事件监听器都是。","start":28.288,"end":32.163,"key":false}]},{"id":"caption-group-7","frame":2,"start":32.383,"end":38.197,"text":"C T X 点 on 的内部，就是把监听器登记成一份 effect。","words":[{"id":"caption-word-7-0","text":"C T X 点 on 的内部，就是把监听器登记成一份 effect。","start":32.383,"end":37.977,"key":false}]},{"id":"caption-group-8","frame":2,"start":38.197,"end":43.058,"text":"卸载时自动撤销，作者一条清理代码都不用写。","words":[{"id":"caption-word-8-0","text":"卸载时自动撤销，作者一条清理代码都不用写。","start":38.197,"end":42.558,"key":false}]},{"id":"caption-group-9","frame":3,"start":43.058,"end":46.113,"text":"拆的顺序也是定的：登记的逆序。","words":[{"id":"caption-word-9-0","text":"拆的顺序也是定的：登记的逆序。","start":43.058,"end":45.893,"key":false}]},{"id":"caption-group-10","frame":3,"start":46.113,"end":48.048,"text":"后登记的，先拆。","words":[{"id":"caption-word-10-0","text":"后登记的，先拆。","start":46.113,"end":47.828,"key":false}]},{"id":"caption-group-11","frame":3,"start":48.048,"end":52.632,"text":"实现只有一步：取出来，反转，逐个执行。","words":[{"id":"caption-word-11-0","text":"实现只有一步：取出来，反转，逐个执行。","start":48.048,"end":52.412,"key":false}]},{"id":"caption-group-12","frame":3,"start":52.632,"end":53.856,"text":"注意一个坑","words":[{"id":"caption-word-12-0","text":"注意一个坑","start":52.632,"end":53.856,"key":false}]},{"id":"caption-group-13","frame":3,"start":53.856,"end":56.795,"text":"多张异步归还单是并发跑的","words":[{"id":"caption-word-13-0","text":"多张异步归还单是并发跑的","start":53.856,"end":56.795,"key":false}]},{"id":"caption-group-14","frame":3,"start":56.795,"end":58.999,"text":"几步拆除有先后依赖","words":[{"id":"caption-word-14-0","text":"几步拆除有先后依赖","start":56.795,"end":58.999,"key":false}]},{"id":"caption-group-15","frame":3,"start":58.999,"end":62.437,"text":"就并进同一张单里，依次等待。","words":[{"id":"caption-word-15-0","text":"就并进同一张单里，依次等待。","start":58.999,"end":61.937,"key":false}]},{"id":"caption-group-16","frame":4,"start":62.437,"end":68.019,"text":"硬依赖写进 inject，缺了提供方，插件就停在 pending。","words":[{"id":"caption-word-16-0","text":"硬依赖写进 inject，缺了提供方，插件就停在 pending。","start":62.437,"end":67.799,"key":false}]},{"id":"caption-group-17","frame":4,"start":68.019,"end":72.48,"text":"不报错，不退出，apply 一条都不会跑。","words":[{"id":"caption-word-17-0","text":"不报错，不退出，apply 一条都不会跑。","start":68.019,"end":72.26,"key":false}]},{"id":"caption-group-18","frame":4,"start":72.48,"end":75.302,"text":"它在等——提供方可能稍后才挂上。","words":[{"id":"caption-word-18-0","text":"它在等——提供方可能稍后才挂上。","start":72.48,"end":75.082,"key":false}]},{"id":"caption-group-19","frame":4,"start":75.302,"end":80.68,"text":"这台机器里有现成的连锁：工具包，自己依赖系统提示词。","words":[{"id":"caption-word-19-0","text":"这台机器里有现成的连锁：工具包，自己依赖系统提示词。","start":75.302,"end":80.46,"key":false}]},{"id":"caption-group-20","frame":4,"start":80.68,"end":85.592,"text":"缺一个，工具停摆，下游六个依赖全跟着停。","words":[{"id":"caption-word-20-0","text":"缺一个，工具停摆，下游六个依赖全跟着停。","start":80.68,"end":85.372,"key":false}]},{"id":"caption-group-21","frame":4,"start":85.592,"end":90.188,"text":"全程一声不吭，所以 pending 最容易背锅。","words":[{"id":"caption-word-21-0","text":"全程一声不吭，所以 pending 最容易背锅。","start":85.592,"end":89.688,"key":false}]},{"id":"caption-group-22","frame":5,"start":90.188,"end":91.288,"text":"现场跑一遍。","words":[{"id":"caption-word-22-0","text":"现场跑一遍。","start":90.188,"end":91.068,"key":false}]},{"id":"caption-group-23","frame":5,"start":91.288,"end":95.52,"text":"同一个插件，两种写法，各重挂三轮。","words":[{"id":"caption-word-23-0","text":"同一个插件，两种写法，各重挂三轮。","start":91.288,"end":95.3,"key":false}]},{"id":"caption-group-24","frame":5,"start":95.52,"end":100.374,"text":"第一种：apply 里直接起一个裸定时器，谁也不告诉。","words":[{"id":"caption-word-24-0","text":"第一种：apply 里直接起一个裸定时器，谁也不告诉。","start":95.52,"end":100.154,"key":false}]},{"id":"caption-group-25","frame":5,"start":100.374,"end":104.597,"text":"第一轮过后两份回调，第二轮三份","words":[{"id":"caption-word-25-0","text":"第一轮过后两份回调，第二轮三份","start":100.374,"end":104.597,"key":false}]},{"id":"caption-group-26","frame":5,"start":104.597,"end":106.708,"text":"三次采样，一、二、三","words":[{"id":"caption-word-26-0","text":"三次采样，一、二、三","start":104.597,"end":106.708,"key":false}]},{"id":"caption-group-27","frame":5,"start":106.708,"end":109.643,"text":"旧实例一个都没拆掉。","words":[{"id":"caption-word-27-0","text":"旧实例一个都没拆掉。","start":106.708,"end":109.423,"key":false}]},{"id":"caption-group-28","frame":5,"start":109.643,"end":113.715,"text":"第二种：用 effect 登记，交出归还单。","words":[{"id":"caption-word-28-0","text":"第二种：用 effect 登记，交出归还单。","start":109.643,"end":113.495,"key":false}]},{"id":"caption-group-29","frame":5,"start":113.715,"end":116.202,"text":"同样三轮，采样始终是一。","words":[{"id":"caption-word-29-0","text":"同样三轮，采样始终是一。","start":113.715,"end":115.982,"key":false}]},{"id":"caption-group-30","frame":5,"start":116.202,"end":121.793,"text":"每次重挂之前，归还单先兑现，旧实例拆得干干净净。","words":[{"id":"caption-word-30-0","text":"每次重挂之前，归还单先兑现，旧实例拆得干干净净。","start":116.202,"end":121.573,"key":false}]},{"id":"caption-group-31","frame":5,"start":121.793,"end":123.129,"text":"缺依赖的那个呢？","words":[{"id":"caption-word-31-0","text":"缺依赖的那个呢？","start":121.793,"end":122.909,"key":false}]},{"id":"caption-group-32","frame":5,"start":123.129,"end":127.231,"text":"状态就是 pending，从头到尾没有一声报错。","words":[{"id":"caption-word-32-0","text":"状态就是 pending，从头到尾没有一声报错。","start":123.129,"end":126.731,"key":false}]},{"id":"caption-group-33","frame":6,"start":127.231,"end":129.869,"text":"插件的配置对象是个双面人。","words":[{"id":"caption-word-33-0","text":"插件的配置对象是个双面人。","start":127.231,"end":129.649,"key":false}]},{"id":"caption-group-34","frame":6,"start":129.869,"end":137.234,"text":"同一个名字，导出两次：一次是类型，给编译器；一次是校验表，给加载器。","words":[{"id":"caption-word-34-0","text":"同一个名字，导出两次：一次是类型，给编译器；一次是校验表，给加载器。","start":129.869,"end":137.014,"key":false}]},{"id":"caption-group-35","frame":6,"start":137.234,"end":140.915,"text":"拿普通对象冒充它，校验就形同虚设。","words":[{"id":"caption-word-35-0","text":"拿普通对象冒充它，校验就形同虚设。","start":137.234,"end":140.695,"key":false}]},{"id":"caption-group-36","frame":6,"start":140.915,"end":145.241,"text":"校验失败的插件直接进 failed，错误精确到字段。","words":[{"id":"caption-word-36-0","text":"校验失败的插件直接进 failed，错误精确到字段。","start":140.915,"end":145.021,"key":false}]},{"id":"caption-group-37","frame":6,"start":145.241,"end":149.731,"text":"所以有一条硬规矩：绝不带着不完整的配置启动。","words":[{"id":"caption-word-37-0","text":"所以有一条硬规矩：绝不带着不完整的配置启动。","start":145.241,"end":149.231,"key":false}]},{"id":"caption-group-38","frame":7,"start":149.731,"end":153.578,"text":"配置还有三种读法，各管各的事。","words":[{"id":"caption-word-38-0","text":"配置还有三种读法，各管各的事。","start":149.731,"end":153.358,"key":false}]},{"id":"caption-group-39","frame":7,"start":153.578,"end":158.614,"text":"原文：只保留输入，不求值、不校验，等下一次激活。","words":[{"id":"caption-word-39-0","text":"原文：只保留输入，不求值、不校验，等下一次激活。","start":153.578,"end":158.394,"key":false}]},{"id":"caption-group-40","frame":7,"start":158.614,"end":162.353,"text":"生效配置：激活时真正交给插件的那一版。","words":[{"id":"caption-word-40-0","text":"生效配置：激活时真正交给插件的那一版。","start":158.614,"end":162.133,"key":false}]},{"id":"caption-group-41","frame":7,"start":162.353,"end":168.432,"text":"注意它卸载后还能读——判断插件活没活，得看状态，别看配置。","words":[{"id":"caption-word-41-0","text":"注意它卸载后还能读——判断插件活没活，得看状态，别看配置。","start":162.353,"end":168.212,"key":false}]},{"id":"caption-group-42","frame":7,"start":168.432,"end":173.878,"text":"第三种是试算：校验一个候选值，不发布、不落账。","words":[{"id":"caption-word-42-0","text":"第三种是试算：校验一个候选值，不发布、不落账。","start":168.432,"end":173.378,"key":false}]},{"id":"caption-group-43","frame":8,"start":173.878,"end":178.838,"text":"还有一种字段，改了不用重挂：volatile，挥发的。","words":[{"id":"caption-word-43-0","text":"还有一种字段，改了不用重挂：volatile，挥发的。","start":173.878,"end":178.618,"key":false}]},{"id":"caption-group-44","frame":8,"start":178.838,"end":183.888,"text":"值变，只更新引用，插件继续跑，通知发一次。","words":[{"id":"caption-word-44-0","text":"值变，只更新引用，插件继续跑，通知发一次。","start":178.838,"end":183.668,"key":false}]},{"id":"caption-group-45","frame":8,"start":183.888,"end":188.144,"text":"代价是纪律：读到的值，只在本操作内有效。","words":[{"id":"caption-word-45-0","text":"代价是纪律：读到的值，只在本操作内有效。","start":183.888,"end":187.924,"key":false}]},{"id":"caption-group-46","frame":8,"start":188.144,"end":192.336,"text":"存起来给以后用，就会一直用旧值，还不报错。","words":[{"id":"caption-word-46-0","text":"存起来给以后用，就会一直用旧值，还不报错。","start":188.144,"end":192.116,"key":false}]},{"id":"caption-group-47","frame":8,"start":192.336,"end":196.441,"text":"所以它只配给每次操作都重新读的字段。","words":[{"id":"caption-word-47-0","text":"所以它只配给每次操作都重新读的字段。","start":192.336,"end":195.941,"key":false}]},{"id":"caption-group-48","frame":9,"start":196.441,"end":199.771,"text":"回到开头的问题：热替换凭什么不漏？","words":[{"id":"caption-word-48-0","text":"回到开头的问题：热替换凭什么不漏？","start":196.441,"end":199.551,"key":false}]},{"id":"caption-group-49","frame":9,"start":199.771,"end":201.101,"text":"因为它没有魔法。","words":[{"id":"caption-word-49-0","text":"因为它没有魔法。","start":199.771,"end":200.881,"key":false}]},{"id":"caption-group-50","frame":9,"start":201.101,"end":208.289,"text":"看代码只有三步：删掉旧插件；等所有归还单兑现完；才加载新代码。","words":[{"id":"caption-word-50-0","text":"看代码只有三步：删掉旧插件；等所有归还单兑现完；才加载新代码。","start":201.101,"end":208.069,"key":false}]},{"id":"caption-group-51","frame":9,"start":208.289,"end":211.996,"text":"失败就回滚，把旧插件重新挂回去。","words":[{"id":"caption-word-51-0","text":"失败就回滚，把旧插件重新挂回去。","start":208.289,"end":211.776,"key":false}]},{"id":"caption-group-52","frame":9,"start":211.996,"end":217.596,"text":"有个反讽：热替换插件自己，也依赖一个定时器服务。","words":[{"id":"caption-word-52-0","text":"有个反讽：热替换插件自己，也依赖一个定时器服务。","start":211.996,"end":217.376,"key":false}]},{"id":"caption-group-53","frame":9,"start":217.596,"end":222.39,"text":"缺了它，热替换自己停在 pending，同样一声不吭。","words":[{"id":"caption-word-53-0","text":"缺了它，热替换自己停在 pending，同样一声不吭。","start":217.596,"end":221.89,"key":false}]},{"id":"caption-group-54","frame":10,"start":222.39,"end":225.71,"text":"带走一句判据：先问这份资源归谁管。","words":[{"id":"caption-word-54-0","text":"带走一句判据：先问这份资源归谁管。","start":222.39,"end":225.49,"key":false}]},{"id":"caption-group-55","frame":10,"start":225.71,"end":230.494,"text":"框架建的，不用管；框架外的，领的时候签归还单。","words":[{"id":"caption-word-55-0","text":"框架建的，不用管；框架外的，领的时候签归还单。","start":225.71,"end":230.274,"key":false}]},{"id":"caption-group-56","frame":10,"start":230.494,"end":235.88,"text":"缺依赖是在等，不是坏了；换电池，不用停机。","words":[{"id":"caption-word-56-0","text":"缺依赖是在等，不是坏了；换电池，不用停机。","start":230.494,"end":235.66,"key":false}]},{"id":"caption-group-57","frame":10,"start":235.88,"end":238.955,"text":"插件的语法课，到这三集讲完了。","words":[{"id":"caption-word-57-0","text":"插件的语法课，到这三集讲完了。","start":235.88,"end":238.735,"key":false}]},{"id":"caption-group-58","frame":10,"start":238.955,"end":243.09,"text":"接下来看做事的：一个 agent 怎么变成一队 agent。","words":[{"id":"caption-word-58-0","text":"接下来看做事的：一个 agent 怎么变成一队 agent。","start":238.955,"end":242.87,"key":false}]},{"id":"caption-group-59","frame":10,"start":243.09,"end":245.225,"text":"下一集，编排栈。","words":[{"id":"caption-word-59-0","text":"下一集，编排栈。","start":243.09,"end":244.875,"key":false}]}];
+  var DURATION = 245.425;
+  var MODE = "line";
+  (function () {
+    var stage = document.getElementById("caption-stage");
+    GROUPS.forEach(function (group, g) {
+      var groupEl = document.createElement("div");
+      groupEl.className = "caption-group";
+      groupEl.id = "caption-group-" + g;
+      var line = document.createElement("div");
+      line.className = "caption-line";
+      (group.words || []).forEach(function (w, i) {
+        var span = document.createElement("span");
+        span.className = "caption-word" + (w.key ? " cap-key" : "");
+        span.id = "caption-word-" + g + "-" + i;
+        span.textContent = String(w.text);
+        line.appendChild(span);
+      });
+      groupEl.appendChild(line);
+      stage.appendChild(groupEl);
+    });
+
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+
+    GROUPS.forEach(function (group, g) {
+      var groupEl = document.getElementById("caption-group-" + g);
+      var words = group.words || [];
+      var start = Math.max(0, Number(group.start));
+      var end = Math.max(start + 0.1, Number(group.end));
+
+      tl.set(groupEl, { opacity: 1 }, start);
+      tl.set(groupEl, { opacity: 0 }, end);
+
+      if (MODE === "line" || MODE === "keyword") {
+        tl.fromTo(groupEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .24, ease: "power2.out" }, start);
+        tl.to(groupEl, { opacity: 0, duration: .2 }, end);
+      } else if (MODE === "reveal") {
+        tl.set(groupEl, { opacity: 1 }, start);
+        tl.set(groupEl, { opacity: 0 }, end);
+        words.forEach(function (w, i) {
+          var el = document.getElementById("caption-word-" + g + "-" + i);
+          tl.fromTo(el, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .18, ease: "power2.out" },
+            Math.max(start, Number(w.start)));
+        });
+      } else {
+        words.forEach(function (w, i) {
+          var el = document.getElementById("caption-word-" + g + "-" + i);
+          var at = Math.max(start, Number(w.start));
+          tl.set(el, { className: "caption-word" }, start);
+          tl.set(el, { className: "caption-word is-active" }, at);
+          if (i + 1 < words.length) {
+            tl.set(el, { className: "caption-word is-spoken" }, Math.max(at, Number(words[i + 1].start)));
+          }
+        });
+        var lastEl = document.getElementById("caption-word-" + g + "-" + (words.length - 1));
+        tl.set(lastEl, { className: "caption-word is-spoken" }, Math.min(end, Number(words[words.length - 1].end) + 0.12));
+      }
+    });
+
+    tl.to({}, { duration: DURATION }, 0);
+    window.__timelines["captions"] = tl;
+  })();
+</script>
+</template>

@@ -131,6 +131,14 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 G6 会在 `make chain` 里校验：手改或漏跑都会红。G7 校验这些生成物在 `generated/` 下
 （`index.html` 与 `compositions/captions.html` 因 HyperFrames 契约必须留原位）。
 
+### 脚本定稿是人工节点（§7.3）——配音前人签
+
+`make narrate` 前置 `script-gate`：`SCRIPT.md` 没被 `make script-approve` 签过、
+或签过之后又改了稿，配音一律拒绝。这不是仪式——旁白是人审校链路上**最便宜的拦截点**
+（改稿只重配改的句子），烧完 GPU 才发现稿子不对才是最贵的。
+agent 起草完 SCRIPT.md 应该停在「请人过目」，而不是自己往下跑；`-y` 代签必须在
+note 里写明是人授意，且人实际读过。
+
 渲染完、发布前跑 **`make review`**（约 40s）：生成 `renders/__EP__-review/`，
 入口是 `REVIEW.md`——画面（每帧 + 每个切点 + 360px 宽）、时长账（含成片实测偏差）、
 字幕语速、音轨波形、♪ 复听清单。这是**给人判**的目录，机器判不了的才是它存在的理由。
@@ -164,6 +172,13 @@ make content-approve # 确认这一版（写 content-lock.json）；之后再改
 新集不要用 `tools/content_bootstrap.py`（它是给老集反向抽清单的）；新集先写清单。
 内容错得越晚发现代价越大：改清单是一行字，改 HTML 是重排版式 + 重设锚点，
 配完音还要重配、重算时间轴、重分字幕。
+
+**块粒度三定律（EP09 用 5 轮返工换来的）**——G10 对账的单位是 HTML **块**，写画面前先按块想：
+
+1. `div` / `p` / `h1–h4` 结束即一块；**span 不切块**——要分开动画又不分开对账的元素用 span。
+2. 一个 div 里的所有文字（含嵌套 span/b/em）合成**一块**——它必须与清单某一行逐字相等；
+   引导小字、图例编号要么先进清单，要么 `data-layout-ignore`。
+3. `<br>`（非自闭合）**不切块**——想分两块就写两个 div，别指望换行。
 
 ### 帧内时间码注释（G8）
 
