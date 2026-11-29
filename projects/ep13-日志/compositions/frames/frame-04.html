@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-04 · 有开始，没有结束</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f4{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f4 *{box-sizing:border-box;margin:0;padding:0}
+        #f4 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f4 .plane{position:absolute;inset:0}
+        #f4 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f4 .chrome .r{color:var(--muted)}
+        #f4 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f4 .h{position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f4 .mono{font-family:'JB',monospace;color:var(--paper)}
+        #f4 .tag{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;color:var(--faint)}
+        #f4 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f4 .rv{opacity:0}
+
+        /* 竖直时间线 */
+        #f4 .spine{position:absolute;left:13cqw;top:30%;width:1px;height:56cqh;background:var(--line2);transform-origin:50% 0}
+        #f4 .ev{position:absolute;left:13cqw;width:2.2cqw;height:1px;background:var(--faint);opacity:0}
+        #f4 .evlbl{position:absolute;left:16.4cqw;font-family:'JB',monospace;font-size:1.5cqw;color:var(--muted);opacity:0}
+
+        /* 断口：留白，不画锯齿 */
+        #f4 .gap{position:absolute;left:12.4cqw;top:56%;width:2.2cqw;height:7cqh;
+          border-left:1px dashed var(--faint);opacity:0}
+        #f4 .gaplbl{position:absolute;left:16.4cqw;top:57.4%;font-size:1.55cqw;color:var(--accent);opacity:0}
+
+        /* 补记块 */
+        #f4 .patch{position:absolute;left:19.4cqw;width:26cqw;height:4.4cqh;
+          border:1px solid var(--paper);background:rgba(233,228,216,.1);opacity:0}
+        #f4 .patchlbl{position:absolute;left:20.4cqw;font-family:'JB',monospace;font-size:1.5cqw;color:var(--paper);opacity:0}
+        #f4 .brace{position:absolute;left:46.6cqw;width:1px;background:var(--paper);opacity:0}
+        #f4 .bracelbl{position:absolute;left:48.4cqw;font-size:1.55cqw;color:var(--paper);opacity:0}
+
+        #f4 .untouched{position:absolute;left:56cqw;top:56%;font-size:1.5cqw;letter-spacing:.1em;color:var(--muted);opacity:0}
+        #f4 .mark{position:absolute;left:56cqw;top:63%;font-size:1.7cqw;color:var(--accent);opacity:0}
+
+        /* 右侧说明 */
+        #f4 .why{position:absolute;left:56cqw;top:32%;font-size:1.6cqw;color:var(--muted);opacity:0}
+        #f4 .diff{position:absolute;left:56cqw;top:40%;width:36cqw;font-size:1.6cqw;line-height:1.8;color:var(--text);opacity:0}
+      </style>
+
+      <div id="f4" data-composition-id="frame-04" data-width="1920" data-height="1080" data-duration="40.314">
+        <div id="f4-clip" class="clip" data-start="0" data-duration="40.314" data-track-index="0">
+          <div class="ground"></div>
+          <div class="prog" id="f4-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.13</span><span class="r">04 — 09</span></div>
+            <div class="rule" id="f4-rule"></div>
+            <div class="h" id="f4-title">有开始，没有结束</div>
+
+            <div class="spine" id="f4-spine"></div>
+
+            <div class="ev" style="top:31%" id="f4-ev1"></div>
+            <div class="evlbl" style="top:30.2%" id="f4-evl1">turn/start</div>
+            <div class="ev" style="top:35%" id="f4-ev2"></div>
+            <div class="ev" style="top:38.4%" id="f4-ev3"></div>
+            <div class="ev" style="top:41.8%" id="f4-ev4"></div>
+            <div class="ev" style="top:45.2%" id="f4-ev5"></div>
+            <div class="ev" style="top:48.6%" id="f4-ev6"></div>
+            <div class="ev" style="top:52%" id="f4-ev7"></div>
+
+            <div class="gap" id="f4-gap"></div>
+            <div class="gaplbl" id="f4-gaplbl">逻辑上没有收尾</div>
+
+            <div class="patch" style="top:64%" id="f4-p1"></div>
+            <div class="patchlbl" style="top:65.1%" id="f4-p1l">补一条错误结果</div>
+            <div class="patch" style="top:69.4%" id="f4-p2"></div>
+            <div class="patchlbl" style="top:70.5%" id="f4-p2l">step/end</div>
+            <div class="patch" style="top:74.8%" id="f4-p3"></div>
+            <div class="patchlbl" style="top:75.9%" id="f4-p3l">turn/end</div>
+
+            <div class="brace" id="f4-brace"></div>
+            <div class="bracelbl" id="f4-bracelbl">追加，不是改写</div>
+
+            <div class="untouched" id="f4-untouched">原文未动</div>
+            <div class="mono mark" id="f4-mark">interrupted</div>
+
+            <div class="diff" id="f4-diff">刚才那个断口，是物理上断了</div>
+            <div class="diff" id="f4-diff2" style="top:46%">这个是逻辑上没有收尾</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f4");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var qa = function (s) { return root.querySelectorAll(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 崩溃留下的痕迹，是另一种不完整。
+          tl.fromTo(q("#f4-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f4-title"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.05);
+          // 3.31 一轮开始，先写开始；这一轮结束，最后写结束。
+          tl.fromTo(q("#f4-spine"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 1.1, ease: P }, 3.4);
+          tl.fromTo(qa(".ev"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .4, ease: P, stagger: .22 }, 3.5);
+          tl.fromTo(q("#f4-evl1"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 3.7);
+          // 8.74 中间断电，文件里就有一次开始，没有结束。
+          tl.fromTo(q("#f4-gap"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 8.8);
+          tl.fromTo(q("#f4-gaplbl"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .5, ease: P }, 9.1);
+          // 12.93 刚才那个断口，是物理上断了；这个是逻辑上没有收尾。
+          tl.fromTo(q("#f4-diff"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6, ease: P }, 13.0);
+          tl.fromTo(q("#f4-diff2"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6, ease: P }, 13.6);
+          // 18.41 恢复的时候，它不去改文件。
+          tl.fromTo(q("#f4-untouched"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 18.5);
+          // 20.89 先拿写权限，把缺的收尾算出来，当成一批普通事件追加进去。
+          tl.fromTo(q("#f4-p1"), { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: .5, ease: P }, 21.0);
+          tl.fromTo(q("#f4-p1l"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 21.2);
+          // 27.43 缺结果的工具调用，补一条错误结果；缺的步骤结束，补上。
+          tl.fromTo(q("#f4-p2"), { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: .5, ease: P }, 27.5);
+          tl.fromTo(q("#f4-p2l"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 27.7);
+          tl.fromTo(q("#f4-brace"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .6, ease: P }, 28.6);
+          tl.fromTo(q("#f4-bracelbl"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .5, ease: P }, 29.0);
+          // 33.41 最后补一个轮次结束，理由是「被打断」。
+          tl.fromTo(q("#f4-p3"), { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: .5, ease: P }, 33.5);
+          tl.fromTo(q("#f4-p3l"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 33.7);
+          tl.fromTo(q("#f4-mark"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 34.4);
+          // 37.02 这个词，只在事后补记时出现。
+          tl.to(q("#f4-mark"), { color: "#E9E4D8", duration: .6, ease: P }, 37.1);
+
+          tl.fromTo(q("#f4-prog"), { scaleX: 0 }, { scaleX: 1, duration: 40.314, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

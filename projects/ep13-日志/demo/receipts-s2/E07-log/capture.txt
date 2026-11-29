@@ -1,0 +1,39 @@
+snapshot sha256 47ca9a1bbc85fd06a87be5ed762c188dad6b20b126cfba8eb4602cd252e5a6f6
+snapshot taken  2026-11-29T21:56:05+08:00
+source          /Users/cyx/.dsh/sessions/--Users-cyx-repo-yvideo--/session-0402beb8-3301-4b6f-9919-76309c8e9905/session.v4.jsonl.zstd
+
+== full ==
+file            /tmp/ep13-session-copy.6icX0h
+mode            full
+bytes           636113
+frames          306 detected, 0 failed to decode
+rows            662
+seq contiguous  true
+open turns      1 (turn/end 0)
+header          {"type":"session","version":4,"id":"session-0402beb8-3301-4b6f-9919-76309c8e9905","createdAt":1795960356049,"cwd":"/Users/cyx/repo/yvideo","isSeeded":false,"delegationDepth":0,"agentPreset":"standard"}
+accepted        66 marks, last throughSeq 658
+event types     tool/call:97 tool/result:96 job/registered:93 job/settled:93 session-log-deepseek/delivery-accepted:66 step/start:65 assistant/message:65 step/end:64 user/message:9 agent/inbox/spliced:4 session/title:2 permission/preset:1 sandbox/mode:1 approval/policy:1 turn/start:1 system/message:1 request/header:1 request/context:1 session/title-llm-request:1
+
+== cut 7 bytes ==
+file            /tmp/ep13-session-copy.6icX0h
+mode            cut 7 bytes
+bytes           636106 (of 636113)
+frames          306 detected, 1 failed to decode
+rows            660
+seq contiguous  true
+open turns      1 (turn/end 0)
+header          {"type":"session","version":4,"id":"session-0402beb8-3301-4b6f-9919-76309c8e9905","createdAt":1795960356049,"cwd":"/Users/cyx/repo/yvideo","isSeeded":false,"delegationDepth":0,"agentPreset":"standard"}
+accepted        66 marks, last throughSeq 658
+event types     tool/call:96 tool/result:96 job/registered:93 job/settled:93 session-log-deepseek/delivery-accepted:66 step/start:65 assistant/message:64 step/end:64 user/message:9 agent/inbox/spliced:4 session/title:2 permission/preset:1 sandbox/mode:1 approval/policy:1 turn/start:1 system/message:1 request/header:1 request/context:1 session/title-llm-request:1
+
+== drop last frame ==
+file            /tmp/ep13-session-copy.6icX0h
+mode            drop-last-frame
+bytes           630527
+frames          305 detected, 0 failed to decode
+rows            660
+seq contiguous  true
+open turns      1 (turn/end 0)
+header          {"type":"session","version":4,"id":"session-0402beb8-3301-4b6f-9919-76309c8e9905","createdAt":1795960356049,"cwd":"/Users/cyx/repo/yvideo","isSeeded":false,"delegationDepth":0,"agentPreset":"standard"}
+accepted        66 marks, last throughSeq 658
+event types     tool/call:96 tool/result:96 job/registered:93 job/settled:93 session-log-deepseek/delivery-accepted:66 step/start:65 assistant/message:64 step/end:64 user/message:9 agent/inbox/spliced:4 session/title:2 permission/preset:1 sandbox/mode:1 approval/policy:1 turn/start:1 system/message:1 request/header:1 request/context:1 session/title-llm-request:1

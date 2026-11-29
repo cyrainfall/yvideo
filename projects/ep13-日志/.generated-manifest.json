@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "files": {
+    "compositions/captions.html": {
+      "by": "tools/captions_build.py",
+      "tool_sha": "e69dcafd5ea39e78",
+      "inputs": {
+        "SCRIPT.md": "5e31c3d17678b766",
+        "generated/audio_meta.json": "c45efb0569eac203"
+      },
+      "body_sha": "f5817c1382309246"
+    },
+    "generated/audio_meta.json": {
+      "by": "tools/timing.py",
+      "tool_sha": "bcf442a977ba9759",
+      "inputs": {
+        "generated/voice_takes.json": "58f02a48203e7a05"
+      },
+      "body_sha": "c45efb0569eac203"
+    },
+    "generated/caption_groups.json": {
+      "by": "tools/captions_build.py",
+      "tool_sha": "e69dcafd5ea39e78",
+      "inputs": {
+        "SCRIPT.md": "5e31c3d17678b766",
+        "generated/audio_meta.json": "c45efb0569eac203"
+      },
+      "body_sha": "03f596206819d27d"
+    },
+    "generated/voice_takes.json": {
+      "by": "tools/voice_build.py",
+      "tool_sha": "9937df82911459c6",
+      "inputs": {
+        "SCRIPT.md": "5e31c3d17678b766"
+      },
+      "body_sha": "58f02a48203e7a05"
+    },
+    "index.html": {
+      "by": "tools/index_build.py",
+      "tool_sha": "5c205a7e5e952194",
+      "inputs": {
+        "generated/voice_takes.json": "58f02a48203e7a05"
+      },
+      "body_sha": "6edbf2e014d5c37c"
+    }
+  }
+}

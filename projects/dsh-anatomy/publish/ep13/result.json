@@ -1,0 +1,19 @@
+{
+  "episode": "ep13",
+  "title": "拆开 DSH EP13：不会撒谎的日志｜崩溃之后，它凭什么还在？",
+  "bvid": "BV1bw1mzjEdQ",
+  "aid": 117700491805541,
+  "cid": 44030821367,
+  "tid": 231,
+  "category": "科技/计算机技术",
+  "declaration": "含AI生成内容",
+  "declaration_id": 1,
+  "tags": ["DeepSeek", "DeepSeek Harness", "源码解析", "AI Agent", "日志", "持久化", "会话", "崩溃恢复", "数据格式迁移", "编程"],
+  "video": "renders/ep13.mp4",
+  "cover": "publish/ep13/cover.png",
+  "duration_s": 259.463,
+  "submitted_at": "2026-11-29T23:42:57+08:00",
+  "ptime": 1795967077,
+  "state": -30,
+  "state_desc": "审核中"
+}

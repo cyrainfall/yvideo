@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-01 · 一条日志</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f1{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f1 *{box-sizing:border-box;margin:0;padding:0}
+        #f1 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f1 .plane{position:absolute;inset:0}
+        #f1 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f1 .chrome .r{color:var(--muted)}
+        #f1 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f1 .h{opacity:1;position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f1 .mono{font-family:'JB',monospace;color:var(--paper)}
+        #f1 .tag{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;color:var(--faint)}
+        #f1 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f1 .rv{opacity:0}
+        #f1 .fn{position:absolute;left:6cqw;top:36%;font-size:1.9cqw}
+        #f1 .ver{position:absolute;left:6cqw;top:43.5%}
+        #f1 .grow{position:absolute;left:6cqw;top:56%;font-size:1.8cqw;color:var(--text)}
+        #f1 .claim{position:absolute;left:6cqw;top:70%;font-size:2.1cqw;color:var(--accent);font-weight:600}
+        #f1 .ribbon{position:absolute;left:64cqw;top:19%;width:30cqw;height:78cqh}
+        #f1 .spine{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line2);transform-origin:50% 0}
+        #f1 .tk{position:absolute;left:0;height:1px;background:var(--faint);opacity:0}
+        #f1 .tk.w{background:var(--paper)}
+        #f1 .now{position:absolute;left:-.9cqw;width:2.1cqw;height:1px;background:var(--accent);opacity:0}
+        #f1 .nowlbl{position:absolute;left:3cqw;font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.16em;color:var(--accent);opacity:0}
+      </style>
+
+      <div id="f1" data-composition-id="frame-01" data-width="1920" data-height="1080" data-duration="24.148">
+        <div id="f1-clip" class="clip" data-start="0" data-duration="24.148" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f1-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.13</span><span class="r">01 — 09</span></div>
+            <div class="rule" id="f1-rule"></div>
+            <div class="h" id="f1-title">一条日志</div>
+            <div class="mono fn rv" id="f1-fn">session.v4.jsonl.zstd</div>
+            <div class="tag ver rv" id="f1-ver">version: 4</div>
+            <div class="grow rv" id="f1-grow">只往后加</div>
+            <div class="claim rv" id="f1-claim">模型看见的，都已经记下了</div>
+
+            <div class="ribbon">
+              <div class="spine rv" id="f1-spine"></div>
+              <div class="tk" style="top:2.0%;width:3.4cqw"></div>
+              <div class="tk w" style="top:5.2%;width:7.8cqw"></div>
+              <div class="tk" style="top:8.1%;width:2.1cqw"></div>
+              <div class="tk w" style="top:11.0%;width:5.6cqw"></div>
+              <div class="tk" style="top:13.6%;width:1.6cqw"></div>
+              <div class="tk" style="top:16.2%;width:4.9cqw"></div>
+              <div class="tk w" style="top:18.9%;width:9.2cqw"></div>
+              <div class="tk" style="top:21.4%;width:2.8cqw"></div>
+              <div class="tk" style="top:24.1%;width:6.3cqw"></div>
+              <div class="tk w" style="top:26.7%;width:3.1cqw"></div>
+              <div class="tk" style="top:29.3%;width:8.4cqw"></div>
+              <div class="tk" style="top:31.8%;width:1.9cqw"></div>
+              <div class="tk w" style="top:34.5%;width:5.2cqw"></div>
+              <div class="tk" style="top:37.1%;width:7.1cqw"></div>
+              <div class="tk" style="top:39.7%;width:2.4cqw"></div>
+              <div class="tk w" style="top:42.3%;width:4.1cqw"></div>
+              <div class="tk" style="top:44.9%;width:9.6cqw"></div>
+              <div class="tk" style="top:47.5%;width:3.6cqw"></div>
+              <div class="tk w" style="top:50.1%;width:6.8cqw"></div>
+              <div class="tk" style="top:52.7%;width:2.2cqw"></div>
+              <div class="tk" style="top:55.3%;width:5.1cqw"></div>
+              <div class="tk w" style="top:57.9%;width:8.1cqw"></div>
+              <div class="tk" style="top:60.5%;width:3.3cqw"></div>
+              <div class="tk" style="top:63.1%;width:7.4cqw"></div>
+              <div class="tk w" style="top:65.7%;width:2.6cqw"></div>
+              <div class="tk" style="top:68.3%;width:4.6cqw"></div>
+              <div class="tk" style="top:70.9%;width:9.0cqw"></div>
+              <div class="tk w" style="top:73.5%;width:3.9cqw"></div>
+              <div class="tk" style="top:76.1%;width:6.1cqw"></div>
+              <div class="tk" style="top:78.7%;width:2.0cqw"></div>
+              <div class="tk w" style="top:81.3%;width:5.8cqw"></div>
+              <div class="tk" style="top:83.9%;width:8.7cqw"></div>
+              <div class="tk" style="top:86.5%;width:3.2cqw"></div>
+              <div class="tk w" style="top:89.1%;width:7.6cqw"></div>
+              <div class="tk" style="top:91.7%;width:4.4cqw"></div>
+              <div class="tk" style="top:94.3%;width:9.4cqw"></div>
+              <div class="now" style="top:97.4%" id="f1-now"></div>
+              <div class="nowlbl" style="top:95.6%" id="f1-nowlbl">现在</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f1");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var qa = function (s) { return root.querySelectorAll(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 我现在说的这句话，已经在一个文件里了。
+          tl.fromTo(q("#f1-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f1-fn"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.6);
+          // 3.71 不是等会儿，是现在。
+          tl.fromTo(q("#f1-ver"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 3.71);
+          tl.fromTo(q("#f1-spine"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 1.2, ease: P }, 3.9);
+          tl.fromTo(q("#f1-now"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .45, ease: P }, 4.4);
+          tl.fromTo(q("#f1-nowlbl"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 4.7);
+          // 5.37 一个头，然后是事件，一条接一条。
+          tl.fromTo(qa(".tk"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .5, ease: P, stagger: .13 }, 5.4);
+          // 8.86 它只会往后加，不改前面。
+          tl.fromTo(q("#f1-grow"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 8.86);
+          // 11.33 这台机器敢说一句话：模型看见的，都已经记下了。
+          tl.fromTo(q("#f1-claim"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, 11.33);
+
+          tl.fromTo(q("#f1-prog"), { scaleX: 0 }, { scaleX: 1, duration: 24.148, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-01"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-09 · 接着上次说</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f9{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f9 *{box-sizing:border-box;margin:0;padding:0}
+        #f9 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f9 .plane{position:absolute;inset:0}
+        #f9 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f9 .chrome .r{color:var(--muted)}
+        #f9 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f9 .h{position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f9 .mono{font-family:'JB',monospace;color:var(--paper)}
+        #f9 .tag{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;color:var(--faint)}
+        #f9 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f9 .rv{opacity:0}
+
+        /* 河 */
+        #f9 .river{position:absolute;left:6cqw;top:44%;width:88cqw;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f9 .tick{position:absolute;top:41.6%;width:1px;height:2.6cqh;background:var(--faint)}
+        #f9 .tick.w{background:var(--paper)}
+
+        /* 水位 */
+        #f9 .wm{position:absolute;left:46cqw;top:34%;width:1px;height:22cqh;background:var(--accent);transform-origin:50% 0}
+        #f9 .wmlbl{position:absolute;left:43.4cqw;top:30.4%;font-family:'JB',monospace;font-size:1.5cqw;
+          letter-spacing:.1em;color:var(--accent)}
+
+        /* 括号：连续 */
+        #f9 .brace{position:absolute;left:6cqw;top:38.4%;width:40cqw;height:1px;background:var(--paper);transform-origin:0 50%}
+        #f9 .bracelbl{position:absolute;left:6cqw;top:34.4%;font-size:1.5cqw;color:var(--paper)}
+
+        #f9 .after{position:absolute;left:6cqw;top:54%;font-family:'JB',monospace;font-size:1.7cqw;color:var(--paper)}
+        #f9 .same{position:absolute;left:6cqw;top:60.4%;font-size:1.55cqw;color:var(--muted)}
+        #f9 .contig{position:absolute;left:6cqw;top:66.4%;font-size:1.55cqw;color:var(--muted)}
+
+        /* fork 支流 */
+        #f9 .forkline{position:absolute;left:46cqw;top:64%;width:1px;height:12cqh;background:var(--line2);transform-origin:50% 0}
+        #f9 .forkh{position:absolute;left:46cqw;top:76%;width:22cqw;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f9 .forktick{position:absolute;top:74.2%;width:1px;height:2.4cqh;background:var(--paper)}
+        #f9 .forklbl{position:absolute;left:68.4cqw;top:74%;font-family:'JB',monospace;font-size:1.5cqw;color:var(--muted)}
+        #f9 .forknote{position:absolute;left:56cqw;top:78.6%;font-size:1.5cqw;color:var(--faint)}
+
+        #f9 .hook{position:absolute;left:6cqw;top:79.5%;font-size:1.75cqw;color:var(--accent)}
+      </style>
+
+      <div id="f9" data-composition-id="frame-09" data-width="1920" data-height="1080" data-duration="37.246">
+        <div id="f9-clip" class="clip" data-start="0" data-duration="37.246" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f9-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.13</span><span class="r">09 — 09</span></div>
+            <div class="rule" id="f9-rule"></div>
+            <div class="h" id="f9-title">接着上次说</div>
+
+            <div class="river" id="f9-river"></div>
+            <div class="tick" style="left:8cqw"></div>
+            <div class="tick w" style="left:13cqw"></div>
+            <div class="tick" style="left:18cqw"></div>
+            <div class="tick w" style="left:23cqw"></div>
+            <div class="tick" style="left:28cqw"></div>
+            <div class="tick w" style="left:33cqw"></div>
+            <div class="tick" style="left:38cqw"></div>
+            <div class="tick w" style="left:43cqw"></div>
+            <div class="tick" style="left:49cqw"></div>
+            <div class="tick" style="left:54cqw"></div>
+            <div class="tick" style="left:59cqw"></div>
+            <div class="tick" style="left:64cqw"></div>
+            <div class="tick" style="left:69cqw"></div>
+            <div class="tick" style="left:74cqw"></div>
+            <div class="tick" style="left:79cqw"></div>
+            <div class="tick" style="left:84cqw"></div>
+            <div class="tick" style="left:89cqw"></div>
+
+            <div class="brace" id="f9-brace"></div>
+            <div class="bracelbl" id="f9-bracelbl">交出去的一段：连续</div>
+
+            <div class="wm" id="f9-wm"></div>
+            <div class="wmlbl" id="f9-wmlbl">水位</div>
+
+            <div class="mono after" id="f9-after">afterSeq: -1</div>
+            <div class="same" id="f9-same">同会话 · 同格式版本</div>
+            <div class="contig" id="f9-contig">允许再发，禁止缺口</div>
+
+            <div class="forkline" id="f9-forkline"></div>
+            <div class="forkh" id="f9-forkh"></div>
+            <div class="forktick" style="left:46cqw" id="f9-forktick"></div>
+            <div class="forklbl" id="f9-forklbl">fork 从零开始</div>
+            <div class="forknote" id="f9-forknote">继承的确认，写的是父会话的编号</div>
+
+            <div class="hook" id="f9-hook">下一集：两个程序的世界</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f9");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var qa = function (s) { return root.querySelectorAll(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 日志不只在盘上，还要跟着请求出去。
+          tl.fromTo(q("#f9-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f9-title"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.05);
+          tl.fromTo(q("#f9-river"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .9, ease: P }, 0.5);
+          var tk = root.querySelectorAll(".tick");
+          for (var ti = 0; ti < tk.length; ti++) {
+            tl.fromTo(tk[ti], { opacity: 0 }, { opacity: tk[ti].classList.contains("w") ? 1 : .45, duration: .3, ease: P }, 0.9 + ti * 0.07);
+          }
+          // 3.12 第一次发，起始水位是负一，意思是我什么都没交过。
+          tl.fromTo(q("#f9-after"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 3.2);
+          // 8.64 之后只认盖了同一个戳的：同一个会话，同一个格式版本。
+          tl.fromTo(q("#f9-same"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 8.7);
+          // 14.27 取最大的位置，别的忽略。
+          tl.fromTo(q("#f9-wm"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .6, ease: P }, 14.3);
+          tl.fromTo(q("#f9-wmlbl"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .5, ease: P }, 14.7);
+          // 16.63 允许再发一次，因为确认可能没落盘就断了。
+          tl.fromTo(q("#f9-brace"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .7, ease: P }, 16.7);
+          tl.fromTo(q("#f9-bracelbl"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 17.1);
+          // 20.63 不允许缺口，交出去的必须是连续一段。
+          tl.fromTo(q("#f9-contig"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 20.7);
+          // 24.40 复制出来的分支从零开始。
+          tl.fromTo(q("#f9-forkline"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .5, ease: P }, 24.5);
+          tl.fromTo(q("#f9-forkh"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .6, ease: P }, 24.9);
+          tl.fromTo(q("#f9-forktick"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 25.2);
+          tl.fromTo(q("#f9-forklbl"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .5, ease: P }, 25.5);
+          tl.fromTo(q("#f9-forknote"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 26.4);
+          // 31.01 下一集：这条河在进程里，浏览器要用它，中间隔着什么。
+          tl.fromTo(q("#f9-hook"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7, ease: P }, 31.1);
+
+          tl.fromTo(q("#f9-prog"), { scaleX: 0 }, { scaleX: 1, duration: 37.246, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-09"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

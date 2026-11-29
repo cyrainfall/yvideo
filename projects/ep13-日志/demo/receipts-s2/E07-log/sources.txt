@@ -1,0 +1,71 @@
+# sources — DSH /Users/cyx/repo/deepseek-harness @ d98f5d6851
+# captured 2026-11-29T21:55:25+08:00
+
+## append / flush 两级承诺
+   * Append a contiguous batch continuing the current logical end. The first
+   * event's `seq` MUST equal the stored next-seq; committed events are never
+   * rewritten. Persistence is best-effort: on resolution the batch is
+   * accepted, ordered, and visible to reads on this backend instance, but
+   * only a resolved {@link flush} promises it survives a crash — a backend
+   * may buffer or batch physical writes behind append. Rejects with
+   * `SessionReadOnlyError` on a read handle and `SessionOwnershipLostError`
+   * when write ownership is gone.
+   * @param events - the contiguous batch, in seq order.
+   * @param options - optional cancellation observed before the write starts.
+   */
+  append(events: readonly SessionEvent[], options?: SessionHandleAppendOptions): Promise<void>
+
+  /**
+   * The durability barrier — the one operation that promises storage: on
+   * resolution every acknowledged append is durable and the session is
+   * materialized for other processes; an empty created session becomes
+   * durably listable here. Callers that must survive a crash flush; a backend
+   * whose `append` already persists on resolution treats this as
+   * materialize-if-needed. Rejects with `SessionReadOnlyError` on a read
+   * handle.
+   * @param options - optional cancellation observed before the barrier starts.
+   */
+  flush(options?: SessionHandleFlushOptions): Promise<void>
+
+  /**
+   * Release the handle: a read handle frees local resources; a write handle
+
+## 写入窗口
+37:export const LIVE_WRITE_BATCH_MAX_DELAY_MS = 200
+
+## 格式版本唯一真源
+90:export const SESSION_FORMAT_VERSION = 4
+10:export const SQLITE_SESSION_FORMAT_VERSION = 4 satisfies typeof SESSION_FORMAT_VERSION
+
+## interrupted 收尾
+218:  /** A cancellation request interrupted the live turn. */
+237:  interrupted: { kind: 'interrupted' }
+352:   * event with `interrupted: true`; undispatched tool calls are absent. The
+363:    interrupted?: true
+
+## 迁移链：相邻、缺一即拒
+31:    throw new SessionFormatError(`${migration.name} must declare adjacent v${from}->v${from + 1}`)
+68:        throw new SessionFormatUnsupportedMigrationError(`Session migration v${version}->v${version + 1} is missing`)
+74:      throw new SessionFormatError(`Session migration from v${invalid} does not lead to current v${this.currentVersion}`)
+17:  currentVersion: 4,
+
+## 迁移只写最终目标；已发布不回滚
+70:The [V3-to-V4 specification](../../../../packages/session/session-format-v3-to-v4/README.md#v3-to-v4-specification) specifies parent catalog completion: it advances the header version, preserves admitted events and inherited cuts, and appends missing own catalog entries from child evidence. It reuses the frozen V3 codec from V2→V3. Generation-aware delivery validation prevents a historical acknowledgement from acquiring a current watermark meaning solely through the header change; earlier edges retain their own source-admission policies.
+106:Preparation forwards cancellation through source reads and observes it at the existing approximately 500 ms Decode yield boundary. Once `publish()` starts, encode, Worker verification, and publication do not receive caller cancellation and run to settlement; write open checks its caller signal again afterward. A published generation is never rolled back.
+114:Canonical filenames encode physical format generation: v0 is `session.jsonl[.zstd]` and positive generations use `session.vN.jsonl[.zstd]`. Migration never moves, replaces, or deletes a committed generation and writes only the final current target; intermediate versions exist only as stage state.
+
+## 3→4 不复用上一段的准入清单
+185:V3 physical decoding and header validation run before the stage. The stage checks dense sequences, source cuts, canonical tool-result wrappers, named plugin sources, delivery ownership, and supplied catalog evidence as specified above. It does not run the complete released V3 semantic restorer or copy the V2→V3 event/content allowlist. Complete restoration additionally applies the V4 target rules below; physical parsing, stage conversion, and target restoration are distinct checks.
+
+## 不可逆边界与改小版本戳
+104:Serialization failure before publication or successful SQLite rollback preserves the previous data and stamp. An I/O failure after JSON replacement, or a failure of SQLite rollback itself, can leave the saved outcome unknown despite rejection. Stop using and close the backend and its domains, then reopen to inspect saved state before deciding whether to retry. The backend READMEs define these failure cases.
+112:Keep a consistent backup before writing a new format if return to an older reader is required: that reader can refuse the new stamp after the first mutation. Lowering a saved stamp by hand does not reverse value conversion. Domain compatibility does not migrate SQLite's physical schema or JSON envelope formats, and changing a backend route does not transfer stored data. Session-format migrations and SQLite physical-layout versioning have separate owners and do not migrate domain values.
+14:  | 'unknown-state'
+
+## 水位：同会话、同代际、取最大
+packages/session/session-log-deepseek/src/index.ts:151:export function acceptedThrough(session: Session): SessionSeqCursor {
+packages/session/session-log-deepseek/src/index.ts:169:    if (acceptedFormatVersion !== session.header.version) continue
+packages/session/session-log-deepseek/src/index.ts:180:    if (event.data.sessionId !== session.id) continue
+packages/session/session-log-deepseek/src/index.ts:181:    if (acceptedSeq > throughSeq) throughSeq = acceptedSeq
+packages/session/session-log-deepseek/src/types.ts:80:  readonly afterSeq: number
+packages/session/session-log-deepseek/src/types.ts:97:      /** Session identity the accepted delivery carried; inherited fork markers retain the parent's id. */
