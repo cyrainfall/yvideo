@@ -327,6 +327,11 @@ def cover_title(d: Path) -> None:
         "| c-01 | 标题 | 另起一个主题 | 固定 |"), encoding="utf-8")
 
 
+def cover_layout(d: Path) -> None:
+    (d / "publish" / "cover-overlay.html").write_text(
+        '<!doctype html><html><body><h1>{{c-01}}</h1></body></html>\n', encoding="utf-8")
+
+
 def content_absent(d: Path) -> None:
     (d / "CONTENT.md").unlink()
 
@@ -385,6 +390,8 @@ CASES: list[dict] = [
      "mutate": cover_fact, "exit": 1, "text": "G12.fact"},
     {"name": "封面：标题另起主题", "tool": ["tools/content_check.py", "--strict"],
      "mutate": cover_title, "exit": 1, "text": "G12.title"},
+    {"name": "封面：版式缺一个槽", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": cover_layout, "exit": 1, "text": "G12.layout"},
 ]
 
 # 有 --selftest 的工具：直接调它自己（规则表改坏了它会红）

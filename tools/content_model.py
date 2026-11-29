@@ -576,17 +576,9 @@ def check(doc: Doc, proj: Path | None = None) -> list[Issue]:
     return issues
 
 
-COVER_CANDIDATES = ("publish/cover-overlay.html", "renders/{ep}-cover.html")
+COVER_LAYOUT = "publish/cover-overlay.html"
+PLACEHOLDER = re.compile(r"\{\{([\w.-]+)\}\}")
 IDENT = re.compile(r"[A-Za-z@][\w.@/\-]{3,}")
-
-
-def cover_html(proj: Path) -> Path | None:
-    for rel in ("publish/cover-overlay.html", "renders/{ep}-cover.html"):
-        ep = infer_ep(proj)
-        p = proj / rel.format(ep=ep or "")
-        if p.is_file():
-            return p
-    return None
 
 
 def infer_ep(proj: Path) -> str | None:
@@ -601,33 +593,75 @@ def infer_ep(proj: Path) -> str | None:
     return f"ep{max(nums):02d}" if nums else None
 
 
+def cover_paths(proj: Path) -> tuple[Path | None, Path | None]:
+    """(版式, 生成物)。版式是设计资产，生成物是清单渲染出来的那一份。"""
+    layout = proj / COVER_LAYOUT
+    ep = infer_ep(proj)
+    gen = proj / "renders" / f"{ep}-cover.html" if ep else None
+    return (layout if layout.is_file() else None,
+            gen if gen and gen.is_file() else None)
+
+
 def check_cover(doc: Doc, proj: Path) -> list[Issue]:
     """G12：封面上的字也得来自清单，而且不能说出正片里没有的事实。"""
     fr = doc.frames.get(0)
     if fr is None:
         return []
-    html = cover_html(proj)
-    if html is None:
-        return [Issue("warn", "G12.cover",
-                      "清单有 `## 封面`，但找不到封面叠字层（publish/cover-overlay.html 或 renders/<ep>-cover.html）")]
+    layout, gen = cover_paths(proj)
     issues: list[Issue] = []
+    if layout is None and gen is None:
+        return [Issue("warn", "G12.cover",
+                      "清单有 `## 封面`，但找不到封面叠字层（publish/cover-overlay.html）")]
 
-    # 双向对账（与帧同口径）
-    got = blocks_from_html(html)
-    shown = display_blocks_from_html(html)
-    matched: set[int] = set()
-    for row in fr.rows:
-        hits = [i for i, t in enumerate(got) if t == row.key and i not in matched]
-        if hits:
-            matched.add(hits[0])
-        elif row.key:
-            issues.append(Issue("err", "G12.missing",
-                                f"封面·{row.id} 清单有、封面上没有：「{row.text[:40]}」"))
-    for i, t in enumerate(got):
-        if i not in matched:
-            raw = shown[i] if i < len(shown) else t
-            issues.append(Issue("err", "G12.extra",
-                                f"封面有、清单没有：「{raw[:40]}」——先写进 CONTENT.md 的 `## 封面` 再上封面"))
+    ids = {r.id for r in fr.rows}
+
+    # 版式 → 清单：每个占位符都得有对应的字，每块字都得有槽
+    if layout is not None:
+        text = layout.read_text(encoding="utf-8")
+        holder = set(PLACEHOLDER.findall(text))
+        if holder:
+            for i in sorted(ids - holder):
+                issues.append(Issue("err", "G12.layout",
+                                    f"封面·{i} 清单有这块字，但版式里没有它的槽（{{{{{i}}}}}）——"
+                                    f"字没地方放，等于不会上封面"))
+            for h in sorted(holder - ids):
+                issues.append(Issue("err", "G12.layout",
+                                    f"版式里有槽 {{{{{h}}}}}，清单 `## 封面` 里没有这块字"))
+            if gen is None:
+                issues.append(Issue("warn", "G12.cover",
+                                    "叠字层还没生成（make cover）——现在只有版式在，字还没填进去"))
+
+    # 版式里只有槽位时，字还没填进去——对账要看生成物，不能拿槽位当文案
+    slots_only = layout is not None and bool(PLACEHOLDER.search(layout.read_text(encoding="utf-8")))
+    target = gen if gen else (None if slots_only else layout)
+    if target is not None:
+        got = blocks_from_html(target)
+        shown = display_blocks_from_html(target)
+        matched: set[int] = set()
+        for row in fr.rows:
+            hits = [i for i, t in enumerate(got) if t == row.key and i not in matched]
+            if hits:
+                matched.add(hits[0])
+            elif row.key:
+                issues.append(Issue("err", "G12.missing",
+                                    f"封面·{row.id} 清单有、封面上没有：「{row.text[:40]}」"))
+        for i, t in enumerate(got):
+            if i not in matched:
+                raw = shown[i] if i < len(shown) else t
+                issues.append(Issue("err", "G12.extra",
+                                    f"封面有、清单没有：「{raw[:40]}」——先写进 CONTENT.md 的 `## 封面` 再上封面"))
+
+    # 生成物是否还描述着当前这一版清单
+    ep = infer_ep(proj)
+    sidecar = proj / "renders" / f"{ep}-cover.json" if ep else None
+    if gen is not None and sidecar and sidecar.is_file():
+        try:
+            want = json.loads(sidecar.read_text(encoding="utf-8")).get("sha256")
+        except (OSError, json.JSONDecodeError):
+            want = None
+        if want and want != sha256(doc.path):
+            issues.append(Issue("err", "G12.stale",
+                                "封面叠字层是清单改之前生成的（make cover 重跑一次）"))
 
     # 封面不许说正文里没有的事实
     corpus = norm("".join(r.text for n, f in doc.frames.items() if n != 0 for r in f.rows)

@@ -13,7 +13,7 @@ MODE  ?= line
 # 仓库级共享工具：一集一工程，tools/ 只有一份（在仓库根）
 TOOLS ?= ../../tools
 
-.PHONY: help verify readonly chain narrate timing index frames captions listen asr check check-full preview render review review-check delivery content content-approve content-status stills
+.PHONY: help verify readonly chain narrate timing index frames captions listen asr check check-full preview render review review-check delivery content content-approve content-status stills cover cover-check
 
 help:
 	@echo "make verify    全部闸门：读法 + 多音字 + 链路 G1–G8 + hyperframes check"
@@ -36,6 +36,8 @@ help:
 	@echo "make content-approve  确认这一版屏上内容（写 content-lock.json）"
 	@echo "make content-status   这一版确认了没有 / 确认后被改过没有"
 	@echo "make stills    每帧静帧（不渲视频），用来先看清这一屏播什么"
+	@echo "make cover     从 CONTENT.md 渲染封面叠字层并截图（版式只放槽位）"
+	@echo "make cover-check  封面生成物是否还描述当前清单"
 	@echo ""
 	@echo "改一句文案的正确顺序：make narrate && make timing && make captions && make verify"
 
@@ -74,6 +76,14 @@ content-status:
 # 静帧：只截图不编码，七帧十几秒。确认"这一屏长什么样"的最便宜方式。
 stills:
 	@python3 $(TOOLS)/frames_stills.py --ep $(EP)
+
+# 封面：版式在 publish/cover-overlay.html（只放 `{{c-01}}` 这样的槽位，不放文案），
+# 字在 CONTENT.md 的 `## 封面`。改文案就要重跑，否则 G12.stale 会红。
+cover:
+	@python3 $(TOOLS)/cover_build.py --png
+
+cover-check:
+	@python3 $(TOOLS)/cover_build.py --check
 
 ## ── 重建链 ────────────────────────────────────────────
 narrate:

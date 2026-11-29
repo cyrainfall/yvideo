@@ -55,6 +55,7 @@ make chain      # G1–G8：旁白覆盖 / 新鲜度 / 音轨 / 帧时长 / 时�
 make content    # 只跑屏上内容闸门（改内容时秒级反复用）
 make content-approve  # 确认这一版屏上内容（写 content-lock.json，改稿即作废）
 make stills     # 每帧静帧（只截图不编码，十几秒）——配音之前先看这一屏
+make cover      # 从清单渲染封面叠字层 + 截图（版式里只放槽位）
 make narrate    # 按句合成旁白（句级缓存，改一句只重配一句）
 make index      # 重建 index.html 时间轴（依赖 timing）
 make frames     # 按旁白帧数铺 frame-NN.html，并校准每帧时长
