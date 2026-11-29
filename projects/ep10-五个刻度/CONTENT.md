@@ -26,6 +26,7 @@
 | c-12 | 标注 | S02E04 · 委派 / 团队 / 计划 / 目标 / 待办 | 自有:期号与五层名的拼合，无外部事实 |
 
 ## F1 五个名字
+| f01-10 | 引用 | packages/core/session/src/known-event-types.ts:42-72 | 文件:packages/core/session/src/known-event-types.ts:42 |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
@@ -40,6 +41,7 @@
 | f01-09 | 判据 | 一台机器 | 文案 |
 
 ## F2 一条栈
+| f02-11 | 引用 | packages/core/session/src/known-event-types.ts:42-72 | 文件:packages/core/session/src/known-event-types.ts:42 |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
@@ -55,6 +57,7 @@
 | f02-10 | 金句 | 待办：贯穿全栈的账本 | 文案 |
 
 ## F3 同一个形状
+| f03-09 | 引用 | packages/team/agent-team/src/index.ts:101-103 | 文件:packages/team/agent-team/src/index.ts:101 |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
@@ -68,6 +71,7 @@
 | f03-08 | 判据 | 没生效，先问落在哪一格 | 文案 |
 
 ## F4 先看日志
+| f04-09 | 引用 | demo/receipts-s2/E04-orchestration/event-census.txt | 文件:demo/receipts-s2/E04-orchestration/event-census.txt |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
@@ -81,6 +85,7 @@
 | f04-08 | 判据 | 最软的一层，不用也不影响什么 | 文案 |
 
 ## F5 一个入口
+| f05-07 | 引用 | packages/subagent/subagent/src/index.ts:274-299 | 文件:packages/subagent/subagent/src/index.ts:274 |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
@@ -92,6 +97,7 @@
 | f05-06 | 金句 | 方法存在，就是路由开关 | 文案 |
 
 ## F6 一棵树
+| f06-08 | 引用 | packages/subagent/subagent/src/types.ts:250-264 | 文件:packages/subagent/subagent/src/types.ts:250 |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
@@ -104,6 +110,7 @@
 | f06-07 | 判据 | 结局是 stop reason，不是异常 | 文案 |
 
 ## F7 不用锁
+| f07-09 | 引用 | packages/team/agent-team/src/task-board.ts:129-134 | 文件:packages/team/agent-team/src/task-board.ts:129 |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
@@ -117,6 +124,7 @@
 | f07-08 | 金句 | 锁防同时写，修订号防写错版本 | 文案 |
 
 ## F8 最软的一层
+| f08-09 | 引用 | packages/plan/plan-mode/src/index.ts:49-56 | 文件:packages/plan/plan-mode/src/index.ts:49 |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
@@ -130,6 +138,7 @@
 | f08-08 | 判据 | 只改提示词，不改权限 | 文案 |
 
 ## F9 两套状态
+| f09-10 | 引用 | packages/goal/goal/src/types.ts:97-98 | 文件:packages/goal/goal/src/types.ts:97 |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
@@ -144,6 +153,7 @@
 | f09-09 | 判据 | 预算耗尽，先记受阻 | 文件:packages/goal/goal-round-driver/src/index.ts:182 |
 
 ## F10 五个刻度
+| f10-09 | 引用 | packages/subagent/subagent/src/manager.ts:791-801 | 文件:packages/subagent/subagent/src/manager.ts:791 |
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-09 · 两套状态</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f9{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f9 *{box-sizing:border-box;margin:0;padding:0}
+        #f9 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f9 .plane{position:absolute;inset:0}
+
+        #f9 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f9 .chrome .r{color:var(--muted)}
+        #f9 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f9 .h{position:absolute;left:6cqw;top:13.6%;font-weight:800;font-size:4.8cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+
+        #f9 .sheet{position:absolute;left:10cqw;width:58cqw;border:1px solid var(--line2)}
+        #f9 .s1{top:26.4%;height:21cqh}
+        #f9 .s2{top:53.0%;height:13.4cqh}
+
+        #f9 .lab1{position:absolute;left:12cqw;top:28.6%;font-weight:700;font-size:2.1cqw;color:var(--text);white-space:nowrap}
+        #f9 .phases{position:absolute;left:12cqw;top:35.4%;font-family:'JB',monospace;font-size:1.55cqw;
+          color:var(--muted);white-space:nowrap}
+        #f9 .blk{position:absolute;left:12cqw;top:41.6%;font-size:1.6cqw;color:var(--muted);white-space:nowrap}
+
+        #f9 .lab2{position:absolute;left:12cqw;top:55.4%;font-weight:700;font-size:2.1cqw;color:var(--text);white-space:nowrap}
+        #f9 .act{position:absolute;left:12cqw;top:61.4%;font-family:'JB',monospace;font-size:1.7cqw;
+          color:var(--accent);white-space:nowrap}
+        #f9 .nopersist{position:absolute;left:30cqw;top:61.8%;font-size:1.6cqw;color:var(--muted);white-space:nowrap}
+
+        #f9 .rev{position:absolute;left:72cqw;top:30.4%;border:1px solid var(--line2);padding:1.3cqh 1.5cqw;
+          font-family:'JB',monospace;font-size:1.5cqw;color:var(--text);white-space:nowrap}
+
+        #f9 .verdict{position:absolute;left:6cqw;top:74.2%;font-weight:700;font-size:2.1cqw;letter-spacing:-.01em;
+          color:var(--paper);white-space:nowrap}
+
+        #f9 .cite{position:absolute;left:6cqw;top:81.2%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f9 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f9" data-composition-id="frame-09" data-width="1920" data-height="1080" data-duration="26.017">
+        <div id="f9-clip" class="clip" data-start="0" data-duration="26.017" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f9-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.10</span><span class="r">09 — 10</span></div>
+            <div class="rule" id="f9-rule"></div>
+
+            <div class="h" id="f9-h">两套状态</div>
+
+            <div class="sheet s1" id="f9-s1"></div>
+            <div class="lab1" id="f9-lab1">持久阶段</div>
+            <div class="phases" id="f9-phases">active / paused / blocked / complete</div>
+            <div class="blk" id="f9-blk">blocked 带 code 与 message</div>
+
+            <div class="sheet s2" id="f9-s2"></div>
+            <div class="lab2" id="f9-lab2">进程本地</div>
+            <div class="act" id="f9-act">activation</div>
+            <div class="nopersist" id="f9-nopersist">永不落盘</div>
+
+            <div class="rev" id="f9-rev">revision +1</div>
+
+            <div class="verdict" id="f9-verdict">预算耗尽，先记受阻</div>
+
+            <div class="cite" id="f9-cite">packages/goal/goal/src/types.ts:97-98</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f9");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 目标把两套状态叠在一起。
+          tl.fromTo(q("#f9-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f9-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 2.20 一套是持久阶段：进行中、暂停、受阻、完成。
+          tl.fromTo(q("#f9-s1"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 2.3);
+          tl.fromTo(q("#f9-lab1"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 2.5);
+          tl.fromTo(q("#f9-phases"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 2.9);
+          tl.fromTo(q("#f9-blk"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 3.6);
+
+          // 8.20 另一套是 activation，进程本地的续跑资格，永不落盘。
+          tl.fromTo(q("#f9-s2"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 8.3);
+          tl.fromTo(q("#f9-lab2"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 8.5);
+          tl.fromTo(q("#f9-act"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 8.9);
+          tl.fromTo(q("#f9-nopersist"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 9.6);
+
+          // 13.42 修改都带修订号，每次加一。
+          tl.fromTo(q("#f9-rev"), { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 13.5);
+
+          // 19.67 预算耗尽，先记受阻——这是唯一因为问题停下的状态。
+          tl.fromTo(q("#f9-verdict"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 19.8);
+
+          tl.fromTo(q("#f9-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 22.42);
+          tl.fromTo(q("#f9-prog"), { scaleX: 0 }, { scaleX: 1, duration: 26.017, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-09"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

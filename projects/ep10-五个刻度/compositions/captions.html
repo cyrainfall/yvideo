@@ -1,0 +1,86 @@
+<template id="captions-template" data-composition-id="captions" data-width="1920" data-height="1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face{font-family:'Inter';src:url('assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+  #captions-root{position:absolute;inset:0;pointer-events:none}
+  .caption-stage{position:absolute;left:0;right:0;top:900px;height:180px;display:flex;align-items:center;justify-content:center}
+  .caption-group{position:absolute;left:0;right:0;top:0;height:100%;display:flex;align-items:center;justify-content:center;opacity:0}
+  .caption-line{font-family:'Inter',sans-serif;font-weight:500;font-size:31px;line-height:1.2;letter-spacing:.005em;
+    color:#E9E4D8;display:flex;flex-wrap:nowrap;gap:.02em;white-space:nowrap;max-width:92%}
+  .caption-word{display:inline-block;color:#6E747F;will-change:transform}
+  #captions-root[data-mode="line"] .caption-word,
+  #captions-root[data-mode="keyword"] .caption-word,
+  #captions-root[data-mode="reveal"] .caption-word{color:#E9E4D8}
+  .caption-word.is-active{color:#5C78FF}
+  .caption-word.is-spoken{color:#E9E4D8;box-shadow:none}
+  #captions-root[data-mode="keyword"] .caption-word.cap-key{color:#6F86FF}
+</style>
+<div id="captions-root" data-mode="line" data-composition-id="captions" data-timeline-locked data-start="0" data-duration="207.133" data-fps="30" data-width="1920" data-height="1080">
+  <div class="caption-layer" aria-hidden="true"><div id="caption-stage" class="caption-stage"></div></div>
+</div>
+<script>
+  var GROUPS = [{"id":"caption-group-0","frame":1,"start":0.0,"end":3.723,"text":"委派、团队、计划、目标、待办。","words":[{"id":"caption-word-0-0","text":"委派、团队、计划、目标、待办。","start":0.0,"end":3.503,"key":false}]},{"id":"caption-group-1","frame":1,"start":3.723,"end":6.442,"text":"多智能体这一层，有五个名字。","words":[{"id":"caption-word-1-0","text":"多智能体这一层，有五个名字。","start":3.723,"end":6.222,"key":false}]},{"id":"caption-group-2","frame":1,"start":6.442,"end":8.688,"text":"按功能看，像五个模块。","words":[{"id":"caption-word-2-0","text":"按功能看，像五个模块。","start":6.442,"end":8.468,"key":false}]},{"id":"caption-group-3","frame":1,"start":8.688,"end":12.09,"text":"按代码看，是一台机器的五个刻度。","words":[{"id":"caption-word-3-0","text":"按代码看，是一台机器的五个刻度。","start":8.688,"end":11.59,"key":false}]},{"id":"caption-group-4","frame":2,"start":12.09,"end":14.397,"text":"从上往下，它们是一条栈。","words":[{"id":"caption-word-4-0","text":"从上往下，它们是一条栈。","start":12.09,"end":14.177,"key":false}]},{"id":"caption-group-5","frame":2,"start":14.397,"end":16.752,"text":"委派决定谁来执行。","words":[{"id":"caption-word-5-0","text":"委派决定谁来执行。","start":14.397,"end":16.532,"key":false}]},{"id":"caption-group-6","frame":2,"start":16.752,"end":19.732,"text":"团队决定多个执行者怎么共享任务。","words":[{"id":"caption-word-6-0","text":"团队决定多个执行者怎么共享任务。","start":16.752,"end":19.512,"key":false}]},{"id":"caption-group-7","frame":2,"start":19.732,"end":23.262,"text":"计划约束当前这一轮，目标约束跨轮。","words":[{"id":"caption-word-7-0","text":"计划约束当前这一轮，目标约束跨轮。","start":19.732,"end":23.042,"key":false}]},{"id":"caption-group-8","frame":2,"start":23.262,"end":27.728,"text":"待办不占一层，它是贯穿全栈的账本。","words":[{"id":"caption-word-8-0","text":"待办不占一层，它是贯穿全栈的账本。","start":23.262,"end":27.228,"key":false}]},{"id":"caption-group-9","frame":3,"start":27.728,"end":29.585,"text":"五者共用同一个形状。","words":[{"id":"caption-word-9-0","text":"五者共用同一个形状。","start":27.728,"end":29.365,"key":false}]},{"id":"caption-group-10","frame":3,"start":29.585,"end":32.938,"text":"第一格是日志事件，唯一真相。","words":[{"id":"caption-word-10-0","text":"第一格是日志事件，唯一真相。","start":29.585,"end":32.718,"key":false}]},{"id":"caption-group-11","frame":3,"start":32.938,"end":36.24,"text":"第二格是投影，也就是读模型。","words":[{"id":"caption-word-11-0","text":"第二格是投影，也就是读模型。","start":32.938,"end":36.021,"key":false}]},{"id":"caption-group-12","frame":3,"start":36.24,"end":40.092,"text":"第三格是步骤边界，准入在那儿发生。","words":[{"id":"caption-word-12-0","text":"第三格是步骤边界，准入在那儿发生。","start":36.24,"end":39.872,"key":false}]},{"id":"caption-group-13","frame":3,"start":40.092,"end":44.632,"text":"所以状态没生效，先问它落在哪一格。","words":[{"id":"caption-word-13-0","text":"所以状态没生效，先问它落在哪一格。","start":40.092,"end":44.132,"key":false}]},{"id":"caption-group-14","frame":4,"start":44.632,"end":47.023,"text":"先看这台机器自己的日志。","words":[{"id":"caption-word-14-0","text":"先看这台机器自己的日志。","start":44.632,"end":46.803,"key":false}]},{"id":"caption-group-15","frame":4,"start":47.023,"end":53.153,"text":"到这一刻，四百三十七份会话，全部解开，只数事件。","words":[{"id":"caption-word-15-0","text":"到这一刻，四百三十七份会话，全部解开，只数事件。","start":47.023,"end":52.933,"key":false}]},{"id":"caption-group-16","frame":4,"start":53.153,"end":55.883,"text":"子代理目录，两百七十八条。","words":[{"id":"caption-word-16-0","text":"子代理目录，两百七十八条。","start":53.153,"end":55.663,"key":false}]},{"id":"caption-group-17","frame":4,"start":55.883,"end":58.103,"text":"待办写入，九十九条。","words":[{"id":"caption-word-17-0","text":"待办写入，九十九条。","start":55.883,"end":57.883,"key":false}]},{"id":"caption-group-18","frame":4,"start":58.103,"end":60.451,"text":"团队任务，三十三条。","words":[{"id":"caption-word-18-0","text":"团队任务，三十三条。","start":58.103,"end":60.231,"key":false}]},{"id":"caption-group-19","frame":4,"start":60.451,"end":62.649,"text":"目标变更，三十条。","words":[{"id":"caption-word-19-0","text":"目标变更，三十条。","start":60.451,"end":62.429,"key":false}]},{"id":"caption-group-20","frame":4,"start":62.649,"end":64.89,"text":"计划模式，零条。","words":[{"id":"caption-word-20-0","text":"计划模式，零条。","start":62.649,"end":64.67,"key":false}]},{"id":"caption-group-21","frame":4,"start":64.89,"end":70.229,"text":"零条不是坏了——这一层最软，不用也不影响什么。","words":[{"id":"caption-word-21-0","text":"零条不是坏了——这一层最软，不用也不影响什么。","start":64.89,"end":69.729,"key":false}]},{"id":"caption-group-22","frame":5,"start":70.229,"end":71.254,"text":"回到栈顶。","words":[{"id":"caption-word-22-0","text":"回到栈顶。","start":70.229,"end":71.034,"key":false}]},{"id":"caption-group-23","frame":5,"start":71.254,"end":73.262,"text":"委派只有一个入口。","words":[{"id":"caption-word-23-0","text":"委派只有一个入口。","start":71.254,"end":73.042,"key":false}]},{"id":"caption-group-24","frame":5,"start":73.262,"end":77.379,"text":"本地可继续的和外部一次的，走同一个函数。","words":[{"id":"caption-word-24-0","text":"本地可继续的和外部一次的，走同一个函数。","start":73.262,"end":77.159,"key":false}]},{"id":"caption-group-25","frame":5,"start":77.379,"end":80.845,"text":"分岔不看配置，看方法在不在。","words":[{"id":"caption-word-25-0","text":"分岔不看配置，看方法在不在。","start":77.379,"end":80.625,"key":false}]},{"id":"caption-group-26","frame":5,"start":80.845,"end":83.772,"text":"有准备可继续的那个方法，走本地。","words":[{"id":"caption-word-26-0","text":"有准备可继续的那个方法，走本地。","start":80.845,"end":83.552,"key":false}]},{"id":"caption-group-27","frame":5,"start":83.772,"end":86.659,"text":"只有启动方法的，走外部一次。","words":[{"id":"caption-word-27-0","text":"只有启动方法的，走外部一次。","start":83.772,"end":86.159,"key":false}]},{"id":"caption-group-28","frame":6,"start":86.659,"end":90.182,"text":"子代理组成一棵树，根的名字固定是 lead。","words":[{"id":"caption-word-28-0","text":"子代理组成一棵树，根的名字固定是 lead。","start":86.659,"end":89.962,"key":false}]},{"id":"caption-group-29","frame":6,"start":90.182,"end":93.936,"text":"派活只拿回一个名字，拿不回它的产出。","words":[{"id":"caption-word-29-0","text":"派活只拿回一个名字，拿不回它的产出。","start":90.182,"end":93.716,"key":false}]},{"id":"caption-group-30","frame":6,"start":93.936,"end":97.988,"text":"列表里的 running，只表示它还活着，不表示做完。","words":[{"id":"caption-word-30-0","text":"列表里的 running，只表示它还活着，不表示做完。","start":93.936,"end":97.768,"key":false}]},{"id":"caption-group-31","frame":6,"start":97.988,"end":100.047,"text":"子级失败也不是异常。","words":[{"id":"caption-word-31-0","text":"子级失败也不是异常。","start":97.988,"end":99.827,"key":false}]},{"id":"caption-group-32","frame":6,"start":100.047,"end":107.745,"text":"结局是 stop reason，五个值：完成、中止、错误、超 token、拒答。","words":[{"id":"caption-word-32-0","text":"结局是 stop reason，五个值：完成、中止、错误、超 token、拒答。","start":100.047,"end":107.525,"key":false}]},{"id":"caption-group-33","frame":6,"start":107.745,"end":111.3,"text":"结果照常返回，由工具层映射成失败。","words":[{"id":"caption-word-33-0","text":"结果照常返回，由工具层映射成失败。","start":107.745,"end":110.8,"key":false}]},{"id":"caption-group-34","frame":7,"start":111.3,"end":113.84,"text":"团队换了个办法：不用锁。","words":[{"id":"caption-word-34-0","text":"团队换了个办法：不用锁。","start":111.3,"end":113.62,"key":false}]},{"id":"caption-group-35","frame":7,"start":113.84,"end":116.307,"text":"每条任务存一份完整快照。","words":[{"id":"caption-word-35-0","text":"每条任务存一份完整快照。","start":113.84,"end":116.087,"key":false}]},{"id":"caption-group-36","frame":7,"start":116.307,"end":119.535,"text":"每次获准的修改，revision 加一。","words":[{"id":"caption-word-36-0","text":"每次获准的修改，revision 加一。","start":116.307,"end":119.315,"key":false}]},{"id":"caption-group-37","frame":7,"start":119.535,"end":123.178,"text":"提交要带期望的 revision，对不上就拒绝。","words":[{"id":"caption-word-37-0","text":"提交要带期望的 revision，对不上就拒绝。","start":119.535,"end":122.958,"key":false}]},{"id":"caption-group-38","frame":7,"start":123.178,"end":126.967,"text":"依赖必须无环，也不能指向已删除的任务。","words":[{"id":"caption-word-38-0","text":"依赖必须无环，也不能指向已删除的任务。","start":123.178,"end":126.747,"key":false}]},{"id":"caption-group-39","frame":7,"start":126.967,"end":130.66,"text":"写范围只是提示，重叠只产生警告。","words":[{"id":"caption-word-39-0","text":"写范围只是提示，重叠只产生警告。","start":126.967,"end":130.16,"key":false}]},{"id":"caption-group-40","frame":8,"start":130.66,"end":132.346,"text":"计划是最软的一层。","words":[{"id":"caption-word-40-0","text":"计划是最软的一层。","start":130.66,"end":132.126,"key":false}]},{"id":"caption-group-41","frame":8,"start":132.346,"end":137.509,"text":"它的全部状态，就是一条日志：开，或者关。","words":[{"id":"caption-word-41-0","text":"它的全部状态，就是一条日志：开，或者关。","start":132.346,"end":137.289,"key":false}]},{"id":"caption-group-42","frame":8,"start":137.509,"end":142.626,"text":"切换有四种结局：立即提交、排队、取消、无变化。","words":[{"id":"caption-word-42-0","text":"切换有四种结局：立即提交、排队、取消、无变化。","start":137.509,"end":142.406,"key":false}]},{"id":"caption-group-43","frame":8,"start":142.626,"end":147.058,"text":"轮次开着时只能排队，等到轮内 pre-step 才提交。","words":[{"id":"caption-word-43-0","text":"轮次开着时只能排队，等到轮内 pre-step 才提交。","start":142.626,"end":146.838,"key":false}]},{"id":"caption-group-44","frame":8,"start":147.058,"end":150.84,"text":"它不改权限，只改下一轮提示词里的一段。","words":[{"id":"caption-word-44-0","text":"它不改权限，只改下一轮提示词里的一段。","start":147.058,"end":150.34,"key":false}]},{"id":"caption-group-45","frame":9,"start":150.84,"end":153.043,"text":"目标把两套状态叠在一起。","words":[{"id":"caption-word-45-0","text":"目标把两套状态叠在一起。","start":150.84,"end":152.823,"key":false}]},{"id":"caption-group-46","frame":9,"start":153.043,"end":159.039,"text":"一套是持久阶段：进行中、暂停、受阻、完成。","words":[{"id":"caption-word-46-0","text":"一套是持久阶段：进行中、暂停、受阻、完成。","start":153.043,"end":158.819,"key":false}]},{"id":"caption-group-47","frame":9,"start":159.039,"end":164.26,"text":"另一套是 activation，进程本地的续跑资格，永不落盘。","words":[{"id":"caption-word-47-0","text":"另一套是 activation，进程本地的续跑资格，永不落盘。","start":159.039,"end":164.04,"key":false}]},{"id":"caption-group-48","frame":9,"start":164.26,"end":166.867,"text":"修改都带修订号，每次加一。","words":[{"id":"caption-word-48-0","text":"修改都带修订号，每次加一。","start":164.26,"end":166.647,"key":false}]},{"id":"caption-group-49","frame":9,"start":166.867,"end":170.508,"text":"只有获准的用户轮次，才推进轮次计数。","words":[{"id":"caption-word-49-0","text":"只有获准的用户轮次，才推进轮次计数。","start":166.867,"end":170.288,"key":false}]},{"id":"caption-group-50","frame":9,"start":170.508,"end":176.857,"text":"预算耗尽，先记受阻——这是唯一因为问题停下的状态。","words":[{"id":"caption-word-50-0","text":"预算耗尽，先记受阻——这是唯一因为问题停下的状态。","start":170.508,"end":176.357,"key":false}]},{"id":"caption-group-51","frame":10,"start":176.857,"end":182.524,"text":"待办刻意最小：一条只有内容和三种状态，没有 id。","words":[{"id":"caption-word-51-0","text":"待办刻意最小：一条只有内容和三种状态，没有 id。","start":176.857,"end":182.304,"key":false}]},{"id":"caption-group-52","frame":10,"start":182.524,"end":185.249,"text":"每次整表替换，最后一份说了算。","words":[{"id":"caption-word-52-0","text":"每次整表替换，最后一份说了算。","start":182.524,"end":185.029,"key":false}]},{"id":"caption-group-53","frame":10,"start":185.249,"end":187.203,"text":"于是它不需要稳定身份。","words":[{"id":"caption-word-53-0","text":"于是它不需要稳定身份。","start":185.249,"end":186.983,"key":false}]},{"id":"caption-group-54","frame":10,"start":187.203,"end":189.306,"text":"五个刻度，五种硬度。","words":[{"id":"caption-word-54-0","text":"五个刻度，五种硬度。","start":187.203,"end":189.086,"key":false}]},{"id":"caption-group-55","frame":10,"start":189.306,"end":192.986,"text":"委派靠身份和容量，团队靠修订号","words":[{"id":"caption-word-55-0","text":"委派靠身份和容量，团队靠修订号","start":189.306,"end":192.986,"key":false}]},{"id":"caption-group-56","frame":10,"start":192.986,"end":196.404,"text":"目标靠预算，计划只有一条日志","words":[{"id":"caption-word-56-0","text":"目标靠预算，计划只有一条日志","start":192.986,"end":196.404,"key":false}]},{"id":"caption-group-57","frame":10,"start":196.404,"end":198.201,"text":"待办整表覆盖。","words":[{"id":"caption-word-57-0","text":"待办整表覆盖。","start":196.404,"end":197.981,"key":false}]},{"id":"caption-group-58","frame":10,"start":198.201,"end":201.352,"text":"这不是五个功能，是一台机器。","words":[{"id":"caption-word-58-0","text":"这不是五个功能，是一台机器。","start":198.201,"end":201.132,"key":false}]},{"id":"caption-group-59","frame":10,"start":201.352,"end":206.933,"text":"下一集，看一队 agent 各说各话——流回来的字节长什么样。","words":[{"id":"caption-word-59-0","text":"下一集，看一队 agent 各说各话——流回来的字节长什么样。","start":201.352,"end":206.583,"key":false}]}];
+  var DURATION = 207.133;
+  var MODE = "line";
+  (function () {
+    var stage = document.getElementById("caption-stage");
+    GROUPS.forEach(function (group, g) {
+      var groupEl = document.createElement("div");
+      groupEl.className = "caption-group";
+      groupEl.id = "caption-group-" + g;
+      var line = document.createElement("div");
+      line.className = "caption-line";
+      (group.words || []).forEach(function (w, i) {
+        var span = document.createElement("span");
+        span.className = "caption-word" + (w.key ? " cap-key" : "");
+        span.id = "caption-word-" + g + "-" + i;
+        span.textContent = String(w.text);
+        line.appendChild(span);
+      });
+      groupEl.appendChild(line);
+      stage.appendChild(groupEl);
+    });
+
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+
+    GROUPS.forEach(function (group, g) {
+      var groupEl = document.getElementById("caption-group-" + g);
+      var words = group.words || [];
+      var start = Math.max(0, Number(group.start));
+      var end = Math.max(start + 0.1, Number(group.end));
+
+      tl.set(groupEl, { opacity: 1 }, start);
+      tl.set(groupEl, { opacity: 0 }, end);
+
+      if (MODE === "line" || MODE === "keyword") {
+        tl.fromTo(groupEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .24, ease: "power2.out" }, start);
+        tl.to(groupEl, { opacity: 0, duration: .2 }, end);
+      } else if (MODE === "reveal") {
+        tl.set(groupEl, { opacity: 1 }, start);
+        tl.set(groupEl, { opacity: 0 }, end);
+        words.forEach(function (w, i) {
+          var el = document.getElementById("caption-word-" + g + "-" + i);
+          tl.fromTo(el, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .18, ease: "power2.out" },
+            Math.max(start, Number(w.start)));
+        });
+      } else {
+        words.forEach(function (w, i) {
+          var el = document.getElementById("caption-word-" + g + "-" + i);
+          var at = Math.max(start, Number(w.start));
+          tl.set(el, { className: "caption-word" }, start);
+          tl.set(el, { className: "caption-word is-active" }, at);
+          if (i + 1 < words.length) {
+            tl.set(el, { className: "caption-word is-spoken" }, Math.max(at, Number(words[i + 1].start)));
+          }
+        });
+        var lastEl = document.getElementById("caption-word-" + g + "-" + (words.length - 1));
+        tl.set(lastEl, { className: "caption-word is-spoken" }, Math.min(end, Number(words[words.length - 1].end) + 0.12));
+      }
+    });
+
+    tl.to({}, { duration: DURATION }, 0);
+    window.__timelines["captions"] = tl;
+  })();
+</script>
+</template>

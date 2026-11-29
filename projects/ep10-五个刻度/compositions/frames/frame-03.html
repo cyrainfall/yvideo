@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-03 · 同一个形状</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f3{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f3 *{box-sizing:border-box;margin:0;padding:0}
+        #f3 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f3 .plane{position:absolute;inset:0}
+
+        #f3 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f3 .chrome .r{color:var(--muted)}
+        #f3 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f3 .h{position:absolute;left:6cqw;top:14.6%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+
+        #f3 .col{position:absolute;top:35.2%;width:20cqw}
+        #f3 .c1{left:12.8cqw}#f3 .c2{left:41.2cqw}#f3 .c3{left:69.6cqw}
+        #f3 .cell{font-weight:700;font-size:2.9cqw;letter-spacing:-.015em;color:var(--text);white-space:nowrap}
+        #f3 .cap{margin-top:1.4cqh;font-size:1.65cqw;color:var(--muted);white-space:nowrap}
+
+        #f3 .arrow{position:absolute;top:37.6%;width:4.4cqw;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f3 .a1{left:34.2cqw}#f3 .a2{left:62.6cqw}
+        #f3 .arrow::after{content:"";position:absolute;right:0;top:-.55cqh;width:1.1cqh;height:1.1cqh;
+          border-top:1px solid var(--line2);border-right:1px solid var(--line2);transform:rotate(45deg)}
+
+        /* 唯一的蓝：闸 */
+        #f3 .gate{position:absolute;left:67.4cqw;top:33.4%;width:2px;height:11cqh;background:var(--accent);transform-origin:50% 0}
+
+        #f3 .verdict{position:absolute;left:6cqw;top:66.4%;font-weight:700;font-size:2.2cqw;letter-spacing:-.01em;
+          color:var(--paper);white-space:nowrap}
+
+        #f3 .cite{position:absolute;left:6cqw;top:81.2%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f3 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f3" data-composition-id="frame-03" data-width="1920" data-height="1080" data-duration="16.904">
+        <div id="f3-clip" class="clip" data-start="0" data-duration="16.904" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f3-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.10</span><span class="r">03 — 10</span></div>
+            <div class="rule" id="f3-rule"></div>
+
+            <div class="h" id="f3-h">同一个形状</div>
+
+            <div class="col c1" id="f3-c1">
+              <div class="cell">日志事件</div>
+              <div class="cap">唯一真相</div>
+            </div>
+            <div class="col c2" id="f3-c2">
+              <div class="cell">投影</div>
+              <div class="cap">读模型</div>
+            </div>
+            <div class="col c3" id="f3-c3">
+              <div class="cell">步骤边界</div>
+              <div class="cap">准入</div>
+            </div>
+
+            <div class="arrow a1" id="f3-a1"></div>
+            <div class="arrow a2" id="f3-a2"></div>
+            <div class="gate" id="f3-gate"></div>
+
+            <div class="verdict" id="f3-verdict">没生效，先问落在哪一格</div>
+
+            <div class="cite" id="f3-cite">packages/team/agent-team/src/index.ts:101-103</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f3");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 五者共用同一个形状。
+          tl.fromTo(q("#f3-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f3-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 1.86 第一格是日志事件，唯一真相。
+          tl.fromTo(q("#f3-c1"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 1.95);
+
+          // 5.21 第二格是投影，也就是读模型。
+          tl.fromTo(q("#f3-a1"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 5.05);
+          tl.fromTo(q("#f3-c2"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 5.3);
+
+          // 8.51 第三格是步骤边界，准入在那儿发生。
+          tl.fromTo(q("#f3-a2"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 8.35);
+          tl.fromTo(q("#f3-c3"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 8.6);
+          tl.fromTo(q("#f3-gate"), { scaleY: 0 }, { scaleY: 1, duration: .55, ease: P }, 8.6);
+
+          // 12.36 所以状态没生效，先问它落在哪一格。
+          tl.fromTo(q("#f3-verdict"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 12.45);
+
+          tl.fromTo(q("#f3-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 13.3);
+          tl.fromTo(q("#f3-prog"), { scaleX: 0 }, { scaleX: 1, duration: 16.904, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-03"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
