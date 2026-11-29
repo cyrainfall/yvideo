@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-03 · 一个编号</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f3{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f3 *{box-sizing:border-box;margin:0;padding:0}
+        #f3 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f3 .plane{position:absolute;inset:0}
+
+        #f3 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f3 .chrome .r{color:var(--muted)}
+        #f3 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f3 .h{position:absolute;left:6cqw;top:13.8%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+        #f3 .k{position:absolute;left:6cqw;top:26.4%;font-size:1.9cqw;font-weight:500;color:var(--muted);white-space:nowrap}
+        #f3 .idx{position:absolute;left:44cqw;top:23.4%;font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;
+          text-transform:uppercase;color:var(--muted);white-space:nowrap}
+        #f3 .badges{position:absolute;left:44cqw;top:29.4%;font-family:'JB',monospace;font-size:1.9cqw;color:var(--paper);white-space:nowrap}
+
+        #f3 .lane{position:absolute;left:6cqw;width:34cqw;height:1px;background:var(--line);transform-origin:0 50%}
+        #f3 .l1{top:34%} #f3 .l2{top:43%} #f3 .l3{top:52%}
+        #f3 .seg{position:absolute;top:-7px;height:14px;background:var(--line2);transform-origin:0 50%}
+        #f3 .s1{left:2cqw;width:8cqw} #f3 .s2{left:12cqw;width:11cqw} #f3 .s3{left:5cqw;width:14cqw}
+        #f3 .seg b{display:block;width:100%;height:100%;background:var(--accent);opacity:.0}
+
+        #f3 .funnel{position:absolute;left:50cqw;top:33.6%;width:22cqw;height:22cqh;border:1px solid var(--accent);
+          display:flex;align-items:center;justify-content:center;padding:0 1.6cqw;text-align:center}
+        #f3 .funnel span{font-family:'JB',monospace;font-size:1.6cqw;line-height:1.6;color:var(--text)}
+
+        #f3 .out{position:absolute;left:76.4cqw;top:38%;width:9.4cqw;height:6.4cqh;border:1px solid var(--line2)}
+        #f3 .out2{top:49.2%}
+
+        #f3 .impl{position:absolute;left:50cqw;top:61.4%;font-size:1.8cqw;font-weight:600;color:var(--muted);white-space:nowrap}
+        #f3 .quip{position:absolute;left:6cqw;top:76%;font-weight:700;font-size:2.4cqw;letter-spacing:-.01em;
+          color:var(--paper);white-space:nowrap}
+
+        #f3 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f3" data-composition-id="frame-03" data-width="1920" data-height="1080" data-duration="17.266">
+        <div id="f3-clip" class="clip" data-start="0" data-duration="17.266" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f3-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.11</span><span class="r">03 — 11</span></div>
+            <div class="rule" id="f3-rule"></div>
+
+            <div class="h" id="f3-h">一个编号</div>
+            <div class="k" id="f3-k">块开始 · 定编号</div>
+            <div class="idx" id="f3-idx">index</div>
+            <div class="badges" id="f3-badges">0 / 1 / 2</div>
+
+            <div class="lane l1" id="f3-l1"><div class="seg s1" id="f3-s1"></div></div>
+            <div class="lane l2" id="f3-l2"><div class="seg s2" id="f3-s2"></div></div>
+            <div class="lane l3" id="f3-l3"><div class="seg s3" id="f3-s3"></div></div>
+
+            <div class="funnel" id="f3-funnel"><span>块结束 · 交付成品</span></div>
+            <div class="out" id="f3-out1"></div>
+            <div class="out out2" id="f3-out2"></div>
+
+            <div class="impl" id="f3-impl">组装只有一个实现</div>
+            <div class="quip" id="f3-quip">两块交错，也不会串</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f3");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          tl.fromTo(q("#f3-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f3-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+          tl.fromTo(q("#f3-k"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, .9);
+
+          // 0.00 增量是交错的，全靠编号归位。
+          tl.fromTo([q("#f3-l1"), q("#f3-l2"), q("#f3-l3")], { scaleX: 0 }, { scaleX: 1, duration: .7, ease: P, stagger: .12 }, 1.2);
+          tl.fromTo([q("#f3-s1"), q("#f3-s2"), q("#f3-s3")], { scaleX: 0 }, { scaleX: 1, duration: .6, ease: P, stagger: .14 }, 1.6);
+          tl.fromTo([q("#f3-l1"), q("#f3-l2"), q("#f3-l3")], { opacity: 0 }, { opacity: 1, duration: .3, ease: P, stagger: .1 }, 1.1);
+
+          // 3.00 块开始时定下编号，之后的增量都带着它。
+          tl.fromTo(q("#f3-idx"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 3.0);
+          tl.fromTo(q("#f3-badges"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .45, ease: P }, 3.2);
+
+          // 7.31 块结束交付的是成品，不是一堆增量。
+          tl.fromTo(q("#f3-funnel"), { opacity: 0, scale: .94 }, { opacity: 1, scale: 1, duration: .6, ease: P }, 7.31);
+          tl.fromTo([q("#f3-out1"), q("#f3-out2")], { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .45, ease: P, stagger: .18 }, 7.9);
+
+          // 10.83 消费方不用自己拼，拼装只有一个实现。
+          tl.fromTo(q("#f3-impl"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .45, ease: P }, 10.83);
+
+          // 14.47 两块交错出现，也不会串。
+          tl.fromTo(q("#f3-quip"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 14.47);
+
+          tl.fromTo(q("#f3-prog"), { scaleX: 0 }, { scaleX: 1, duration: 17.266, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-03"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

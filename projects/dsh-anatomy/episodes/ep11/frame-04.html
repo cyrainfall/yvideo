@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-04 · 可逆的折叠</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f4{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f4 *{box-sizing:border-box;margin:0;padding:0}
+        #f4 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f4 .plane{position:absolute;inset:0}
+
+        #f4 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f4 .chrome .r{color:var(--muted)}
+        #f4 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f4 .h{position:absolute;left:6cqw;top:13.8%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+        #f4 .cap{position:absolute;top:27.4%;font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.14em;
+          text-transform:uppercase;color:var(--muted);white-space:nowrap}
+        #f4 .cap-l{left:6cqw} #f4 .cap-r{left:68cqw}
+
+        #f4 .raw{position:absolute;left:6cqw;top:33.4%;width:26cqw;height:28cqh;border:1px dashed var(--line2);
+          background:repeating-linear-gradient(0deg,var(--muted) 0 1px,transparent 1px 0.5cqh);
+          opacity:.85;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+        #f4 .card{position:absolute;left:68cqw;top:33.4%;width:26cqw;height:28cqh;border:1px solid var(--accent);
+          display:flex;align-items:center;justify-content:center;padding:0 1.4cqw}
+        #f4 .card span{font-family:'JB',monospace;font-size:1.75cqw;line-height:1.7;color:var(--text);text-align:center}
+
+        #f4 .arrow{position:absolute;left:34.4cqw;top:45.4%;width:30cqw;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f4 .ah{position:absolute;width:12px;height:12px;border-top:1px solid var(--line2);border-right:1px solid var(--line2)}
+        #f4 .ah-l{left:34.4cqw;top:45.4%;transform:translateY(-6px) rotate(-135deg)}
+        #f4 .ah-r{left:64.4cqw;top:45.4%;transform:translateY(-6px) rotate(45deg)}
+
+        #f4 .fn{position:absolute;left:34.4cqw;top:38.2%;font-family:'JB',monospace;font-size:1.6cqw;color:var(--paper);white-space:nowrap}
+        #f4 .bound{position:absolute;left:34.4cqw;top:50.4%;font-size:1.8cqw;font-weight:600;color:var(--accent);white-space:nowrap}
+        #f4 .ann{position:absolute;left:68cqw;top:64.4%;font-size:1.7cqw;font-weight:500;color:var(--muted);white-space:nowrap}
+        #f4 .cite{position:absolute;left:6cqw;top:70.4%;font-family:'JB',monospace;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f4 .quip{position:absolute;left:6cqw;top:77%;font-weight:700;font-size:2.3cqw;letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+
+        #f4 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f4" data-composition-id="frame-04" data-width="1920" data-height="1080" data-duration="22.842">
+        <div id="f4-clip" class="clip" data-start="0" data-duration="22.842" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f4-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.11</span><span class="r">04 — 11</span></div>
+            <div class="rule" id="f4-rule"></div>
+
+            <div class="h" id="f4-h">可逆的折叠</div>
+            <div class="cap cap-l" id="f4-capl">原始分片</div>
+            <div class="cap cap-r" id="f4-capr">落盘记录</div>
+
+            <div class="raw" id="f4-raw"></div>
+            <div class="card" id="f4-card"><span>time0 + dt[] + texts[]</span></div>
+
+            <div class="arrow" id="f4-arrow"></div>
+            <div class="ah ah-l" id="f4-ahl"></div>
+            <div class="ah ah-r" id="f4-ahr"></div>
+
+            <div class="fn" id="f4-fn">expandAssistantStream</div>
+            <div class="bound" id="f4-bound">每个边界都在</div>
+            <div class="ann" id="f4-ann">起点时间 + 每个间隔</div>
+            <div class="cite" id="f4-cite">assistant-stream.ts:201</div>
+            <div class="quip" id="f4-quip">展不开，计费、追踪、重放全失真</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f4");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          tl.fromTo(q("#f4-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f4-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 0.00 落盘时不会存几百万条分片。
+          tl.fromTo(q("#f4-capl"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, .8);
+          tl.fromTo(q("#f4-raw"), { opacity: 0 }, { opacity: .85, duration: .8, ease: P }, 1.0);
+
+          // 2.89 同一块里连续的增量，压成一条记录：起点时间，加上每个间隔。
+          tl.fromTo(q("#f4-capr"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 2.89);
+          tl.fromTo(q("#f4-card"), { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: .6, ease: P }, 3.1);
+          tl.fromTo(q("#f4-ann"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 7.4);
+
+          // 9.45 但压缩不能有损。
+          tl.fromTo(q("#f4-arrow"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 9.45);
+          tl.fromTo([q("#f4-ahl"), q("#f4-ahr")], { opacity: 0 }, { opacity: 1, duration: .35, ease: P }, 9.9);
+
+          // 11.01 展开函数严格还原每一个分片。
+          tl.fromTo(q("#f4-fn"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 11.01);
+          tl.fromTo(q("#f4-bound"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 12.0);
+          tl.fromTo(q("#f4-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 12.4);
+
+          // 16.86 展不开，后面的计费、追踪、重放，全部失真。
+          tl.fromTo(q("#f4-quip"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 16.86);
+
+          tl.fromTo(q("#f4-prog"), { scaleX: 0 }, { scaleX: 1, duration: 22.842, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

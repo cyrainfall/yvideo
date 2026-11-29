@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-06 · 适配器</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f6{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f6 *{box-sizing:border-box;margin:0;padding:0}
+        #f6 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f6 .plane{position:absolute;inset:0}
+
+        #f6 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f6 .chrome .r{color:var(--muted)}
+        #f6 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f6 .h{position:absolute;left:6cqw;top:13.6%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+        #f6 .k{position:absolute;left:33cqw;top:23.4%;font-size:1.8cqw;font-weight:600;color:var(--muted);white-space:nowrap}
+
+        #f6 .wire{position:absolute;left:6cqw;top:29.4%;width:19cqw;height:34cqh;border:1px dashed var(--line2);
+          padding:2.4cqh 1.2cqw}
+        #f6 .wire i{display:block;height:1px;background:var(--line2);margin-bottom:2.1cqh}
+        #f6 .wire i:nth-child(1){width:82%} #f6 .wire i:nth-child(2){width:64%}
+        #f6 .wire i:nth-child(3){width:74%} #f6 .wire i:nth-child(4){width:48%}
+        #f6 .wire i:nth-child(5){width:70%} #f6 .wire i:nth-child(6){width:56%}
+
+        #f6 .ada{position:absolute;left:29cqw;top:28.4%;width:36cqw;height:36cqh;border:1px solid var(--accent);
+          display:flex;flex-direction:column;justify-content:center;gap:3.2cqh;padding:0 1.6cqw}
+        #f6 .act{font-family:'JB',monospace;font-size:1.62cqw;color:var(--text);white-space:nowrap;display:flex;align-items:center}
+        #f6 .act b{display:inline-block;width:1.2cqw;height:1.2cqw;background:var(--accent);margin-right:1.2cqw;flex:none}
+
+        #f6 .chunks{position:absolute;left:69cqw;top:29.4%;width:25cqw;height:34cqh;display:flex;flex-direction:column;justify-content:space-between}
+        #f6 .chunks i{display:block;height:1px;background:var(--muted);opacity:.55}
+        #f6 .chunks i:nth-child(3){background:var(--accent);opacity:.9}
+
+        #f6 .a1{position:absolute;left:25cqw;top:45.4%;width:4cqw;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f6 .a2{position:absolute;left:65cqw;top:45.4%;width:4cqw;height:1px;background:var(--line2);transform-origin:0 50%}
+
+        #f6 .quip{position:absolute;left:6cqw;top:74%;font-weight:700;font-size:2.3cqw;letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+
+        #f6 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f6" data-composition-id="frame-06" data-width="1920" data-height="1080" data-duration="20.605">
+        <div id="f6-clip" class="clip" data-start="0" data-duration="20.605" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f6-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.11</span><span class="r">06 — 11</span></div>
+            <div class="rule" id="f6-rule"></div>
+
+            <div class="h" id="f6-h">适配器</div>
+            <div class="k" id="f6-k">适配器只做三件事</div>
+
+            <div class="wire" id="f6-wire"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+            <div class="ada" id="f6-ada">
+              <div class="act" id="f6-a"><b></b>wire → StreamChunk</div>
+              <div class="act" id="f6-b"><b></b>error → LlmFailure</div>
+              <div class="act" id="f6-c"><b></b>private state → ReplayEnvelope</div>
+            </div>
+
+            <div class="chunks" id="f6-chunks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+            <div class="a1" id="f6-a1"></div>
+            <div class="a2" id="f6-a2"></div>
+
+            <div class="quip" id="f6-quip">组装与计量在核心，重试在 agent 层</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f6");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          tl.fromTo(q("#f6-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f6-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 0.00 这条河不是模型直接给的。
+          tl.fromTo(q("#f6-wire"), { opacity: 0 }, { opacity: 1, duration: .6, ease: P }, 1.0);
+
+          // 2.29 每个提供方前站一个适配器，只做三件事。
+          tl.fromTo(q("#f6-k"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 2.29);
+          tl.fromTo(q("#f6-ada"), { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: .6, ease: P }, 2.5);
+          tl.fromTo(q("#f6-a1"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 2.7);
+          tl.fromTo(q("#f6-a2"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 2.9);
+          tl.fromTo(q("#f6-chunks"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 3.1);
+
+          // 5.89 把提供方的线格式翻成七种分片。
+          tl.fromTo(q("#f6-a"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 5.89);
+
+          // 8.74 把错误翻成一个与提供方无关的失败对象。
+          tl.fromTo(q("#f6-b"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 8.74);
+
+          // 12.71 把私有回放状态装进结束分片。
+          tl.fromTo(q("#f6-c"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 12.71);
+
+          // 15.81 组装和计量在核心，重试不在适配器里。
+          tl.fromTo(q("#f6-quip"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 15.81);
+
+          tl.fromTo(q("#f6-prog"), { scaleX: 0 }, { scaleX: 1, duration: 20.605, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

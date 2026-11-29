@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-09 · 称重</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f9{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f9 *{box-sizing:border-box;margin:0;padding:0}
+        #f9 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f9 .plane{position:absolute;inset:0}
+
+        #f9 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f9 .chrome .r{color:var(--muted)}
+        #f9 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f9 .h{position:absolute;left:6cqw;top:13.6%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+
+        #f9 .log{position:absolute;left:6cqw;top:33.4%;width:20cqw;height:30cqh;border:1px dashed var(--line2);
+          padding:1.8cqh 1.2cqw;display:flex;flex-direction:column;justify-content:space-between}
+        #f9 .log i{display:block;height:1px;background:var(--line2)}
+        #f9 .log i:nth-child(2n){width:82%} #f9 .log i:nth-child(3n){width:64%}
+
+        #f9 .post{position:absolute;left:38cqw;top:38.4%;width:1px;height:22cqh;background:var(--line2);transform-origin:50% 100%}
+        #f9 .base{position:absolute;left:34cqw;top:60.2%;width:9cqw;height:1px;background:var(--line2);transform-origin:50% 50%}
+        #f9 .beam{position:absolute;left:30.4cqw;top:38.4%;width:16cqw;height:1px;background:var(--line2);transform-origin:50% 50%}
+        #f9 .hanger{position:absolute;width:1px;height:5cqh;background:var(--line)}
+        #f9 .hg-l{left:32.4cqw;top:38.4%} #f9 .hg-r{left:44.4cqw;top:38.4%}
+        #f9 .pan{position:absolute;width:6.4cqw;height:2.2cqh;border-bottom:1px solid var(--line2);border-left:1px solid transparent;border-right:1px solid transparent}
+        #f9 .pan-l{left:29.2cqw;top:43.4%} #f9 .pan-r{left:41.2cqw;top:43.4%}
+        #f9 .weight{position:absolute;left:31.2cqw;top:40.2%;width:2.4cqw;height:3.2cqh;border:1px solid var(--accent)}
+
+        #f9 .tm{position:absolute;left:58cqw;top:27.4%;font-family:'JB',monospace;font-size:1.7cqw;color:var(--paper);white-space:nowrap}
+        #f9 .card{position:absolute;left:58cqw;top:33.4%;width:34cqw;height:30cqh;border:1px solid var(--accent);
+          display:flex;flex-direction:column;justify-content:center;gap:3.4cqh;padding:0 1.6cqw}
+        #f9 .row{font-family:'JB',monospace;font-size:1.6cqw;color:var(--text);white-space:nowrap}
+        #f9 .row span{color:var(--muted)}
+
+        #f9 .quip{position:absolute;left:6cqw;top:72.4%;font-weight:700;font-size:2.3cqw;letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+
+        #f9 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f9" data-composition-id="frame-09" data-width="1920" data-height="1080" data-duration="22.532">
+        <div id="f9-clip" class="clip" data-start="0" data-duration="22.532" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f9-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.11</span><span class="r">09 — 11</span></div>
+            <div class="rule" id="f9-rule"></div>
+
+            <div class="h" id="f9-h">称重</div>
+
+            <div class="log" id="f9-log"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+            <div class="post" id="f9-post"></div>
+            <div class="base" id="f9-base"></div>
+            <div class="beam" id="f9-beam"></div>
+            <div class="hanger hg-l" id="f9-hgl"></div>
+            <div class="hanger hg-r" id="f9-hgr"></div>
+            <div class="pan pan-l" id="f9-panl"></div>
+            <div class="pan pan-r" id="f9-panr"></div>
+            <div class="weight" id="f9-weight"></div>
+
+            <div class="tm" id="f9-tm">TokenMeasurement</div>
+            <div class="card" id="f9-card">
+              <div class="row" id="f9-r1">logRevision</div>
+              <div class="row" id="f9-r2">baseline <span>· usage / estimated</span></div>
+              <div class="row" id="f9-r3">nodes[] <span>· 代价随表层线性增长</span></div>
+            </div>
+
+            <div class="quip" id="f9-quip">每次都和当前状态自洽</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f9");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          tl.fromTo(q("#f9-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f9-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 0.00 用量不是计数器，是一次称重。
+          tl.fromTo(q("#f9-log"), { opacity: 0 }, { opacity: 1, duration: .6, ease: P }, 1.0);
+          tl.fromTo(q("#f9-post"), { scaleY: 0 }, { scaleY: 1, duration: .5, ease: P }, 1.4);
+          tl.fromTo(q("#f9-base"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 1.7);
+          tl.fromTo(q("#f9-beam"), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: P }, 1.9);
+          tl.fromTo([q("#f9-hgl"), q("#f9-hgr")], { scaleY: 0 }, { scaleY: 1, duration: .4, ease: P, stagger: .08 }, 2.2);
+          tl.fromTo([q("#f9-panl"), q("#f9-panr")], { opacity: 0 }, { opacity: 1, duration: .35, ease: P, stagger: .08 }, 2.5);
+          tl.fromTo(q("#f9-weight"), { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 2.9);
+
+          // 2.99 每次测量都从日志尾部重放，返回一个带日志修订号的快照。
+          tl.fromTo(q("#f9-tm"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 2.99);
+          tl.fromTo(q("#f9-card"), { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: .55, ease: P }, 3.2);
+          tl.fromTo(q("#f9-r1"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 4.0);
+
+          // 9.03 有上一次真实用量、而且请求信封没变，才拿它当基线。
+          tl.fromTo(q("#f9-r2"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 9.03);
+
+          // 16.12 代价随表层线性增长，换来的是每次都和当前状态自洽。
+          tl.fromTo(q("#f9-r3"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 16.12);
+          tl.fromTo(q("#f9-quip"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 16.6);
+
+          tl.fromTo(q("#f9-prog"), { scaleX: 0 }, { scaleX: 1, duration: 22.532, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-09"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

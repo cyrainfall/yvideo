@@ -1,0 +1,35 @@
+拆开 DSH · 第二季第五集。EP10 讲完一队 agent 怎么编，这一集把镜头拉到模型的出口：一条回复在代码里，到底是什么形状？
+
+这一集只回答一个问题：模型吐出的那条「河」，代码里怎么接、怎么数、怎么重放？
+
+· 七种分片：StreamChunk 是封闭七变体联合——文本、推理、工具参数是三种增量，只属于这次运输；块结束、用量、结束原因是三种事实；块开始只发编号。第四件事实不在流里，是落盘的 assistant/attempt。多一种变体，所有消费方一起编译失败。
+· 可逆折叠：落盘不存原始分片，连续的增量压成一条记录（time0 + 每个精确间隔 + 成员数组）。expandAssistantStream() 严格还原每个边界与时间戳；展不开，计费、追踪、重放全失真。
+· 适配器只做三件事：wire → StreamChunk、error → LlmFailure、私有回放 → ReplayEnvelope；组装与计量在 core，重试在 agent 层。一次调用只等于一次提供方尝试，适配器不许在库里偷偷重试。
+· 组装器：被 block-end 关掉的 index，再来的 delta 直接丢掉；max-tokens 截断时所有工具调用一律丢弃；中途取消只保留有内容的文本与推理。
+· 称重：TokenMeasurement 不是计数器，每次 measure() 从日志尾部重放，返回带 logRevision 的快照；TokenUsage 各计数互不重叠（inputTokens 只含未缓存输入）；projectedTokens 是 last-wins 的显示值，不能当准入门槛。
+· 现场：把本机 443 份会话日志（380 份有模型流）全部展开——40336 条带流事件 → 15694583 个分片。推理增量 61.76%、工具参数 34.23%，真正给你看的文本只占 2.53%。
+
+屏幕上的出处（HEAD d98f5d6851）：
+packages/llm/llm/src/types.ts:48-66,159-172,182-196,474-509
+packages/llm/llm/src/assistant-stream.ts:19-45,201-240
+packages/llm/llm/src/assembler.ts:65,71,79-81,130-150,163-181
+packages/llm/llm/src/index.ts:942-988,1105-1178
+packages/core/session/src/types.ts:370
+packages/llm/token-meter/src/index.ts:151-220
+packages/llm/token-meter/src/types.ts:16-53
+packages/llm/token-meter/src/usage-projection.ts:159-162,209
+
+时间轴
+00:00 一条河
+00:12 七种分片
+00:37 一个编号
+00:54 可逆的折叠
+01:17 先称这条河
+01:45 适配器
+02:05 一次尝试
+02:27 组装器
+02:52 称重
+03:15 两本账
+03:40 收束
+
+封面角色：DeepSeek 鲸鱼娘；原型上善无形「溟月」、女仆装二创 ZipZipPipe，CC BY-NC-SA 4.0。

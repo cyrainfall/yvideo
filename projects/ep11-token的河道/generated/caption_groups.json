@@ -1,0 +1,882 @@
+[
+  {
+    "id": "caption-group-0",
+    "frame": 1,
+    "start": 0.0,
+    "end": 3.562,
+    "text": "模型回答你的时候，不是在交出整段文字。",
+    "words": [
+      {
+        "id": "caption-word-0-0",
+        "text": "模型回答你的时候，不是在交出整段文字。",
+        "start": 0.0,
+        "end": 3.342,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-1",
+    "frame": 1,
+    "start": 3.562,
+    "end": 5.384,
+    "text": "它在一个字一个字地吐。",
+    "words": [
+      {
+        "id": "caption-word-1-0",
+        "text": "它在一个字一个字地吐。",
+        "start": 3.562,
+        "end": 5.164,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-2",
+    "frame": 1,
+    "start": 5.384,
+    "end": 8.911,
+    "text": "代码要接住的，是这条一直在流的河。",
+    "words": [
+      {
+        "id": "caption-word-2-0",
+        "text": "代码要接住的，是这条一直在流的河。",
+        "start": 5.384,
+        "end": 8.691,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-3",
+    "frame": 1,
+    "start": 8.911,
+    "end": 12.532,
+    "text": "这一集，看一条回复在代码里的形状。",
+    "words": [
+      {
+        "id": "caption-word-3-0",
+        "text": "这一集，看一条回复在代码里的形状。",
+        "start": 8.911,
+        "end": 12.032,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-4",
+    "frame": 2,
+    "start": 12.532,
+    "end": 17.566,
+    "text": "流的最小单位叫分片，一共七种，写成一个封闭联合。",
+    "words": [
+      {
+        "id": "caption-word-4-0",
+        "text": "流的最小单位叫分片，一共七种，写成一个封闭联合。",
+        "start": 12.532,
+        "end": 17.346,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-5",
+    "frame": 2,
+    "start": 17.566,
+    "end": 23.743,
+    "text": "文本、推理、工具参数，这三种是增量，只属于这次运输。",
+    "words": [
+      {
+        "id": "caption-word-5-0",
+        "text": "文本、推理、工具参数，这三种是增量，只属于这次运输。",
+        "start": 17.566,
+        "end": 23.523,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-6",
+    "frame": 2,
+    "start": 23.743,
+    "end": 28.451,
+    "text": "块结束、用量、结束原因，这三种是事实。",
+    "words": [
+      {
+        "id": "caption-word-6-0",
+        "text": "块结束、用量、结束原因，这三种是事实。",
+        "start": 23.743,
+        "end": 28.231,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-7",
+    "frame": 2,
+    "start": 28.451,
+    "end": 31.744,
+    "text": "块开始只做一件事：发一个编号。",
+    "words": [
+      {
+        "id": "caption-word-7-0",
+        "text": "块开始只做一件事：发一个编号。",
+        "start": 28.451,
+        "end": 31.524,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-8",
+    "frame": 2,
+    "start": 31.744,
+    "end": 37.106,
+    "text": "联合是封闭的，多一种，所有消费方一起编译失败。",
+    "words": [
+      {
+        "id": "caption-word-8-0",
+        "text": "联合是封闭的，多一种，所有消费方一起编译失败。",
+        "start": 31.744,
+        "end": 36.606,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-9",
+    "frame": 3,
+    "start": 37.106,
+    "end": 40.11,
+    "text": "增量是交错的，全靠编号归位。",
+    "words": [
+      {
+        "id": "caption-word-9-0",
+        "text": "增量是交错的，全靠编号归位。",
+        "start": 37.106,
+        "end": 39.89,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-10",
+    "frame": 3,
+    "start": 40.11,
+    "end": 44.413,
+    "text": "块开始时定下编号，之后的增量都带着它。",
+    "words": [
+      {
+        "id": "caption-word-10-0",
+        "text": "块开始时定下编号，之后的增量都带着它。",
+        "start": 40.11,
+        "end": 44.193,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-11",
+    "frame": 3,
+    "start": 44.413,
+    "end": 47.938,
+    "text": "块结束交付的是成品，不是一堆增量。",
+    "words": [
+      {
+        "id": "caption-word-11-0",
+        "text": "块结束交付的是成品，不是一堆增量。",
+        "start": 44.413,
+        "end": 47.718,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-12",
+    "frame": 3,
+    "start": 47.938,
+    "end": 51.581,
+    "text": "消费方不用自己拼，拼装只有一个实现。",
+    "words": [
+      {
+        "id": "caption-word-12-0",
+        "text": "消费方不用自己拼，拼装只有一个实现。",
+        "start": 47.938,
+        "end": 51.361,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-13",
+    "frame": 3,
+    "start": 51.581,
+    "end": 54.372,
+    "text": "两块交错出现，也不会串。",
+    "words": [
+      {
+        "id": "caption-word-13-0",
+        "text": "两块交错出现，也不会串。",
+        "start": 51.581,
+        "end": 53.872,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-14",
+    "frame": 4,
+    "start": 54.372,
+    "end": 57.262,
+    "text": "落盘时不会存几百万条分片。",
+    "words": [
+      {
+        "id": "caption-word-14-0",
+        "text": "落盘时不会存几百万条分片。",
+        "start": 54.372,
+        "end": 57.042,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-15",
+    "frame": 4,
+    "start": 57.262,
+    "end": 63.818,
+    "text": "同一块里连续的增量，压成一条记录：起点时间，加上每个间隔。",
+    "words": [
+      {
+        "id": "caption-word-15-0",
+        "text": "同一块里连续的增量，压成一条记录：起点时间，加上每个间隔。",
+        "start": 57.262,
+        "end": 63.598,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-16",
+    "frame": 4,
+    "start": 63.818,
+    "end": 65.377,
+    "text": "但压缩不能有损。",
+    "words": [
+      {
+        "id": "caption-word-16-0",
+        "text": "但压缩不能有损。",
+        "start": 63.818,
+        "end": 65.157,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-17",
+    "frame": 4,
+    "start": 65.377,
+    "end": 71.227,
+    "text": "展开函数严格还原每一个分片，边界和时间戳都算得回来。",
+    "words": [
+      {
+        "id": "caption-word-17-0",
+        "text": "展开函数严格还原每一个分片，边界和时间戳都算得回来。",
+        "start": 65.377,
+        "end": 71.007,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-18",
+    "frame": 4,
+    "start": 71.227,
+    "end": 77.214,
+    "text": "展不开，后面的计费、追踪、重放，全部失真。",
+    "words": [
+      {
+        "id": "caption-word-18-0",
+        "text": "展不开，后面的计费、追踪、重放，全部失真。",
+        "start": 71.227,
+        "end": 76.714,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-19",
+    "frame": 5,
+    "start": 77.214,
+    "end": 81.397,
+    "text": "把本机所有会话日志解开，按同样的规则展开。",
+    "words": [
+      {
+        "id": "caption-word-19-0",
+        "text": "把本机所有会话日志解开，按同样的规则展开。",
+        "start": 77.214,
+        "end": 81.177,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-20",
+    "frame": 5,
+    "start": 81.397,
+    "end": 86.037,
+    "text": "四百四十三份会话，三百八十份里有模型流。",
+    "words": [
+      {
+        "id": "caption-word-20-0",
+        "text": "四百四十三份会话，三百八十份里有模型流。",
+        "start": 81.397,
+        "end": 85.817,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-21",
+    "frame": 5,
+    "start": 86.037,
+    "end": 91.663,
+    "text": "四万零三百三十六条带流的事件，展开成一千五百多万个分片。",
+    "words": [
+      {
+        "id": "caption-word-21-0",
+        "text": "四万零三百三十六条带流的事件，展开成一千五百多万个分片。",
+        "start": 86.037,
+        "end": 91.443,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-22",
+    "frame": 5,
+    "start": 91.663,
+    "end": 97.766,
+    "text": "推理增量占百分之六十一点七六，工具参数占百分之三十四点二三。",
+    "words": [
+      {
+        "id": "caption-word-22-0",
+        "text": "推理增量占百分之六十一点七六，工具参数占百分之三十四点二三。",
+        "start": 91.663,
+        "end": 97.546,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-23",
+    "frame": 5,
+    "start": 97.766,
+    "end": 101.279,
+    "text": "给你看的文本，只占百分之二点五三。",
+    "words": [
+      {
+        "id": "caption-word-23-0",
+        "text": "给你看的文本，只占百分之二点五三。",
+        "start": 97.766,
+        "end": 101.059,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-24",
+    "frame": 5,
+    "start": 101.279,
+    "end": 105.321,
+    "text": "你看到的那句话，是这条河里最窄的一段。",
+    "words": [
+      {
+        "id": "caption-word-24-0",
+        "text": "你看到的那句话，是这条河里最窄的一段。",
+        "start": 101.279,
+        "end": 104.821,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-25",
+    "frame": 6,
+    "start": 105.321,
+    "end": 107.606,
+    "text": "这条河不是模型直接给的。",
+    "words": [
+      {
+        "id": "caption-word-25-0",
+        "text": "这条河不是模型直接给的。",
+        "start": 105.321,
+        "end": 107.386,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-26",
+    "frame": 6,
+    "start": 107.606,
+    "end": 111.211,
+    "text": "每个提供方前站一个适配器，只做三件事。",
+    "words": [
+      {
+        "id": "caption-word-26-0",
+        "text": "每个提供方前站一个适配器，只做三件事。",
+        "start": 107.606,
+        "end": 110.991,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-27",
+    "frame": 6,
+    "start": 111.211,
+    "end": 114.063,
+    "text": "把提供方的线格式翻成七种分片。",
+    "words": [
+      {
+        "id": "caption-word-27-0",
+        "text": "把提供方的线格式翻成七种分片。",
+        "start": 111.211,
+        "end": 113.843,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-28",
+    "frame": 6,
+    "start": 114.063,
+    "end": 118.033,
+    "text": "把错误翻成一个与提供方无关的失败对象。",
+    "words": [
+      {
+        "id": "caption-word-28-0",
+        "text": "把错误翻成一个与提供方无关的失败对象。",
+        "start": 114.063,
+        "end": 117.813,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-29",
+    "frame": 6,
+    "start": 118.033,
+    "end": 121.128,
+    "text": "把私有回放状态装进结束分片。",
+    "words": [
+      {
+        "id": "caption-word-29-0",
+        "text": "把私有回放状态装进结束分片。",
+        "start": 118.033,
+        "end": 120.908,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-30",
+    "frame": 6,
+    "start": 121.128,
+    "end": 125.926,
+    "text": "组装和计量在核心，重试不在适配器里。",
+    "words": [
+      {
+        "id": "caption-word-30-0",
+        "text": "组装和计量在核心，重试不在适配器里。",
+        "start": 121.128,
+        "end": 125.426,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-31",
+    "frame": 7,
+    "start": 125.926,
+    "end": 128.93,
+    "text": "一次调用，只等于一次提供方尝试。",
+    "words": [
+      {
+        "id": "caption-word-31-0",
+        "text": "一次调用，只等于一次提供方尝试。",
+        "start": 125.926,
+        "end": 128.71,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-32",
+    "frame": 7,
+    "start": 128.93,
+    "end": 132.492,
+    "text": "适配器不许在自己的库里偷偷重试。",
+    "words": [
+      {
+        "id": "caption-word-32-0",
+        "text": "适配器不许在自己的库里偷偷重试。",
+        "start": 128.93,
+        "end": 132.272,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-33",
+    "frame": 7,
+    "start": 132.492,
+    "end": 137.272,
+    "text": "失败要么抛出来，要么以一个错误分片收尾。",
+    "words": [
+      {
+        "id": "caption-word-33-0",
+        "text": "失败要么抛出来，要么以一个错误分片收尾。",
+        "start": 132.492,
+        "end": 137.052,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-34",
+    "frame": 7,
+    "start": 137.272,
+    "end": 143.277,
+    "text": "重试是 agent 层的事：另开一个带编号的轮次，再次准备调用。",
+    "words": [
+      {
+        "id": "caption-word-34-0",
+        "text": "重试是 agent 层的事：另开一个带编号的轮次，再次准备调用。",
+        "start": 137.272,
+        "end": 143.057,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-35",
+    "frame": 7,
+    "start": 143.277,
+    "end": 147.667,
+    "text": "所以失败了几次、重试了几次，账都对得上。",
+    "words": [
+      {
+        "id": "caption-word-35-0",
+        "text": "所以失败了几次、重试了几次，账都对得上。",
+        "start": 143.277,
+        "end": 147.167,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-36",
+    "frame": 8,
+    "start": 147.667,
+    "end": 151.376,
+    "text": "组装只有一个实现，所有路径共用。",
+    "words": [
+      {
+        "id": "caption-word-36-0",
+        "text": "组装只有一个实现，所有路径共用。",
+        "start": 147.667,
+        "end": 151.156,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-37",
+    "frame": 8,
+    "start": 151.376,
+    "end": 157.552,
+    "text": "它只守一条边界：被块结束关掉的编号，再来的增量直接丢掉。",
+    "words": [
+      {
+        "id": "caption-word-37-0",
+        "text": "它只守一条边界：被块结束关掉的编号，再来的增量直接丢掉。",
+        "start": 151.376,
+        "end": 157.332,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-38",
+    "frame": 8,
+    "start": 157.552,
+    "end": 163.203,
+    "text": "截断结束时，工具调用一律丢弃——截断的调用不能执行。",
+    "words": [
+      {
+        "id": "caption-word-38-0",
+        "text": "截断结束时，工具调用一律丢弃——截断的调用不能执行。",
+        "start": 157.552,
+        "end": 162.983,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-39",
+    "frame": 8,
+    "start": 163.203,
+    "end": 167.058,
+    "text": "中途被取消，只保留有内容的文本和推理。",
+    "words": [
+      {
+        "id": "caption-word-39-0",
+        "text": "中途被取消，只保留有内容的文本和推理。",
+        "start": 163.203,
+        "end": 166.838,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-40",
+    "frame": 8,
+    "start": 167.058,
+    "end": 172.769,
+    "text": "中断发生在派发之前，留下工具调用就得伪造结果。",
+    "words": [
+      {
+        "id": "caption-word-40-0",
+        "text": "中断发生在派发之前，留下工具调用就得伪造结果。",
+        "start": 167.058,
+        "end": 172.269,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-41",
+    "frame": 9,
+    "start": 172.769,
+    "end": 175.756,
+    "text": "用量不是计数器，是一次称重。",
+    "words": [
+      {
+        "id": "caption-word-41-0",
+        "text": "用量不是计数器，是一次称重。",
+        "start": 172.769,
+        "end": 175.536,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-42",
+    "frame": 9,
+    "start": 175.756,
+    "end": 181.798,
+    "text": "每次测量都从日志尾部重放，返回一个带日志修订号的快照。",
+    "words": [
+      {
+        "id": "caption-word-42-0",
+        "text": "每次测量都从日志尾部重放，返回一个带日志修订号的快照。",
+        "start": 175.756,
+        "end": 181.578,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-43",
+    "frame": 9,
+    "start": 181.798,
+    "end": 186.576,
+    "text": "有上一次真实用量、而且请求信封没变，才拿它当基线。",
+    "words": [
+      {
+        "id": "caption-word-43-0",
+        "text": "有上一次真实用量、而且请求信封没变，才拿它当基线。",
+        "start": 181.798,
+        "end": 186.356,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-44",
+    "frame": 9,
+    "start": 186.576,
+    "end": 188.886,
+    "text": "否则只能降级成估算。",
+    "words": [
+      {
+        "id": "caption-word-44-0",
+        "text": "否则只能降级成估算。",
+        "start": 186.576,
+        "end": 188.666,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-45",
+    "frame": 9,
+    "start": 188.886,
+    "end": 195.301,
+    "text": "代价随表层线性增长，换来的是每次都和当前状态自洽。",
+    "words": [
+      {
+        "id": "caption-word-45-0",
+        "text": "代价随表层线性增长，换来的是每次都和当前状态自洽。",
+        "start": 188.886,
+        "end": 194.801,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-46",
+    "frame": 10,
+    "start": 195.301,
+    "end": 198.592,
+    "text": "用量这本账，各计数互不重叠。",
+    "words": [
+      {
+        "id": "caption-word-46-0",
+        "text": "用量这本账，各计数互不重叠。",
+        "start": 195.301,
+        "end": 198.372,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-47",
+    "frame": 10,
+    "start": 198.592,
+    "end": 206.397,
+    "text": "输入只算未缓存的，缓存读、缓存写单列，推理已经含在输出里。",
+    "words": [
+      {
+        "id": "caption-word-47-0",
+        "text": "输入只算未缓存的，缓存读、缓存写单列，推理已经含在输出里。",
+        "start": 198.592,
+        "end": 206.177,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-48",
+    "frame": 10,
+    "start": 206.397,
+    "end": 209.369,
+    "text": "另一本是显示账：上下文压力。",
+    "words": [
+      {
+        "id": "caption-word-48-0",
+        "text": "另一本是显示账：上下文压力。",
+        "start": 206.397,
+        "end": 209.149,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-49",
+    "frame": 10,
+    "start": 209.369,
+    "end": 215.303,
+    "text": "它是最后一次采样，加上表层之后的增减，最后写入说了算。",
+    "words": [
+      {
+        "id": "caption-word-49-0",
+        "text": "它是最后一次采样，加上表层之后的增减，最后写入说了算。",
+        "start": 209.369,
+        "end": 215.083,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-50",
+    "frame": 10,
+    "start": 215.303,
+    "end": 218.817,
+    "text": "它不是一次原子观测，也不能当准入门槛。",
+    "words": [
+      {
+        "id": "caption-word-50-0",
+        "text": "它不是一次原子观测，也不能当准入门槛。",
+        "start": 215.303,
+        "end": 218.597,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-51",
+    "frame": 10,
+    "start": 218.817,
+    "end": 220.961,
+    "text": "要计价，回到称重。",
+    "words": [
+      {
+        "id": "caption-word-51-0",
+        "text": "要计价，回到称重。",
+        "start": 218.817,
+        "end": 220.461,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-52",
+    "frame": 11,
+    "start": 220.961,
+    "end": 223.241,
+    "text": "一条回复，四道手续。",
+    "words": [
+      {
+        "id": "caption-word-52-0",
+        "text": "一条回复，四道手续。",
+        "start": 220.961,
+        "end": 223.021,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-53",
+    "frame": 11,
+    "start": 223.241,
+    "end": 226.864,
+    "text": "接住，折叠，记账，显示。",
+    "words": [
+      {
+        "id": "caption-word-53-0",
+        "text": "接住，折叠，记账，显示。",
+        "start": 223.241,
+        "end": 226.644,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-54",
+    "frame": 11,
+    "start": 226.864,
+    "end": 231.99599999999998,
+    "text": "下一集，模型的手要伸进文件系统——谁拦在中间？",
+    "words": [
+      {
+        "id": "caption-word-54-0",
+        "text": "下一集，模型的手要伸进文件系统——谁拦在中间？",
+        "start": 226.864,
+        "end": 231.646,
+        "key": false
+      }
+    ]
+  }
+]

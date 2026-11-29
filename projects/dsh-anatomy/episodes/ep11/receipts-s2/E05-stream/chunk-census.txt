@@ -1,0 +1,45 @@
+模型流普查 · 本机会话日志（展开后）
+会话文件：443 份（解压失败 0 份），其中 380 份有模型流
+带流的消息/尝试事件：40336 条
+展开出的原始分片：15694583 个
+目录：/Users/cyx/.dsh/sessions
+时间：2026-11-29T16:26:52+08:00
+
+分片类型                         个数       占比
+block-start               75391    0.48%
+text-delta               397843    2.53%
+reasoning-delta         9693706   61.76%
+tool-call-delta         5372396   34.23%
+block-end                 75238    0.48%
+usage                     39702    0.25%
+finish                    40307    0.26%
+
+紧凑记录（落盘形态）
+text-chunks                4850
+reasoning-chunks          27584
+tool-call-chunks          44428
+chunk                    230638
+
+结束原因
+tool-calls                35647
+stop                       3375
+error                      1275
+max-tokens                   10
+
+展开骨架（抽一条真实回复）
+  来源：/Users/cyx/.dsh/sessions/--Users-cyx-.dsh-im--/session-86876bde-0380-4651-b78c-1395c93dd85d/session.v4.jsonl.zstd
+  事件：assistant/message seq=19 turn=1 step=1
+  分片：33
+      0  +     0ms  block-start      'reasoning'
+      1  +     0ms  reasoning-delta  'The'
+      2  +    46ms  reasoning-delta  ' user'
+      3  +    66ms  reasoning-delta  ' just'
+      4  +    72ms  reasoning-delta  ' said'
+      5  +    73ms  reasoning-delta  ' "'
+      6  +    73ms  reasoning-delta  'hi'
+      7  +    73ms  reasoning-delta  '".'
+      8  +    78ms  reasoning-delta  ' Simple'
+      9  +    87ms  reasoning-delta  ' greeting'
+     10  +    88ms  reasoning-delta  '.'
+     11  +    88ms  reasoning-delta  ' Respond'
+    ... 其余 21 个

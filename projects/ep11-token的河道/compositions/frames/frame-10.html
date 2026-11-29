@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-10 · 两本账</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f10{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f10 *{box-sizing:border-box;margin:0;padding:0}
+        #f10 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f10 .plane{position:absolute;inset:0}
+
+        #f10 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f10 .chrome .r{color:var(--muted)}
+        #f10 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f10 .h{position:absolute;left:6cqw;top:13.6%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+
+        #f10 .card{position:absolute;top:29.4%;height:35cqh;border:1px solid var(--line2);padding:2.4cqh 1.8cqw}
+        #f10 .left{left:6cqw;width:41cqw}
+        #f10 .right{left:52cqw;width:41cqw;border-color:var(--accent)}
+        #f10 .name{font-family:'JB',monospace;font-size:2.0cqw;color:var(--paper);white-space:nowrap}
+        #f10 .sub{font-family:'JB',monospace;font-size:1.5cqw;color:var(--muted);white-space:nowrap;margin-top:.6cqh}
+
+        #f10 .parts{margin-top:2.4cqh;font-size:1.55cqw;font-weight:600;color:var(--text);white-space:nowrap}
+        #f10 .parts span{color:var(--muted);padding:0 .45cqw}
+        #f10 .bars{margin-top:2.0cqh;display:flex;flex-direction:column;gap:.8cqh}
+        #f10 .bars i{display:block;height:1.4cqh;background:var(--line2)}
+        #f10 .bars i:nth-child(1){width:72%} #f10 .bars i:nth-child(2){width:34%}
+        #f10 .bars i:nth-child(3){width:22%} #f10 .bars i:nth-child(4){width:48%;background:var(--accent);opacity:.65}
+        #f10 .disjoint{margin-top:1.2cqh;font-size:1.7cqw;font-weight:600;color:var(--muted);white-space:nowrap}
+
+        #f10 .gauge{margin-top:4.2cqh;position:relative;width:100%;height:2.2cqh;background:var(--line)}
+        #f10 .gauge i{position:absolute;left:0;top:0;bottom:0;width:58%;background:#6c7482}
+        #f10 .gauge b{position:absolute;left:58%;top:-1.2cqh;width:1px;height:4.6cqh;background:var(--accent)}
+        #f10 .gauge em{position:absolute;left:58%;right:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,var(--accent) 0 1px,transparent 1px 8px);opacity:.5}
+        #f10 .win{margin-top:3.0cqh;font-family:'JB',monospace;font-size:1.7cqw;color:var(--muted);white-space:nowrap}
+
+        #f10 .q1{position:absolute;left:6cqw;top:71.4%;font-weight:700;font-size:2.15cqw;letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+        #f10 .q2{position:absolute;left:6cqw;top:77.4%;font-weight:700;font-size:2.15cqw;letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+
+        #f10 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f10" data-composition-id="frame-10" data-width="1920" data-height="1080" data-duration="25.66">
+        <div id="f10-clip" class="clip" data-start="0" data-duration="25.66" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f10-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.11</span><span class="r">10 — 11</span></div>
+            <div class="rule" id="f10-rule"></div>
+
+            <div class="h" id="f10-h">两本账</div>
+
+            <div class="card left" id="f10-left">
+              <div class="name" id="f10-name1">TokenUsage</div>
+              <div class="sub" id="f10-sub1">逐调用记账</div>
+              <div class="parts" id="f10-parts">未缓存输入<span>/</span>缓存读<span>/</span>缓存写<span>/</span>输出</div>
+              <div class="bars" id="f10-bars"><i></i><i></i><i></i><i></i></div>
+              <div class="disjoint" id="f10-disjoint">互不重叠</div>
+            </div>
+
+            <div class="card right" id="f10-right">
+              <div class="name" id="f10-name2">projectedTokens</div>
+              <div class="sub" id="f10-sub2">上下文压力 · 显示值</div>
+              <div class="gauge" id="f10-gauge"><i></i><b></b><em></em></div>
+              <div class="win" id="f10-win">last-wins</div>
+            </div>
+
+            <div class="q1" id="f10-q1">不是一次原子观测，不能当准入门槛</div>
+            <div class="q2" id="f10-q2">要计价，回到称重</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f10");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          tl.fromTo(q("#f10-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f10-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 0.00 用量这本账，各计数互不重叠。
+          tl.fromTo(q("#f10-left"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .55, ease: P }, 1.0);
+          tl.fromTo([q("#f10-name1"), q("#f10-sub1")], { opacity: 0 }, { opacity: 1, duration: .4, ease: P, stagger: .12 }, 1.3);
+
+          // 3.29 输入只算未缓存的，缓存读、缓存写单列，推理已经含在输出里。
+          tl.fromTo(q("#f10-parts"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 3.29);
+          tl.fromTo([...root.querySelectorAll("#f10-bars i")], { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P, stagger: .16, transformOrigin: "0 50%" }, 3.5);
+          tl.fromTo(q("#f10-disjoint"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 8.4);
+
+          // 11.10 另一本是显示账：上下文压力。
+          tl.fromTo(q("#f10-right"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .55, ease: P }, 11.1);
+          tl.fromTo([q("#f10-name2"), q("#f10-sub2")], { opacity: 0 }, { opacity: 1, duration: .4, ease: P, stagger: .12 }, 11.4);
+          tl.fromTo(q("#f10-gauge"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 12.0);
+
+          // 14.07 它是最后一次采样，加上表层之后的增减，最后写入说了算。
+          tl.fromTo(q("#f10-win"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 14.07);
+
+          // 20.00 它不是一次原子观测，也不能当准入门槛。
+          tl.fromTo(q("#f10-q1"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 20.0);
+
+          // 23.52 要计价，回到称重。
+          tl.fromTo(q("#f10-q2"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 23.52);
+
+          tl.fromTo(q("#f10-prog"), { scaleX: 0 }, { scaleX: 1, duration: 25.66, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-10"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

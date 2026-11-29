@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-05 · 先称这条河</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f5{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f5 *{box-sizing:border-box;margin:0;padding:0}
+        #f5 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f5 .plane{position:absolute;inset:0}
+
+        #f5 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f5 .chrome .r{color:var(--muted)}
+        #f5 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f5 .h{position:absolute;left:6cqw;top:12.8%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+
+        #f5 .count{position:absolute;top:24.4%;font-family:'JB',monospace;white-space:nowrap}
+        #f5 .count .n{font-size:2.9cqw;color:var(--paper)}
+        #f5 .count .u{font-size:1.5cqw;color:var(--muted);margin-left:.4cqw}
+        #f5 .c1{left:6cqw} #f5 .c2{left:29cqw} #f5 .c3{left:52cqw} #f5 .c4{left:78cqw}
+
+        #f5 .bar{position:absolute;left:6cqw;top:42.4%;width:88cqw;height:8cqh;display:flex;background:var(--line)}
+        #f5 .bar i{display:block;height:100%;transform-origin:0 50%}
+        #f5 .seg1{flex:6176 1 0;background:#7d8593}
+        #f5 .seg2{flex:3423 1 0;background:#4d5462}
+        #f5 .seg3{flex:253 1 0;background:var(--accent)}
+        #f5 .seg4{flex:148 1 0;background:repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 3px)}
+
+        #f5 .read{position:absolute;top:53.4%;white-space:nowrap}
+        #f5 .read .n{font-family:'JB',monospace;font-size:2.5cqw;color:var(--text);margin-left:.6cqw}
+        #f5 .read .t{font-size:1.7cqw;font-weight:600;color:var(--text)}
+        #f5 .r1{left:6cqw} #f5 .r2{left:40cqw} #f5 .r3{left:74cqw}
+        #f5 .r3 .n{color:var(--accent)}
+        #f5 .chip{position:absolute;top:51.6%;width:1.2cqw;height:1.2cqw}
+        #f5 .ch1{left:6cqw;background:#7d8593} #f5 .ch2{left:40cqw;background:#4d5462} #f5 .ch3{left:74cqw;background:var(--accent)}
+
+        #f5 .legend{position:absolute;left:6cqw;top:63.4%;font-family:'JB',monospace;font-size:1.5cqw;
+          letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+        #f5 .legline{position:absolute;left:6cqw;top:61.6%;width:52cqw;height:1px;background:var(--line)}
+
+        #f5 .quip{position:absolute;left:6cqw;top:72.4%;font-weight:700;font-size:2.5cqw;letter-spacing:-.01em;
+          color:var(--paper);white-space:nowrap}
+        #f5 .tip{position:absolute;right:6cqw;top:57.6%;font-family:'JB',monospace;font-size:1.5cqw;color:var(--faint);white-space:nowrap}
+
+        #f5 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f5" data-composition-id="frame-05" data-width="1920" data-height="1080" data-duration="28.107">
+        <div id="f5-clip" class="clip" data-start="0" data-duration="28.107" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f5-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.11</span><span class="r">05 — 11</span></div>
+            <div class="rule" id="f5-rule"></div>
+
+            <div class="h" id="f5-h">先称这条河</div>
+
+            <div class="count c1" id="f5-c1"><span class="n">443</span><span class="u">份会话</span></div>
+            <div class="count c2" id="f5-c2"><span class="n">380</span><span class="u">份有模型流</span></div>
+            <div class="count c3" id="f5-c3"><span class="n">40336</span><span class="u">条带流事件</span></div>
+            <div class="count c4" id="f5-c4"><span class="n">15694583</span><span class="u">个分片</span></div>
+
+            <div class="bar" id="f5-bar">
+              <i class="seg1" id="f5-s1"></i>
+              <i class="seg2" id="f5-s2"></i>
+              <i class="seg3" id="f5-s3"></i>
+              <i class="seg4" id="f5-s4"></i>
+            </div>
+
+            <div class="chip ch1" id="f5-ch1"></div>
+            <div class="chip ch2" id="f5-ch2"></div>
+            <div class="chip ch3" id="f5-ch3"></div>
+
+            <div class="read r1" id="f5-r1"><span class="t">推理增量</span><span class="n">61.76%</span></div>
+            <div class="read r2" id="f5-r2"><span class="t">工具参数</span><span class="n">34.23%</span></div>
+            <div class="read r3" id="f5-r3"><span class="t">文本</span><span class="n">2.53%</span></div>
+
+            <div class="legline" id="f5-legline"></div>
+            <div class="legend" id="f5-legend">block-start · block-end · usage · finish</div>
+            <div class="tip" id="f5-tip">其余四种事实</div>
+
+            <div class="quip" id="f5-quip">你看到的那句话，是这条河里最窄的一段</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f5");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          tl.fromTo(q("#f5-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f5-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 0.00 把本机所有会话日志解开。
+          tl.fromTo(q("#f5-c1"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 1.0);
+
+          // 4.18 四百四十三份会话，三百八十份里有模型流。
+          tl.fromTo(q("#f5-c2"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 4.18);
+
+          // 8.82 四万零三百三十六条事件，展开成一千五百多万个分片。
+          tl.fromTo(q("#f5-c3"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 8.82);
+          tl.fromTo(q("#f5-c4"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 9.5);
+
+          // 14.45 推理增量占六成多，工具参数占三成多。
+          tl.fromTo(q("#f5-bar"), { opacity: 0 }, { opacity: 1, duration: .3, ease: P }, 14.45);
+          tl.fromTo([q("#f5-s1"), q("#f5-s2"), q("#f5-s3")], { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: P, stagger: .25 }, 14.45);
+          tl.fromTo(q("#f5-ch1"), { opacity: 0 }, { opacity: 1, duration: .35, ease: P }, 15.0);
+          tl.fromTo(q("#f5-r1"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 15.1);
+          tl.fromTo(q("#f5-ch2"), { opacity: 0 }, { opacity: 1, duration: .35, ease: P }, 17.4);
+          tl.fromTo(q("#f5-r2"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 17.5);
+
+          // 20.55 给你看的文本，只占百分之二点五三。
+          tl.fromTo(q("#f5-ch3"), { opacity: 0 }, { opacity: 1, duration: .35, ease: P }, 20.55);
+          tl.fromTo(q("#f5-r3"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 20.65);
+          tl.fromTo(q("#f5-s4"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 21.0);
+          tl.fromTo(q("#f5-legline"), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: P }, 21.2);
+          tl.fromTo([q("#f5-legend"), q("#f5-tip")], { opacity: 0 }, { opacity: 1, duration: .4, ease: P, stagger: .15 }, 21.4);
+
+          // 24.07 你看到的那句话，是这条河里最窄的一段。
+          tl.fromTo(q("#f5-quip"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .55, ease: P }, 24.07);
+
+          tl.fromTo(q("#f5-prog"), { scaleX: 0 }, { scaleX: 1, duration: 28.107, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

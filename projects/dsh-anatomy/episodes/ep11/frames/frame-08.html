@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-08 · 组装器</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f8{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f8 *{box-sizing:border-box;margin:0;padding:0}
+        #f8 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f8 .plane{position:absolute;inset:0}
+
+        #f8 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f8 .chrome .r{color:var(--muted)}
+        #f8 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f8 .h{position:absolute;left:6cqw;top:13.6%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+        #f8 .code{position:absolute;left:6cqw;top:25.4%;font-family:'JB',monospace;font-size:1.7cqw;color:var(--paper);white-space:nowrap}
+
+        #f8 .funnel{position:absolute;left:6cqw;top:31.4%;width:36cqw;height:34cqh;
+          background:linear-gradient(180deg,rgba(35,40,51,.72),rgba(35,40,51,.12));
+          clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+        #f8 .impl{position:absolute;left:9cqw;top:45.4%;width:30cqw;text-align:center;font-size:1.75cqw;font-weight:600;color:var(--paper);white-space:nowrap;z-index:2}
+        #f8 .funnel-line{position:absolute;left:6cqw;top:31.4%;width:36cqw;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f8 .out{position:absolute;left:20.4cqw;top:67.4%;width:7.2cqw;height:4.6cqh;border:1px solid var(--paper);opacity:.55}
+        #f8 .out2{left:20.4cqw;top:73.4%;border-color:var(--accent);opacity:.85}
+
+        #f8 .stamp{position:absolute;left:50cqw;width:42cqw;height:7.6cqh;border:1px solid var(--line2);
+          display:flex;align-items:center;padding:0 1.4cqw;font-family:'JB',monospace;font-size:1.55cqw;color:var(--text);white-space:nowrap}
+        #f8 .s1{top:30.4%;border-color:var(--accent)}
+        #f8 .s2{top:41.4%}
+        #f8 .s3{top:52.4%}
+        #f8 .stamp b{margin-left:auto;color:var(--muted);font-weight:400}
+
+        #f8 .q1{position:absolute;left:50cqw;top:64.4%;font-size:1.8cqw;font-weight:600;color:var(--muted);white-space:nowrap}
+        #f8 .q2{position:absolute;left:50cqw;top:70.4%;font-size:1.8cqw;font-weight:600;color:var(--muted);white-space:nowrap}
+
+        #f8 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f8" data-composition-id="frame-08" data-width="1920" data-height="1080" data-duration="25.102">
+        <div id="f8-clip" class="clip" data-start="0" data-duration="25.102" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f8-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.11</span><span class="r">08 — 11</span></div>
+            <div class="rule" id="f8-rule"></div>
+
+            <div class="h" id="f8-h">组装器</div>
+            <div class="code" id="f8-code">BlockAssembler</div>
+
+            <div class="funnel" id="f8-funnel"></div>
+            <div class="funnel-line" id="f8-fline"></div>
+            <div class="impl" id="f8-impl">组装只有一个实现</div>
+            <div class="out" id="f8-out1"></div>
+            <div class="out out2" id="f8-out2"></div>
+
+            <div class="stamp s1" id="f8-s1">closed index · 丢弃</div>
+            <div class="stamp s2" id="f8-s2">max-tokens · 丢弃工具调用</div>
+            <div class="stamp s3" id="f8-s3">interrupted · 只留文本与推理</div>
+
+            <div class="q1" id="f8-q1">截断的调用不能执行</div>
+            <div class="q2" id="f8-q2">中断在派发之前</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f8");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          tl.fromTo(q("#f8-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f8-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+          tl.fromTo(q("#f8-code"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 1.0);
+
+          // 0.00 组装只有一个实现，所有路径共用。
+          tl.fromTo(q("#f8-funnel"), { opacity: 0, scaleY: .92 }, { opacity: 1, scaleY: 1, duration: .65, ease: P, transformOrigin: "50% 0" }, 1.2);
+          tl.fromTo(q("#f8-fline"), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: P }, 1.7);
+          tl.fromTo(q("#f8-impl"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 2.0);
+
+          // 3.71 它只守一条边界：被块结束关掉的编号，再来的增量直接丢掉。
+          tl.fromTo(q("#f8-s1"), { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: .5, ease: P }, 3.71);
+
+          // 9.88 截断结束时，工具调用一律丢弃。
+          tl.fromTo(q("#f8-s2"), { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: .5, ease: P }, 9.88);
+          tl.fromTo(q("#f8-q1"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 10.8);
+
+          // 15.54 中途被取消，只保留有内容的文本和推理。
+          tl.fromTo(q("#f8-s3"), { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: .5, ease: P }, 15.54);
+
+          // 19.39 中断发生在派发之前。
+          tl.fromTo(q("#f8-q2"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 19.39);
+          tl.fromTo([q("#f8-out1"), q("#f8-out2")], { opacity: 0 }, { opacity: 1, duration: .45, ease: P, stagger: .15 }, 19.9);
+
+          tl.fromTo(q("#f8-prog"), { scaleX: 0 }, { scaleX: 1, duration: 25.102, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-08"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-11 · 收束</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f11{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f11 *{box-sizing:border-box;margin:0;padding:0}
+        #f11 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f11 .plane{position:absolute;inset:0}
+
+        #f11 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f11 .chrome .r{color:var(--muted)}
+        #f11 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f11 .h{position:absolute;left:6cqw;top:14.6%;font-weight:800;font-size:4.4cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+
+        #f11 .word{position:absolute;top:43%;width:15cqw;text-align:center;font-weight:800;font-size:3.2cqw;
+          letter-spacing:-.03em;color:var(--text);white-space:nowrap}
+        #f11 .w1{left:8cqw} #f11 .w2{left:30cqw} #f11 .w3{left:52cqw} #f11 .w4{left:74cqw}
+
+        #f11 .arrow{position:absolute;top:48.6%;width:5.4cqw;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f11 .a1{left:24cqw} #f11 .a2{left:46cqw} #f11 .a3{left:68cqw}
+        #f11 .arrow b{position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid var(--line2);border-right:1px solid var(--line2);transform:rotate(45deg)}
+
+        #f11 .foot{position:absolute;left:6cqw;top:66.4%;width:88cqw;height:1px;background:var(--line);transform-origin:0 50%}
+        #f11 .next{position:absolute;right:6cqw;top:70.4%;font-family:'JB',monospace;font-size:1.6cqw;letter-spacing:.08em;
+          color:var(--muted);white-space:nowrap}
+
+        #f11 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f11" data-composition-id="frame-11" data-width="1920" data-height="1080" data-duration="11.885">
+        <div id="f11-clip" class="clip" data-start="0" data-duration="11.885" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f11-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.11</span><span class="r">11 — 11</span></div>
+            <div class="rule" id="f11-rule"></div>
+
+            <div class="h" id="f11-h">收束</div>
+
+            <div class="word w1" id="f11-w1">接住</div>
+            <div class="word w2" id="f11-w2">折叠</div>
+            <div class="word w3" id="f11-w3">记账</div>
+            <div class="word w4" id="f11-w4">显示</div>
+
+            <div class="arrow a1" id="f11-a1"><b></b></div>
+            <div class="arrow a2" id="f11-a2"><b></b></div>
+            <div class="arrow a3" id="f11-a3"><b></b></div>
+
+            <div class="foot" id="f11-foot"></div>
+            <div class="next" id="f11-next">下一集 · 沙箱</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f11");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          tl.fromTo(q("#f11-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f11-h"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 0.00 一条回复，四道手续。
+          tl.fromTo([q("#f11-w1"), q("#f11-w2"), q("#f11-w3"), q("#f11-w4")],
+            { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P, stagger: .12 }, .8);
+
+          // 2.28 接住，折叠，记账，显示。
+          tl.fromTo([q("#f11-a1"), q("#f11-a2"), q("#f11-a3")], { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P, stagger: .14 }, 2.28);
+
+          // 5.90 下一集，模型的手要伸进文件系统——谁拦在中间？
+          tl.fromTo(q("#f11-foot"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 5.9);
+          tl.fromTo(q("#f11-next"), { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 6.2);
+
+          tl.fromTo(q("#f11-prog"), { scaleX: 0 }, { scaleX: 1, duration: 11.885, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-11"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "video_key": "512d024bf2",
+  "title": "BRIEF — ep11《token 的河道》",
+  "sources": [
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/frame.md",
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/STORYBOARD.md",
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/AGENTS.md",
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/BRIEF.md",
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/CONTENT.md",
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/FACTS.md",
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/SCRIPT.md",
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/content-lock.json",
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/meta.json",
+    "/Users/cyx/repo/yvideo/projects/ep11-token的河道/script-lock.json"
+  ],
+  "keywords_matched": [
+    "事件",
+    "stream",
+    "流",
+    "sse"
+  ],
+  "motif": {
+    "id": "events-stream",
+    "name": "事件与流"
+  },
+  "props_kind": "nodes",
+  "alternatives": [
+    {
+      "id": "session",
+      "name": "会话与上下文",
+      "score": 107
+    },
+    {
+      "id": "anatomy",
+      "name": "拆解与解剖",
+      "score": 81
+    },
+    {
+      "id": "tools-permission",
+      "name": "工具与权限",
+      "score": 53
+    }
+  ],
+  "scene": "glowing fiber cables and pulse lines cutting through darkness, circuit traces, blue plasma glow, cinematic, glowing data cable between fingers, near-black background, single deepseek blue rim light, warm white highlights, high contrast, cinematic",
+  "pose": "three_quarter",
+  "pose_tags": "upper body, three-quarter view, looking at viewer, gentle smile",
+  "palette": "tech-dark",
+  "warm": 1.0,
+  "side": "left",
+  "char_ratio": 0.45,
+  "denoise": 0.6,
+  "width": 1280,
+  "height": 720,
+  "out_width": 1920,
+  "out_height": 1080,
+  "seed": 137365784,
+  "text_zone": {
+    "side": "right",
+    "width_pct": 42,
+    "safe_margin_pct": 6,
+    "colors": {
+      "accent": "#4D6BFE",
+      "text": "#EDEAE3",
+      "muted": "#9BA2AD"
+    },
+    "note": "标题叠在暗区一侧；颜色取自本期视频 frame.md 的强调色与暖白字色"
+  },
+  "why": "内容命中母题「事件与流」（关键词：事件、stream、流、sse）；姿态 three_quarter / 取景 0.45 / 朝向 left，与最近 3 期保持差异。"
+}
