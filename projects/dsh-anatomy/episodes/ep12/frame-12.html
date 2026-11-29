@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-12 · 收束</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f12{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f12 *{box-sizing:border-box;margin:0;padding:0}
+        #f12 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f12 .plane{position:absolute;inset:0}
+        #f12 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f12 .chrome .r{color:var(--muted)}
+        #f12 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f12 .h{position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f12 .mono{font-family:'JB',monospace;color:var(--paper)}
+        #f12 .tag{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;color:var(--faint)}
+        #f12 .hair{position:absolute;height:1px;background:var(--line);transform-origin:0 50%}
+        #f12 .vline{position:absolute;width:1px;background:var(--line2);transform-origin:50% 0}
+        #f12 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f12 .rv{opacity:0}
+        #f12 .fate{position:absolute;top:36%;font-size:2.6cqw;font-weight:700;color:var(--text);
+          padding-top:1.4cqh;border-top:1px solid var(--line2);width:18cqw}
+        #f12 .a{left:6cqw} #f12 .b{left:28cqw} #f12 .c{left:50cqw} #f12 .d{left:72cqw}
+        #f12 .judge{position:absolute;left:6cqw;top:60%;font-size:1.8cqw;color:var(--accent)}
+        #f12 .next{position:absolute;left:6cqw;top:72%;font-size:1.5cqw}
+      </style>
+
+      <div id="f12" data-composition-id="frame-12" data-width="1920" data-height="1080" data-duration="18.885">
+        <div id="f12-clip" class="clip" data-start="0" data-duration="18.885" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f12-prog"></div>
+          <div class="plane">
+        <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.12</span><span class="r">12 — 12</span></div>
+        <div class="rule" id="f12-rule"></div>
+        <div class="h" id="f12-title">收束</div>
+        <div class="fate a rv" id="f12-a">跑了</div>
+        <div class="fate b rv" id="f12-b">被挡</div>
+        <div class="fate c rv" id="f12-c">根本没跑</div>
+        <div class="fate d rv" id="f12-d">没能确认</div>
+        <div class="mono judge rv" id="f12-judge">执行世界的纪律：分开报</div>
+        <div class="tag next rv" id="f12-next">下一集：日志</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f12");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 一条命令有四种命运：跑了，被挡，根本没跑，还有跑了但没能确认。
+          tl.fromTo(q("#f12-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          // 0.00 一条命令有四种命运：跑了，被挡，根本没跑，还有跑了但没能确认。
+          tl.fromTo(q("#f12-title"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.05);
+          // 0.00 一条命令有四种命运：跑了，被挡，根本没跑，还有跑了但没能确认。
+          tl.fromTo(q("#f12-a"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.2);
+          // 0.00 一条命令有四种命运：跑了，被挡，根本没跑，还有跑了但没能确认。
+          tl.fromTo(q("#f12-b"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.3);
+          // 0.00 一条命令有四种命运：跑了，被挡，根本没跑，还有跑了但没能确认。
+          tl.fromTo(q("#f12-c"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.4);
+          // 0.00 一条命令有四种命运：跑了，被挡，根本没跑，还有跑了但没能确认。
+          tl.fromTo(q("#f12-d"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.5);
+          // 7.14 执行世界的纪律，是把它们分开报。
+          tl.fromTo(q("#f12-judge"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 7.144);
+          // 10.03 下一集，跑过的每一步都要记下来——日志凭什么说，模型看见的都已经落盘？
+          tl.fromTo(q("#f12-next"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 10.028);
+
+          tl.fromTo(q("#f12-prog"), { scaleX: 0 }, { scaleX: 1, duration: 18.885, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-12"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

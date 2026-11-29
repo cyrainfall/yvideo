@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-04 · 只管文件</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f4{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f4 *{box-sizing:border-box;margin:0;padding:0}
+        #f4 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f4 .plane{position:absolute;inset:0}
+        #f4 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f4 .chrome .r{color:var(--muted)}
+        #f4 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f4 .h{position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f4 .mono{font-family:'JB',monospace;color:var(--paper)}
+        #f4 .tag{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;color:var(--faint)}
+        #f4 .hair{position:absolute;height:1px;background:var(--line);transform-origin:0 50%}
+        #f4 .vline{position:absolute;width:1px;background:var(--line2);transform-origin:50% 0}
+        #f4 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f4 .rv{opacity:0}
+        #f4 .net{position:absolute;left:6cqw;top:26%;font-size:1.5cqw}
+        #f4 .box{position:absolute;left:28cqw;top:34%;width:64cqw;height:32cqh;border:1px solid var(--line2)}
+        #f4 .core{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:2.2cqw;color:var(--accent)}
+        #f4 .root{position:absolute;left:6cqw;top:72%;font-size:1.6cqw}
+        #f4 .fork{position:absolute;left:6cqw;top:80%;font-size:1.5cqw}
+      </style>
+
+      <div id="f4" data-composition-id="frame-04" data-width="1920" data-height="1080" data-duration="21.85">
+        <div id="f4-clip" class="clip" data-start="0" data-duration="21.85" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f4-prog"></div>
+          <div class="plane">
+        <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.12</span><span class="r">04 — 12</span></div>
+        <div class="rule" id="f4-rule"></div>
+        <div class="h" id="f4-title">只管文件</div>
+        <div class="tag net rv" id="f4-net">网络 · 进程可见性：不在词汇里</div>
+        <div class="box rv" id="f4-box">
+          <div class="mono core" id="f4-file">文件效果</div>
+        </div>
+        <div class="mono root rv" id="f4-root">workspaceRoot = 会话工作目录</div>
+        <div class="tag fork rv" id="f4-fork">resume / fork 后重新登记</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f4");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 这个模式只管一件事：文件能不能写。
+          tl.fromTo(q("#f4-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          // 0.00 这个模式只管一件事：文件能不能写。
+          tl.fromTo(q("#f4-title"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.05);
+          // 0.00 这个模式只管一件事：文件能不能写。
+          tl.fromTo(q("#f4-box"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.2);
+          // 0.00 这个模式只管一件事：文件能不能写。
+          tl.fromTo(q("#f4-file"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.35);
+          // 3.42 网络通不通，进程能不能看见彼此，不归它管。
+          tl.fromTo(q("#f4-net"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 3.419);
+          // 8.14 工作区可写的边界，就是这次对话的工作目录。
+          tl.fromTo(q("#f4-root"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 8.144);
+          // 14.83 额外授权只在这次运行有效，恢复或复制出来的会话，要重新登记。
+          tl.fromTo(q("#f4-fork"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 14.832);
+
+          tl.fromTo(q("#f4-prog"), { scaleX: 0 }, { scaleX: 1, duration: 21.85, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

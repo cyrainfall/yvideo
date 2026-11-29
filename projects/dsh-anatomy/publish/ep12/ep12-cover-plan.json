@@ -1,0 +1,74 @@
+{
+  "video_key": "3d4f38f692",
+  "title": "BRIEF — ep12《执行世界》",
+  "sources": [
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/frame.md",
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/STORYBOARD.md",
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/AGENTS.md",
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/BRIEF.md",
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/CONTENT.md",
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/FACTS.md",
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/SCRIPT.md",
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/content-lock.json",
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/meta.json",
+    "/Users/cyx/repo/yvideo/projects/ep12-执行世界/script-lock.json"
+  ],
+  "keywords_matched": [
+    "工具",
+    "tool",
+    "调用",
+    "权限",
+    "permission",
+    "沙箱",
+    "sandbox",
+    "审批",
+    "授权"
+  ],
+  "motif": {
+    "id": "tools-permission",
+    "name": "工具与权限"
+  },
+  "props_kind": "vault",
+  "alternatives": [
+    {
+      "id": "anatomy",
+      "name": "拆解与解剖",
+      "score": 117
+    },
+    {
+      "id": "ui-render",
+      "name": "界面与渲染",
+      "score": 34
+    },
+    {
+      "id": "session",
+      "name": "会话与上下文",
+      "score": 23
+    }
+  ],
+  "scene": "floating tool belt hologram, key and shield glyphs around her, dark background, single blue accent light, holding a glowing key or shield badge, near-black background, single deepseek blue rim light, warm white highlights, high contrast, cinematic",
+  "pose": "bust_arms_crossed",
+  "pose_tags": "upper body, arms crossed, confident smile, looking at viewer",
+  "palette": "tech-dark",
+  "warm": 1.0,
+  "side": "right",
+  "char_ratio": 0.45,
+  "denoise": 0.6,
+  "width": 1280,
+  "height": 720,
+  "out_width": 1920,
+  "out_height": 1080,
+  "seed": 1814677029,
+  "text_zone": {
+    "side": "left",
+    "width_pct": 42,
+    "safe_margin_pct": 6,
+    "colors": {
+      "accent": "#4D6BFE",
+      "text": "#EDEAE3",
+      "muted": "#9BA2AD"
+    },
+    "note": "标题叠在暗区一侧；颜色取自本期视频 frame.md 的强调色与暖白字色"
+  },
+  "why": "内容命中母题「工具与权限」（关键词：工具、tool、调用、权限、permission、沙箱）；姿态 bust_arms_crossed / 取景 0.45 / 朝向 right，与最近 3 期保持差异。"
+}

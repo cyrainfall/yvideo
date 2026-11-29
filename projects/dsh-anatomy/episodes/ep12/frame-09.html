@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-09 · 完整与部分</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f9{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f9 *{box-sizing:border-box;margin:0;padding:0}
+        #f9 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f9 .plane{position:absolute;inset:0}
+        #f9 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f9 .chrome .r{color:var(--muted)}
+        #f9 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f9 .h{position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f9 .mono{font-family:'JB',monospace;color:var(--paper)}
+        #f9 .tag{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;color:var(--faint)}
+        #f9 .hair{position:absolute;height:1px;background:var(--line);transform-origin:0 50%}
+        #f9 .vline{position:absolute;width:1px;background:var(--line2);transform-origin:50% 0}
+        #f9 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f9 .rv{opacity:0}
+        #f9 .g{position:absolute;left:6cqw;top:38%;font-size:2.5cqw}
+        #f9 .why{position:absolute;left:6cqw;top:51%;font-size:1.5cqw}
+        #f9 .judge{position:absolute;left:6cqw;top:68%;font-size:1.7cqw;color:var(--accent)}
+        #f9 .scale{position:absolute;left:6cqw;right:6cqw;top:46%;height:1px;background:var(--line2)}
+        #f9 .tick{position:absolute;top:44.4%;width:1px;height:2.4cqh;background:var(--line2)}
+        #f9 .t1{left:6cqw} #f9 .t2{left:31cqw}
+      </style>
+
+      <div id="f9" data-composition-id="frame-09" data-width="1920" data-height="1080" data-duration="12.093">
+        <div id="f9-clip" class="clip" data-start="0" data-duration="12.093" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f9-prog"></div>
+          <div class="plane">
+        <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.12</span><span class="r">09 — 12</span></div>
+        <div class="rule" id="f9-rule"></div>
+        <div class="h" id="f9-title">完整与部分</div>
+        <div class="mono g rv" id="f9-g">full / partial</div>
+        <div class="scale rv" id="f9-scale"></div>
+        <div class="tick t1 rv" id="f9-t1"></div>
+        <div class="tick t2 rv" id="f9-t2"></div>
+        <div class="tag why rv" id="f9-why">旧内核 · Windows ACL 缺口</div>
+        <div class="mono judge rv" id="f9-judge">要绝对边界，必须拒绝 partial</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f9");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 执行完整度只有两档。
+          tl.fromTo(q("#f9-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          // 0.00 执行完整度只有两档。
+          tl.fromTo(q("#f9-title"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.05);
+          // 2.00 完整，和部分。
+          tl.fromTo(q("#f9-g"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 1.999);
+          // 2.00 完整，和部分。
+          tl.fromTo(q("#f9-scale"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 2.099);
+          // 2.00 完整，和部分。
+          tl.fromTo(q("#f9-t1"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 2.199);
+          // 2.00 完整，和部分。
+          tl.fromTo(q("#f9-t2"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 2.299);
+          // 3.60 部分的意思是：这个系统只能挡住一部分门，而且它会承认。
+          tl.fromTo(q("#f9-why"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 3.6);
+          // 8.96 要绝对保证的人，必须拒绝部分。
+          tl.fromTo(q("#f9-judge"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 8.965);
+
+          tl.fromTo(q("#f9-prog"), { scaleX: 0 }, { scaleX: 1, duration: 12.093, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-09"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

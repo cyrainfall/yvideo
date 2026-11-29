@@ -1,0 +1,41 @@
+拆开 DSH · 第二季第六集。EP11 讲完 token 的河道，这一集把镜头往下游挪：模型的手伸进文件系统，一条命令发出去，谁拦在中间？
+
+这一集只回答一个问题：受限模式里一条危险的 rm -rf 跑出去，到底发生什么？
+
+· 沙箱只换参数，不建进程：ctx.sandbox.confine(argv, policy, signal) 交回新的 argv、执行完整度、这个后端的拒绝方言、运行器失败规则。danger-full-access 根本不在 ConfinedSandboxMode 里，消费方直接 spawn 原 argv。
+· 模式只管文件效果：read-only 连 /dev/null 都要显式授予；网络与进程可见性不在这个词汇里。会话工作目录就是 workspace-write 的边界，Host 搬会话就搬边界。
+· 归因三步，顺序不能反：先运行器失败（命令从未运行）→ 再拒绝签名（跑过但被挡）→ 最后才是进程自己失败。仅凭退出码永远证明不了运行器失败。
+· 拒绝是后端方言：bwrap 说 EROFS（read-only file system）、Landlock 说 EACCES（permission denied）、Seatbelt 说 EPERM（operation not permitted）。不能取并集。
+· partial 是事实：旧内核 ABI、Windows ACL 缺口，后端会如实报告 enforcement: 'partial'；要绝对边界的调用方必须拒绝它。
+· SSH 换的是整个执行世界：文件系统、进程、沙箱根一起搬；断线绝不重放可能已经执行的操作，未确认就报未确认。
+
+现场（本机 macOS 26.6.2 / Seatbelt）：只读模式真跑一次 rm -rf——退出码 1，stderr 是 Operation not permitted，文件还在原地；同一条命令换完全访问，退出码 0，文件没了。再用 DSH 自己的分类器判这份真实结果：denied=true、runnerFailure=none，是「跑过但被挡」，不是「没跑」。
+
+屏幕上的出处（HEAD d98f5d6851）：
+packages/sandbox/sandbox/src/index.ts:32-41,71-133,207-225
+packages/sandbox/sandbox-local/src/index.ts:178-186,196-205,220-260,343-364
+packages/sandbox/sandbox-local/src/profiles.ts:16-37,53-60
+packages/sandbox/sandbox/src/diagnostics.ts:33-107
+packages/sandbox/sandbox-policy/src/index.ts:198-225,230-269
+packages/shell/bash-sandbox/src/index.ts:92-126,158-176
+packages/shell/shell/src/types.ts:31-44
+packages/session/working-directory/src/index.ts:84-86,188-204
+packages/ssh/sandbox-ssh/src/index.ts:10-32
+packages/ssh/ssh/src/protocol.ts:57
+packages/ssh/ssh/src/index.ts:127-135
+
+时间轴
+00:00 一条删除命令
+00:12 只换参数
+00:30 模式在词汇里
+00:49 只管文件
+01:10 真跑一次
+01:30 归因三步
+01:47 不是只看退出码
+02:02 后端方言
+02:24 完整与部分
+02:36 边界归谁
+02:48 换一个世界
+03:13 收束
+
+封面角色：DeepSeek 鲸鱼娘；原型上善无形「溟月」、女仆装二创 ZipZipPipe，CC BY-NC-SA 4.0。

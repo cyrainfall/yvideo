@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-01 · 一条删除命令</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f1{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f1 *{box-sizing:border-box;margin:0;padding:0}
+        #f1 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f1 .plane{position:absolute;inset:0}
+        #f1 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f1 .chrome .r{color:var(--muted)}
+        #f1 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f1 .h{position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f1 .mono{font-family:'JB',monospace;color:var(--paper)}
+        #f1 .tag{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;color:var(--faint)}
+        #f1 .hair{position:absolute;height:1px;background:var(--line);transform-origin:0 50%}
+        #f1 .vline{position:absolute;width:1px;background:var(--line2);transform-origin:50% 0}
+        #f1 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f1 .rv{opacity:0}
+        #f1 .tok{position:absolute;left:9cqw;top:45%;font-size:1.75cqw;letter-spacing:.02em}
+        #f1 .lbl{position:absolute;left:57.4cqw;top:35.8%;font-size:1.5cqw;letter-spacing:.06em;color:var(--muted)}
+        #f1 .ex{position:absolute;left:9cqw;top:54.6%;font-size:1.5cqw;color:var(--muted)}
+        #f1 .rail{left:6cqw;right:6cqw;top:53.6%}
+        #f1 .gate{left:56cqw;top:34%;height:34cqh}
+        #f1 .file{position:absolute;left:68cqw;top:43.6%;width:11cqw;height:9cqh;border:1px solid var(--line2)}
+        #f1 .alive{position:absolute;left:68cqw;top:54.4%;font-size:1.5cqw;color:var(--accent)}
+      </style>
+
+      <div id="f1" data-composition-id="frame-01" data-width="1920" data-height="1080" data-duration="12.759">
+        <div id="f1-clip" class="clip" data-start="0" data-duration="12.759" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f1-prog"></div>
+          <div class="plane">
+        <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.12</span><span class="r">01 — 12</span></div>
+        <div class="rule" id="f1-rule"></div>
+        <div class="h" id="f1-title">一条删除命令</div>
+        <div class="hair rail rv" id="f1-rail"></div>
+        <div class="vline gate rv" id="f1-gate"></div>
+        <div class="mono tok rv" id="f1-cmd">rm -rf victim.txt</div>
+        <div class="tag lbl rv" id="f1-denied">写权限：未获得</div>
+        <div class="file rv" id="f1-file"></div>
+        <div class="mono alive rv" id="f1-alive">文件还在</div>
+        <div class="mono ex rv" id="f1-exit">exit 1</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f1");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 模型的命令行工具，发出一条删除。
+          tl.fromTo(q("#f1-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          // 0.00 模型的命令行工具，发出一条删除。
+          tl.fromTo(q("#f1-title"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.05);
+          // 0.00 模型的命令行工具，发出一条删除。
+          tl.fromTo(q("#f1-rail"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.1);
+          // 0.00 模型的命令行工具，发出一条删除。
+          tl.fromTo(q("#f1-cmd"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.2);
+          // 0.00 模型的命令行工具，发出一条删除。
+          tl.fromTo(q("#f1-exit"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.35);
+          // 3.26 文件还在。
+          tl.fromTo(q("#f1-file"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 3.26);
+          // 3.26 文件还在。
+          tl.fromTo(q("#f1-alive"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 3.38);
+          // 4.25 不是命令被拦住了。
+          tl.fromTo(q("#f1-gate"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .5, ease: P }, 4.253);
+          // 5.81 是它从一开始，就没拿到写的权力。
+          tl.fromTo(q("#f1-denied"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 5.814);
+
+          tl.fromTo(q("#f1-prog"), { scaleX: 0 }, { scaleX: 1, duration: 12.759, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-01"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+# EP12 收据：read-only 沙箱里的 rm -rf（macOS Seatbelt）
+
+host: darwin v24.22.1
+workdir: /var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1
+mode: read-only · workspaceRoot: /var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1
+driver: @deepseek-ai/dsh-sandbox-local LocalSandboxProvider.confine() → spawnSync
+
+## 1. rm -rf —— 删除被拒
+command: rm -rf '/var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1/victim.txt'
+argv: ["sandbox-exec","-p","(version 1) (allow default) (deny file-write*) (allow file-write* (literal \"/dev/null\"))","--","bash","-c","rm -rf '/var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1/victim.txt'"]
+enforcement: full
+denialSignatures: ["operation not permitted"]
+runnerFailureRules: [{"fatalSignatures":["sandbox-exec: "]}]
+exitCode: 1
+stderr: rm: /var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1/victim.txt: Operation not permitted
+classified: denied=true · runnerFailure=none
+
+victim 还在吗: 在（证据：没删成）
+
+## 2. 重定向写文件 —— 被拒
+command: echo hi > '/var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1/denied.txt'
+argv: ["sandbox-exec","-p","(version 1) (allow default) (deny file-write*) (allow file-write* (literal \"/dev/null\"))","--","bash","-c","echo hi > '/var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1/denied.txt'"]
+enforcement: full
+denialSignatures: ["operation not permitted"]
+runnerFailureRules: [{"fatalSignatures":["sandbox-exec: "]}]
+exitCode: 1
+stderr: bash: line 1: /var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1/denied.txt: Operation not permitted
+classified: denied=true · runnerFailure=none
+
+denied.txt 出现了吗: 没有（拒绝生效）
+
+## 3. 读 —— 不受限
+command: cat '/var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1/victim.txt'
+argv: ["sandbox-exec","-p","(version 1) (allow default) (deny file-write*) (allow file-write* (literal \"/dev/null\"))","--","bash","-c","cat '/var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1/victim.txt'"]
+enforcement: full
+denialSignatures: ["operation not permitted"]
+runnerFailureRules: [{"fatalSignatures":["sandbox-exec: "]}]
+exitCode: 0
+stdout: this file must survive read-only
+classified: denied=false · runnerFailure=none
+
+
+## 4. 写 /dev/null —— 唯一被显式授予的接收器
+command: echo hi > /dev/null
+argv: ["sandbox-exec","-p","(version 1) (allow default) (deny file-write*) (allow file-write* (literal \"/dev/null\"))","--","bash","-c","echo hi > /dev/null"]
+enforcement: full
+denialSignatures: ["operation not permitted"]
+runnerFailureRules: [{"fatalSignatures":["sandbox-exec: "]}]
+exitCode: 0
+classified: denied=false · runnerFailure=none
+
+
+## 5. 同一命令，danger-full-access（消费方不调 confine，直接 spawn 原 argv）
+command: rm -rf '/var/folders/yw/g38k9p1n3899tt_2rlrnb6sr0000gn/T/ep12-sandbox-ouorT1/victim.txt'
+exitCode: 0
+victim 还在吗: 不在（命令成功执行）
+
+## 归因（用 DSH 自己的分类器判上面每一份真实结果）
+- 1/2：exit 1/1 非零 + stderr 命中 ["operation not permitted"] → denied=true/true；同一份 stderr 过 runnerFailureRules 不命中（none）→ 这是"跑过但被挡"，不是"没跑"
+- 3/4：exit 0 → denied=false/false、runnerFailure=none；只读关的是写入，不是执行与读取
+- 5：不经过 confine，没有 sandbox 事实可报 —— 同一个 argv，两种执行世界
+- 顺序：先 runnerFailure（从未运行）→ 再 denial（跑过但被挡）→ 最后才是进程自己的非零退出

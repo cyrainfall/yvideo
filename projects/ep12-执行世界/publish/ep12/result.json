@@ -1,0 +1,30 @@
+{
+  "bvid": "BV1rh1yzfEaQ",
+  "aid": 117700055599451,
+  "url": "https://www.bilibili.com/video/BV1rh1yzfEaQ",
+  "tid": 231,
+  "human_type2": 1012,
+  "declaration_id": 1,
+  "cover": "https://archive.biliimg.com/bfs/archive/27b0ad6098712f05fe1a28e4d6613f623db8071e.png",
+  "upload_filename": "n261129a21sqn31j0rvn8c34g8m27az6",
+  "cid": 44028395568,
+  "submitted_at": "2026-11-29T21:53:30+08:00",
+  "state_after_submit": "审核中",
+  "duration_reported": 213,
+  "tags": [
+    "DeepSeek",
+    "DeepSeek Harness",
+    "源码解析",
+    "沙箱",
+    "进程隔离",
+    "架构设计",
+    "Agent",
+    "程序员",
+    "操作系统",
+    "知识分享"
+  ],
+  "title": "拆开 DSH EP12：执行世界｜read-only 模式下一条 rm -rf 发出去，到底发生什么？",
+  "video_bytes": 26579312,
+  "checked_at": "2026-11-29T22:02:30+08:00",
+  "state_checked": "开放浏览（list-archives state=0，2026-11-29 22:02）"
+}

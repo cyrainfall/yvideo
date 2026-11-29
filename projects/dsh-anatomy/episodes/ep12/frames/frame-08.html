@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-08 · 后端方言</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f8{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f8 *{box-sizing:border-box;margin:0;padding:0}
+        #f8 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f8 .plane{position:absolute;inset:0}
+        #f8 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f8 .chrome .r{color:var(--muted)}
+        #f8 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f8 .h{position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f8 .mono{font-family:'JB',monospace;color:var(--paper)}
+        #f8 .tag{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;color:var(--faint)}
+        #f8 .hair{position:absolute;height:1px;background:var(--line);transform-origin:0 50%}
+        #f8 .vline{position:absolute;width:1px;background:var(--line2);transform-origin:50% 0}
+        #f8 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f8 .rv{opacity:0}
+        #f8 .hd{position:absolute;left:6cqw;top:29%;font-size:1.5cqw;color:var(--muted)}
+        #f8 .dial{position:absolute;left:6cqw;right:6cqw;padding-top:1.1cqh;border-top:1px solid var(--line);
+          font-size:1.65cqw;color:var(--text)}
+        #f8 .d1{top:37%} #f8 .d2{top:49%} #f8 .d3{top:61%}
+        #f8 .judge{position:absolute;left:6cqw;top:75%;font-size:1.7cqw;color:var(--accent)}
+      </style>
+
+      <div id="f8" data-composition-id="frame-08" data-width="1920" data-height="1080" data-duration="21.109">
+        <div id="f8-clip" class="clip" data-start="0" data-duration="21.109" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f8-prog"></div>
+          <div class="plane">
+        <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.12</span><span class="r">08 — 12</span></div>
+        <div class="rule" id="f8-rule"></div>
+        <div class="h" id="f8-title">后端方言</div>
+        <div class="mono hd rv" id="f8-h">DENIAL_SIGNATURES</div>
+        <div class="dial d1 rv" id="f8-d1">bwrap：read-only file system</div>
+        <div class="dial d2 rv" id="f8-d2">Landlock：permission denied</div>
+        <div class="dial d3 rv" id="f8-d3">Seatbelt：operation not permitted</div>
+        <div class="mono judge rv" id="f8-judge">不能取并集</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f8");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 拒绝的文本，是这个后端的方言；换一个后端，说法就变了。
+          tl.fromTo(q("#f8-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          // 0.00 拒绝的文本，是这个后端的方言；换一个后端，说法就变了。
+          tl.fromTo(q("#f8-title"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.05);
+          // 0.00 拒绝的文本，是这个后端的方言；换一个后端，说法就变了。
+          tl.fromTo(q("#f8-h"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.2);
+          // 7.27 bubble wrap 说，只读文件系统。
+          tl.fromTo(q("#f8-d1"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 7.272);
+          // 9.98 land lock 说，权限不足。
+          tl.fromTo(q("#f8-d2"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 9.978);
+          // 12.73 seat belt 说，操作不被允许。
+          tl.fromTo(q("#f8-d3"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 12.729);
+          // 16.13 不能取并集；那等于把别人的话，安到这个后端头上。
+          tl.fromTo(q("#f8-judge"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 16.129);
+
+          tl.fromTo(q("#f8-prog"), { scaleX: 0 }, { scaleX: 1, duration: 21.109, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-08"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

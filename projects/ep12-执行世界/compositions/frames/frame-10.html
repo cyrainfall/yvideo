@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-10 · 边界归谁</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f10{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f10 *{box-sizing:border-box;margin:0;padding:0}
+        #f10 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f10 .plane{position:absolute;inset:0}
+        #f10 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f10 .chrome .r{color:var(--muted)}
+        #f10 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f10 .h{position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f10 .mono{font-family:'JB',monospace;color:var(--paper)}
+        #f10 .tag{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.12em;color:var(--faint)}
+        #f10 .hair{position:absolute;height:1px;background:var(--line);transform-origin:0 50%}
+        #f10 .vline{position:absolute;width:1px;background:var(--line2);transform-origin:50% 0}
+        #f10 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f10 .rv{opacity:0}
+        #f10 .bound{left:56cqw;top:31%;height:42cqh;background:var(--accent);opacity:.6}
+        #f10 .model{position:absolute;left:8cqw;top:43%;font-size:1.5cqw;color:var(--text)}
+        #f10 .host{position:absolute;left:62cqw;top:43%;font-size:1.5cqw;color:var(--muted)}
+        #f10 .judge{position:absolute;left:8cqw;top:73%;font-size:1.7cqw;color:var(--accent)}
+      </style>
+
+      <div id="f10" data-composition-id="frame-10" data-width="1920" data-height="1080" data-duration="12.576">
+        <div id="f10-clip" class="clip" data-start="0" data-duration="12.576" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f10-prog"></div>
+          <div class="plane">
+        <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.12</span><span class="r">10 — 12</span></div>
+        <div class="rule" id="f10-rule"></div>
+        <div class="h" id="f10-title">边界归谁</div>
+        <div class="vline bound rv" id="f10-bound"></div>
+        <div class="tag model rv" id="f10-model">模型：没有移动目录的工具</div>
+        <div class="tag host rv" id="f10-host">只有 Host 操作能改</div>
+        <div class="mono judge rv" id="f10-judge">写边界 = 工作目录</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f10");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 写边界归工作目录，不归模型。
+          tl.fromTo(q("#f10-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          // 0.00 写边界归工作目录，不归模型。
+          tl.fromTo(q("#f10-title"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.05);
+          // 0.00 写边界归工作目录，不归模型。
+          tl.fromTo(q("#f10-bound"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .5, ease: P }, 0.2);
+          // 0.00 写边界归工作目录，不归模型。
+          tl.fromTo(q("#f10-judge"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 0.4);
+          // 2.91 模型没有移动目录的工具。
+          tl.fromTo(q("#f10-model"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 2.906);
+          // 5.03 能改它的是人点的操作，不是模型说的话。
+          tl.fromTo(q("#f10-host"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 5.026);
+
+          tl.fromTo(q("#f10-prog"), { scaleX: 0 }, { scaleX: 1, duration: 12.576, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-10"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
