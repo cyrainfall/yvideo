@@ -47,6 +47,7 @@ BLOCK_TAGS = {"div", "p", "section", "li", "h1", "h2", "h3", "h4"}
 DECO = "·×←→•"          # 块首尾的装饰字符，不算内容
 
 FRAME_RE = re.compile(r"^##+\s+(?:Frame\s+|F)(\d+)\b\s*[—\-·:：]?\s*(.*?)\s*$")
+COVER_RE = re.compile(r"^##+\s*封面\s*$")
 ROOT_RE = re.compile(r"核对根\s*[:：]\s*(\S+)")
 DECL_RE = re.compile(r"出处写法\s*[:：]\s*(.*)$")
 
@@ -86,6 +87,7 @@ def norm(text: str) -> str:
     """对账口径：字符内容相等即可，排版差异不算差异。"""
     t = unicodedata.normalize("NFKC", text)
     t = re.sub(r"\s+", "", t)
+    t = t.replace("*", "")          # `*强调*` 是标记，不是屏上的字
     return t.strip(DECO)
 
 
@@ -98,6 +100,7 @@ class Row:
     text: str
     src: str
     line: int = 0
+    section: str = "frame"        # "frame" | "cover"
 
     @property
     def key(self) -> str:
@@ -156,6 +159,11 @@ def read(path: Path) -> Doc:
             if m:
                 doc.root = Path(m.group(1)).expanduser()
 
+        if COVER_RE.match(line):
+            cur = Frame(n=0, title="封面")
+            doc.frames[0] = cur
+            continue
+
         m = FRAME_RE.match(line)
         if m:
             n = int(m.group(1))
@@ -172,7 +180,8 @@ def read(path: Path) -> Doc:
         if len(cells) < 4 or cells[0] in ("id", "") or set(cells[0]) <= set("-: "):
             continue
         doc.frames[cur.n].rows.append(
-            Row(id=cells[0], role=cells[1], text=cells[2], src=cells[3], line=no))
+            Row(id=cells[0], role=cells[1], text=cells[2], src=cells[3], line=no,
+                section="cover" if cur.n == 0 else "frame"))
     return doc
 
 
@@ -276,6 +285,18 @@ def script_titles(proj: Path) -> dict[int, str]:
     return out
 
 
+def script_h1(proj: Path) -> str:
+    """`# SCRIPT — 拆开 DSH · EP07《接缝》` 里的剧集名。封面主标题常直接用它。"""
+    path = proj / "SCRIPT.md"
+    if not path.exists():
+        return ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^#\s*SCRIPT\s*[—-]\s*(.+?)\s*$", line)
+        if m:
+            return m.group(1)
+    return ""
+
+
 def storyboard_titles(proj: Path) -> dict[int, str]:
     """STORYBOARD.md 的 `### F1 两百个插件的秩序` → {帧号: 标题}。"""
     path = proj / "STORYBOARD.md"
@@ -356,6 +377,11 @@ def check_src(row: Row, doc: Doc, proj: Path) -> list[Issue]:
     # 标注 = 编号 / 页码 / 计数，天然不承载事实，免事实判定
     factish = row.role != "标注" and bool(
         FACTISH_DIGITS.search(row.text) or FACTISH_PATH.search(row.text))
+
+    if src.startswith("自有:"):
+        if row.section != "cover":
+            return [Issue("err", "G11.src", f"{where} `自有:` 只能用在封面行——正文里的事实必须可回链")]
+        return []
 
     if src in SRC_PLAIN:
         if src == "固定":
@@ -493,25 +519,26 @@ def check(doc: Doc, proj: Path | None = None) -> list[Issue]:
     # 帧集合：清单 / SCRIPT / HTML
     frames_html = html_frames(proj)
     titles = script_titles(proj)
+    body = {n: f for n, f in doc.frames.items() if n != 0}
     if frames_html:
-        only_md = sorted(set(doc.frames) - set(frames_html))
-        only_html = sorted(set(frames_html) - set(doc.frames))
+        only_md = sorted(set(body) - set(frames_html))
+        only_html = sorted(set(frames_html) - set(body))
         for n in only_md:
             issues.append(Issue("err", "G10.frame", f"清单有 F{n}，frames/ 里没有 frame-{n:02d}.html"))
         for n in only_html:
             issues.append(Issue("err", "G10.frame", f"frames/ 里有 frame-{n:02d}.html，清单没有 F{n}"))
     if titles:
-        for n in sorted(set(doc.frames) & set(titles)):
+        for n in sorted(set(body) & set(titles)):
             a, b = norm(doc.frames[n].title), norm(titles[n])
             if a and b and a != b:
                 issues.append(Issue("err", "G10.title",
                                     f"F{n} 标题不一致\n      清单: {doc.frames[n].title}\n      SCRIPT: {titles[n]}"))
-        only_md = sorted(set(doc.frames) - set(titles))
+        only_md = sorted(set(body) - set(titles))
         for n in only_md:
             issues.append(Issue("err", "G10.frame", f"清单有 F{n}，SCRIPT.md 里没有这一帧"))
 
     # 正文对账：多集 / 少集
-    for n, fr in sorted(doc.frames.items()):
+    for n, fr in sorted(body.items()):
         html = frames_html.get(n)
         if html is None:
             continue
@@ -544,6 +571,90 @@ def check(doc: Doc, proj: Path | None = None) -> list[Issue]:
             raw = shown[i] if i < len(shown) else t
             issues.append(Issue("err", "G10.extra",
                                 f"F{n} 屏上有、清单没有：「{raw[:40]}」——先加到清单里确认，再上屏{hint}"))
+
+    issues += check_cover(doc, proj)
+    return issues
+
+
+COVER_CANDIDATES = ("publish/cover-overlay.html", "renders/{ep}-cover.html")
+IDENT = re.compile(r"[A-Za-z@][\w.@/\-]{3,}")
+
+
+def cover_html(proj: Path) -> Path | None:
+    for rel in ("publish/cover-overlay.html", "renders/{ep}-cover.html"):
+        ep = infer_ep(proj)
+        p = proj / rel.format(ep=ep or "")
+        if p.is_file():
+            return p
+    return None
+
+
+def infer_ep(proj: Path) -> str | None:
+    m = re.match(r"^ep(\d+)", proj.name)
+    if m:
+        return f"ep{int(m.group(1)):02d}"
+    nums = set()
+    for p in (proj / "publish").glob("ep*"):
+        n = re.match(r"^ep(\d+)", p.name)
+        if n:
+            nums.add(int(n.group(1)))
+    return f"ep{max(nums):02d}" if nums else None
+
+
+def check_cover(doc: Doc, proj: Path) -> list[Issue]:
+    """G12：封面上的字也得来自清单，而且不能说出正片里没有的事实。"""
+    fr = doc.frames.get(0)
+    if fr is None:
+        return []
+    html = cover_html(proj)
+    if html is None:
+        return [Issue("warn", "G12.cover",
+                      "清单有 `## 封面`，但找不到封面叠字层（publish/cover-overlay.html 或 renders/<ep>-cover.html）")]
+    issues: list[Issue] = []
+
+    # 双向对账（与帧同口径）
+    got = blocks_from_html(html)
+    shown = display_blocks_from_html(html)
+    matched: set[int] = set()
+    for row in fr.rows:
+        hits = [i for i, t in enumerate(got) if t == row.key and i not in matched]
+        if hits:
+            matched.add(hits[0])
+        elif row.key:
+            issues.append(Issue("err", "G12.missing",
+                                f"封面·{row.id} 清单有、封面上没有：「{row.text[:40]}」"))
+    for i, t in enumerate(got):
+        if i not in matched:
+            raw = shown[i] if i < len(shown) else t
+            issues.append(Issue("err", "G12.extra",
+                                f"封面有、清单没有：「{raw[:40]}」——先写进 CONTENT.md 的 `## 封面` 再上封面"))
+
+    # 封面不许说正文里没有的事实
+    corpus = norm("".join(r.text for n, f in doc.frames.items() if n != 0 for r in f.rows)
+                  + "".join(script_titles(proj).values()) + script_h1(proj))
+    for row in fr.rows:
+        if row.src.startswith("自有:") or row.role == "标注":
+            continue
+        tokens = set(IDENT.findall(row.text)) | set(re.findall(r"\d{2,}", row.text))
+        for t in sorted(tokens):
+            cands = {norm(t)}
+            for pre in ("dsh-", "@deepseek-ai/", "@deepseek-ai/dsh-"):
+                if t.lower().startswith(pre):
+                    cands.add(norm(t[len(pre):]))
+            if not any(c and c in corpus for c in cands):
+                issues.append(Issue("err", "G12.fact",
+                                    f"封面·{row.id} 出现正文里没有的「{t}」——"
+                                    f"要么它来自正文（补进清单），要么这行出处写 `自有:<理由>`"))
+
+    # 封面主标题不许另起主题
+    titles = norm("".join(script_titles(proj).values()) + script_h1(proj))
+    for row in fr.rows:
+        if row.role != "标题":
+            continue
+        if row.key and row.key not in titles and row.key not in corpus:
+            issues.append(Issue("err", "G12.title",
+                                f"封面·{row.id}「{row.text}」在 SCRIPT 标题和正文标题里都找不到——"
+                                f"封面标题不能另起一个主题"))
     return issues
 
 

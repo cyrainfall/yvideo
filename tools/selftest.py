@@ -112,9 +112,20 @@ def make_project(dst: Path) -> Path:
     (dst / "src").mkdir()
     (dst / "src" / "lib.ts").write_text(
         "// fixture\n// fixture\nexport const inject = ['shell', 'tools'];\n", encoding="utf-8")
+    (dst / "publish" / "cover-overlay.html").write_text(
+        '<!doctype html><html><body><div class="frame">'
+        '<h1>第一帧</h1><div class="foot">拆开 DSH · 夹具</div></div></body></html>\n',
+        encoding="utf-8")
     (dst / "CONTENT.md").write_text('''# CONTENT — 自测夹具
 
 > 屏上内容的唯一载体：这里没有的字，frame HTML 里不许出现。
+
+## 封面
+
+| id | 角色 | 屏上文字 | 出处 |
+|---|---|---|---|
+| c-01 | 标题 | 第一帧 | 固定 |
+| c-02 | 版记 | 拆开 DSH · 夹具 | 固定 |
 
 ## F1 第一帧
 
@@ -297,6 +308,25 @@ def content_code(d: Path) -> None:
         encoding="utf-8")
 
 
+def cover_extra(d: Path) -> None:
+    edit(d / "publish" / "cover-overlay.html", '<h1>',
+         '<div>封面上的私货</div><h1>')
+
+
+def cover_fact(d: Path) -> None:
+    p = d / "CONTENT.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "| c-02 | 版记 | 拆开 DSH · 夹具 | 固定 |",
+        "| c-02 | 版记 | 拆开 DSH · 夹具 ctx.shell | 固定 |"), encoding="utf-8")
+
+
+def cover_title(d: Path) -> None:
+    p = d / "CONTENT.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "| c-01 | 标题 | 第一帧 | 固定 |",
+        "| c-01 | 标题 | 另起一个主题 | 固定 |"), encoding="utf-8")
+
+
 def content_absent(d: Path) -> None:
     (d / "CONTENT.md").unlink()
 
@@ -349,6 +379,12 @@ CASES: list[dict] = [
      "mutate": content_code, "exit": 1, "text": "G11.code"},
     {"name": "内容：没有清单就跳过", "tool": ["tools/content_check.py", "--strict"],
      "mutate": content_absent, "exit": 0, "text": "跳过"},
+    {"name": "封面：屏上多一句", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": cover_extra, "exit": 1, "text": "G12.extra"},
+    {"name": "封面：说出正文没有的标识符", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": cover_fact, "exit": 1, "text": "G12.fact"},
+    {"name": "封面：标题另起主题", "tool": ["tools/content_check.py", "--strict"],
+     "mutate": cover_title, "exit": 1, "text": "G12.title"},
 ]
 
 # 有 --selftest 的工具：直接调它自己（规则表改坏了它会红）

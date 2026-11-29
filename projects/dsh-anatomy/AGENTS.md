@@ -69,7 +69,7 @@ make review-check  # 验收包是否还描述着当前这一版
 make delivery   # 「已交付」表 vs publish/*/result.json 全表对账
 ```
 
-**改内容的顺序**：`CONTENT.md`（屏上出现哪些字）→ `make content` → `make stills` 看图 →
+**改内容的顺序**：`CONTENT.md`（屏上出现哪些字，含 `## 封面` 那 12 块）→ `make content` → `make stills` 看图 →
 `make content-approve` → 再动 frame HTML。反过来做（先写 HTML 再想内容）是这一集最贵的返工：
 改一句话要重排版式、重设帧内锚点，配完音还要重配、重算时间轴、重分字幕。
 
