@@ -1,0 +1,4 @@
+[1] 第二个实现 → service "demo" has been registered at <Demo>
+[2a] 未声明 inject 直接读 → cannot get property "demo" without inject
+[2b] ctx.get 查表 → provided
+[3] root 看到 → root-impl ｜ child 看到 → child-impl

@@ -1,0 +1,30 @@
+{
+  "bvid": "BV1sh15z7Ee8",
+  "aid": 117697555728100,
+  "url": "https://www.bilibili.com/video/BV1sh15z7Ee8",
+  "tid": 231,
+  "human_type2": 1012,
+  "declaration_id": 1,
+  "cover": "https://archive.biliimg.com/bfs/archive/14d706191f730ad47456290505a16b81f981e9a4.png",
+  "upload_filename": "n261129tx2ve2yv1fqgc652h3a22c6gu",
+  "cid": 44013389352,
+  "submitted_at": "2026-11-29T11:20:02+08:00",
+  "state_after_submit": "开放浏览",
+  "duration_reported": 168,
+  "tags": [
+    "DeepSeek",
+    "DeepSeek Harness",
+    "源码解析",
+    "TypeScript",
+    "插件架构",
+    "依赖注入",
+    "Cordis",
+    "前端",
+    "程序员",
+    "知识分享"
+  ],
+  "title": "拆开 DSH EP07.1：位置就是名字｜一个能力三个位置，到底在说什么（EP07 补丁）",
+  "video_bytes": 9201991,
+  "checked_at": "2026-11-29T11:22:21+08:00",
+  "state_checked": "开放浏览"
+}

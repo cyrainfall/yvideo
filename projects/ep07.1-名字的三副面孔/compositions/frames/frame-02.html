@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-02 · 编译期：名字是类型</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f2{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;
+          --faint:#7A8290;--accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f2 *{box-sizing:border-box;margin:0;padding:0}
+        #f2 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f2 .plane{position:absolute;inset:0}
+
+        #f2 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.72cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f2 .chrome .r{color:var(--muted)}
+        #f2 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f2 .h{position:absolute;left:6cqw;top:14.4%;font-weight:800;font-size:3.72cqw;letter-spacing:-.035em;line-height:1.0;
+          color:var(--text);white-space:nowrap}
+        #f2 .h em{font-style:normal;color:var(--paper)}
+        #f2 .sub{position:absolute;left:6cqw;top:24.0%;font-size:2.06cqw;font-weight:400;color:var(--muted);white-space:nowrap}
+
+        /* 左：源码。等宽、行号在左 */
+        #f2 .src{position:absolute;left:6cqw;top:29.6%;width:47cqw}
+        #f2 .path{font-family:'JB',monospace;font-size:1.72cqw;color:var(--faint);white-space:nowrap}
+        #f2 .path b{font-weight:400;color:var(--muted)}
+        #f2 .cl{display:flex;align-items:baseline;white-space:nowrap;margin-top:.62cqh}
+        #f2 .cl .ln{width:3.0cqw;flex:0 0 3.0cqw;text-align:right;padding-right:1.0cqw;
+          font-family:'JB',monospace;font-size:1.72cqw;color:var(--faint)}
+        #f2 .cl code{font-family:'JB',monospace;font-size:1.72cqw;line-height:1.3;color:var(--text)}
+        #f2 .cl.key code{color:var(--accent)}
+        #f2 .gutter{position:absolute;left:9.0cqw;top:29.6%;width:1px;height:26.4%;background:var(--line);
+          transform-origin:50% 0}
+
+        /* 擦除：一段声明变灰、散开、留空 */
+        #f2 .ghost{position:absolute;left:6cqw;top:63.4%;font-family:'JB',monospace;font-size:1.72cqw;
+          color:var(--faint);white-space:nowrap;opacity:0}
+        #f2 .ghost span{color:var(--paper)}
+
+        /* 右：两个产物，两个数 */
+        #f2 .out{position:absolute;left:58.6cqw;top:29.6%;width:35.4cqw}
+        #f2 .box{border:1px solid var(--line2);padding:1.5cqw 1.6cqw;margin-bottom:2.0cqw}
+        #f2 .box .name{font-family:'JB',monospace;font-size:1.72cqw;color:var(--muted);white-space:nowrap}
+        #f2 .box .val{font-family:'JB',monospace;font-size:4.9cqw;line-height:1.06;color:var(--text);margin-top:.7cqw}
+        #f2 .box .val.zero{color:var(--accent)}
+        #f2 .box .note{font-size:1.84cqw;color:var(--muted);margin-top:.5cqw;white-space:nowrap}
+        #f2 .box .note b{font-weight:400;color:var(--paper)}
+
+        #f2 .verd{position:absolute;left:6cqw;top:82.0%;font-size:2.06cqw;color:var(--muted);white-space:nowrap}
+        #f2 .verd b{font-weight:400;color:var(--paper)}
+        #f2 .cite{position:absolute;left:58.6cqw;top:82.0%;font-family:'JB',monospace;font-size:1.72cqw;
+          color:var(--faint);white-space:nowrap}
+
+        #f2 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f2" data-composition-id="frame-02" data-width="1920" data-height="1080" data-duration="29.010">
+        <div id="f2-clip" class="clip" data-start="0" data-duration="29.010" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f2-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.07.1</span><span class="r">02 — 06</span></div>
+            <div class="rule" id="f2-rule"></div>
+
+            <div class="h" id="f2-h">编译期：名字是<em>一个类型成员</em></div>
+            <div class="sub" id="f2-sub">它只给编译器和编辑器看，不产生任何运行期代码。</div>
+
+            <div class="gutter" id="f2-gutter"></div>
+            <div class="src" id="f2-src">
+              <div class="path" id="f2-path">packages/shell/shell/src/index.ts:<b>30-34</b></div>
+              <div class="cl" id="f2-l30"><span class="ln">30</span><code>declare module '@deepseek-ai/cordis' {</code></div>
+              <div class="cl" id="f2-l31"><span class="ln">31</span><code>  interface Context {</code></div>
+              <div class="cl key" id="f2-l32"><span class="ln">32</span><code>    shell: ShellExecutor</code></div>
+              <div class="cl" id="f2-l33"><span class="ln">33</span><code>  }</code></div>
+              <div class="cl" id="f2-l34"><span class="ln">34</span><code>}</code></div>
+            </div>
+
+            <div class="ghost" id="f2-ghost">编译之后 → <span>整块消失</span></div>
+
+            <div class="out" id="f2-out">
+              <div class="box" id="f2-box1">
+                <div class="name" id="f2-b1n">lib/index.js &nbsp;·&nbsp; Node 真跑</div>
+                <div class="val zero" id="f2-b1v">0</div>
+                <div class="note" id="f2-b1s">搜不到 <b>interface Context</b></div>
+              </div>
+              <div class="box" id="f2-box2">
+                <div class="name" id="f2-b2n">lib/types/index.d.ts &nbsp;·&nbsp; 只给检查器</div>
+                <div class="val" id="f2-b2v">14</div>
+                <div class="note" id="f2-b2s">第 14 行，<b>declare module</b> 还在</div>
+              </div>
+            </div>
+
+            <div class="verd" id="f2-verd">所以定义必须是类 · 接口编译后<b>不存在</b></div>
+            <div class="cite" id="f2-cite">packages/shell/shell/lib/index.js:83</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var DUR = 29.010;
+          var root = document.getElementById("f2");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+          var fade = function (sel, at, dy, dur) {
+            var el = q(sel);
+            if (!el) return;
+            tl.fromTo(el, { opacity: 0, y: dy || 0 }, { opacity: 1, y: 0, duration: dur || .5, ease: P }, at);
+          };
+
+          tl.fromTo(q("#f2-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f2-h"), { y: 14 }, { y: 0, duration: .55, ease: P }, 0);
+
+          // 0.00 第一副面孔，编译期。
+          // 2.19 这时名字是一个类型成员，上下文里多一个字段。
+          fade("#f2-sub", 2.19);
+          fade("#f2-path", 2.60);
+          tl.fromTo(q("#f2-gutter"), { scaleY: 0 }, { scaleY: 1, duration: .5, ease: P }, 2.66);
+
+          // 6.86 它写在声明合并里，只给编译器和编辑器看。
+          ["#f2-l30", "#f2-l31"].forEach(function (s, i) {
+            fade(s, 6.86 + i * .18, 6, .42);
+          });
+          fade("#f2-l32", 7.24, 6, .46);
+          fade("#f2-l33", 7.70, 6, .40);
+          fade("#f2-l34", 7.88, 6, .40);
+
+          // 11.17 编译完成，这一块整个被擦掉。
+          fade("#f2-ghost", 11.17, 8, .5);
+
+          // 14.34 现场看一眼：产物里搜不到，声明文件里还在。
+          tl.fromTo(q("#f2-box1"), { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: .5, ease: P }, 14.34);
+          fade("#f2-b1n", 14.50);
+          tl.fromTo(q("#f2-b1v"), { opacity: 0, scale: .94 }, { opacity: 1, scale: 1, duration: .55, ease: P }, 14.72);
+          fade("#f2-b1s", 15.20);
+
+          tl.fromTo(q("#f2-box2"), { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: .5, ease: P }, 15.86);
+          fade("#f2-b2n", 16.02);
+          fade("#f2-b2v", 16.24, 6, .5);
+          fade("#f2-b2s", 16.80);
+
+          // 18.76 所以定义必须是类，不能是接口。
+          fade("#f2-verd", 18.76);
+          // 25.37 这不是风格，是语言本身的事实。
+          fade("#f2-cite", 25.37);
+
+          tl.fromTo(q("#f2-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-02"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-10 · 带走什么</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f10{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f10 *{box-sizing:border-box;margin:0;padding:0}
+        #f10 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f10 .plane{position:absolute;inset:0}
+
+        #f10 .h{position:absolute;left:6cqw;top:16.4%;font-family:'JB',monospace;font-size:1.5cqw;
+          letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+        #f10 .judge{position:absolute;left:6cqw;top:26.6%;font-size:2.9cqw;font-weight:600;line-height:1.3;
+          color:var(--paper);white-space:nowrap;max-width:86cqw}
+        #f10 .judge b{font-weight:600;color:var(--accent)}
+
+        #f10 .tri{position:absolute;left:6cqw;top:44.6%;width:76cqw}
+        #f10 .t{position:relative;height:7.4cqh;display:flex;align-items:center;gap:2.4cqw;
+          border-top:1px solid var(--line)}
+        #f10 .t:last-child{border-bottom:1px solid var(--line)}
+        #f10 .t i{width:2.2cqw;height:1px;background:var(--line2)}
+        #f10 .t span{font-size:2.3cqw;font-weight:500;color:var(--text);white-space:nowrap}
+
+        #f10 .small{position:absolute;left:6cqw;top:68.4%;font-size:1.6cqw;color:var(--muted);white-space:nowrap}
+        #f10 .next{position:absolute;left:6cqw;top:74.4%;font-size:1.7cqw;color:var(--text);white-space:nowrap}
+        #f10 .next b{font-weight:400;color:var(--paper)}
+        #f10 .sig{position:absolute;right:6cqw;top:74.4%;font-family:'JB',monospace;font-size:1.5cqw;
+          letter-spacing:.14em;color:var(--accent);white-space:nowrap}
+
+        #f10 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f10" data-composition-id="frame-10" data-width="1920" data-height="1080" data-duration="20.908">
+        <div id="f10-clip" class="clip" data-start="0" data-duration="20.908" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f10-prog"></div>
+          <div class="plane">
+            <div class="h" id="f10-h">带走什么</div>
+
+            <div class="judge" id="f10-judge">先问要不要结果，再选<b>发法</b></div>
+
+            <div class="tri" id="f10-tri">
+              <div class="t" id="f10-t1"><i></i><span>谁活多久</span></div>
+              <div class="t" id="f10-t2"><i></i><span>话怎么传</span></div>
+              <div class="t" id="f10-t3"><i></i><span>全库有几条</span></div>
+            </div>
+
+            <div class="small" id="f10-small">插件不互相认识，靠名字协作</div>
+            <div class="next" id="f10-next">下一集：<b>生命周期</b></div>
+            <div class="sig" id="f10-sig">NEXT · EP.09</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f10");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 带走一句判据：先问要不要结果，再选发法。
+          tl.fromTo(q("#f10-h"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 0);
+          tl.fromTo(q("#f10-judge"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6, ease: P }, .5);
+
+          // 4.15 三张地图，三句话：谁活多久，话怎么传，全库有几条。
+          tl.fromTo(q("#f10-tri"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 4.15);
+          tl.fromTo(q("#f10-t1"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .4, ease: P }, 4.35);
+          tl.fromTo(q("#f10-t2"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .4, ease: P }, 5.15);
+          tl.fromTo(q("#f10-t3"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .4, ease: P }, 5.95);
+
+          // 10.19 插件不互相认识，靠这套名字协作；那卸载的时候，它留下的东西谁来收走？
+          tl.fromTo(q("#f10-small"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: P }, 10.19);
+
+          // 17.53 下一集，生命周期。
+          tl.fromTo(q("#f10-next"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .45, ease: P }, 17.53);
+          tl.fromTo(q("#f10-sig"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 18.2);
+
+          tl.fromTo(q("#f10-prog"), { scaleX: 0 }, { scaleX: 1, duration: 20.908, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-10"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

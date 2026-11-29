@@ -1,0 +1,850 @@
+[
+  {
+    "id": "caption-group-0",
+    "frame": 1,
+    "start": 0.0,
+    "end": 3.466,
+    "text": "上一集，我们把插件放进了三个位置。",
+    "words": [
+      {
+        "id": "caption-word-0-0",
+        "text": "上一集，我们把插件放进了三个位置。",
+        "start": 0.0,
+        "end": 3.246,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-1",
+    "frame": 1,
+    "start": 3.466,
+    "end": 6.698,
+    "text": "它们彼此之间，没有一根 import 的线。",
+    "words": [
+      {
+        "id": "caption-word-1-0",
+        "text": "它们彼此之间，没有一根 import 的线。",
+        "start": 3.466,
+        "end": 6.478,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-2",
+    "frame": 1,
+    "start": 6.698,
+    "end": 9.3,
+    "text": "那它们怎么知道，别处发生了什么？",
+    "words": [
+      {
+        "id": "caption-word-2-0",
+        "text": "那它们怎么知道，别处发生了什么？",
+        "start": 6.698,
+        "end": 9.08,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-3",
+    "frame": 1,
+    "start": 9.3,
+    "end": 14.702,
+    "text": "答案不是加线，是换一种说法：不喊人，喊事件名。",
+    "words": [
+      {
+        "id": "caption-word-3-0",
+        "text": "答案不是加线，是换一种说法：不喊人，喊事件名。",
+        "start": 9.3,
+        "end": 14.482,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-4",
+    "frame": 1,
+    "start": 14.702,
+    "end": 19.106,
+    "text": "这一集，就看这些名字怎么分、话怎么传。",
+    "words": [
+      {
+        "id": "caption-word-4-0",
+        "text": "这一集，就看这些名字怎么分、话怎么传。",
+        "start": 14.702,
+        "end": 18.606,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-5",
+    "frame": 2,
+    "start": 19.106,
+    "end": 21.878,
+    "text": "仓库里的事件，按寿命分成三域。",
+    "words": [
+      {
+        "id": "caption-word-5-0",
+        "text": "仓库里的事件，按寿命分成三域。",
+        "start": 19.106,
+        "end": 21.658,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-6",
+    "frame": 2,
+    "start": 21.878,
+    "end": 27.147,
+    "text": "第一种是会话事件：追加进日志，同时广播出去。",
+    "words": [
+      {
+        "id": "caption-word-6-0",
+        "text": "第一种是会话事件：追加进日志，同时广播出去。",
+        "start": 21.878,
+        "end": 26.927,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-7",
+    "frame": 2,
+    "start": 27.147,
+    "end": 30.347,
+    "text": "所以进程关掉再打开，它还在。",
+    "words": [
+      {
+        "id": "caption-word-7-0",
+        "text": "所以进程关掉再打开，它还在。",
+        "start": 27.147,
+        "end": 30.127,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-8",
+    "frame": 2,
+    "start": 30.347,
+    "end": 36.416,
+    "text": "第二种是 agent 事件：只管正在发生的事，步骤、状态、请求。",
+    "words": [
+      {
+        "id": "caption-word-8-0",
+        "text": "第二种是 agent 事件：只管正在发生的事，步骤、状态、请求。",
+        "start": 30.347,
+        "end": 36.196,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-9",
+    "frame": 2,
+    "start": 36.416,
+    "end": 39.248,
+    "text": "它不进日志，进程一停就没了。",
+    "words": [
+      {
+        "id": "caption-word-9-0",
+        "text": "它不进日志，进程一停就没了。",
+        "start": 36.416,
+        "end": 39.028,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-10",
+    "frame": 2,
+    "start": 39.248,
+    "end": 48.255,
+    "text": "第三种是能力事件：文件、工具、模型流，只让别的包在门口加一道策略。",
+    "words": [
+      {
+        "id": "caption-word-10-0",
+        "text": "第三种是能力事件：文件、工具、模型流，只让别的包在门口加一道策略。",
+        "start": 39.248,
+        "end": 47.755,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-11",
+    "frame": 3,
+    "start": 48.255,
+    "end": 52.511,
+    "text": "直接调函数，你得 import 对方，还得知道它叫什么。",
+    "words": [
+      {
+        "id": "caption-word-11-0",
+        "text": "直接调函数，你得 import 对方，还得知道它叫什么。",
+        "start": 48.255,
+        "end": 52.291,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-12",
+    "frame": 3,
+    "start": 52.511,
+    "end": 57.63,
+    "text": "事件把这两件事都省了：发的人和听的人，只认同一个名字。",
+    "words": [
+      {
+        "id": "caption-word-12-0",
+        "text": "事件把这两件事都省了：发的人和听的人，只认同一个名字。",
+        "start": 52.511,
+        "end": 57.41,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-13",
+    "frame": 3,
+    "start": 57.63,
+    "end": 61.956,
+    "text": "所以给工具加一条策略，不用进工具的源码。",
+    "words": [
+      {
+        "id": "caption-word-13-0",
+        "text": "所以给工具加一条策略，不用进工具的源码。",
+        "start": 57.63,
+        "end": 61.736,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-14",
+    "frame": 3,
+    "start": 61.956,
+    "end": 66.211,
+    "text": "仓库里那条文件策略，就是挂在文件事件上的。",
+    "words": [
+      {
+        "id": "caption-word-14-0",
+        "text": "仓库里那条文件策略，就是挂在文件事件上的。",
+        "start": 61.956,
+        "end": 65.711,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-15",
+    "frame": 4,
+    "start": 66.211,
+    "end": 70.575,
+    "text": "同一件事，有五种发法，写在事件契约里。",
+    "words": [
+      {
+        "id": "caption-word-15-0",
+        "text": "同一件事，有五种发法，写在事件契约里。",
+        "start": 66.211,
+        "end": 70.355,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-16",
+    "frame": 4,
+    "start": 70.575,
+    "end": 76.155,
+    "text": "emit：喊一声就走，不等回话；会话事件就是这种。",
+    "words": [
+      {
+        "id": "caption-word-16-0",
+        "text": "emit：喊一声就走，不等回话；会话事件就是这种。",
+        "start": 70.575,
+        "end": 75.935,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-17",
+    "frame": 4,
+    "start": 76.155,
+    "end": 80.895,
+    "text": "parallel：所有人一起跑，全部等完，用来扇出。",
+    "words": [
+      {
+        "id": "caption-word-17-0",
+        "text": "parallel：所有人一起跑，全部等完，用来扇出。",
+        "start": 76.155,
+        "end": 80.675,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-18",
+    "frame": 4,
+    "start": 80.895,
+    "end": 84.24,
+    "text": "serial：一个一个问，第一个给答案的就停。",
+    "words": [
+      {
+        "id": "caption-word-18-0",
+        "text": "serial：一个一个问，第一个给答案的就停。",
+        "start": 80.895,
+        "end": 84.02,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-19",
+    "frame": 4,
+    "start": 84.24,
+    "end": 88.447,
+    "text": "这三种的区别，只在等不等、用不用返回值。",
+    "words": [
+      {
+        "id": "caption-word-19-0",
+        "text": "这三种的区别，只在等不等、用不用返回值。",
+        "start": 84.24,
+        "end": 87.947,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-20",
+    "frame": 5,
+    "start": 88.447,
+    "end": 93.212,
+    "text": "bail 是 serial 的同步版：不等异步，只认同步的回答。",
+    "words": [
+      {
+        "id": "caption-word-20-0",
+        "text": "bail 是 serial 的同步版：不等异步，只认同步的回答。",
+        "start": 88.447,
+        "end": 92.992,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-21",
+    "frame": 5,
+    "start": 93.212,
+    "end": 97.87,
+    "text": "waterfall 是洋葱：一层包一层，每层都拿到 next。",
+    "words": [
+      {
+        "id": "caption-word-21-0",
+        "text": "waterfall 是洋葱：一层包一层，每层都拿到 next。",
+        "start": 93.212,
+        "end": 97.65,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-22",
+    "frame": 5,
+    "start": 97.87,
+    "end": 103.005,
+    "text": "传下去，下游照常跑；不传，这一层说了算。",
+    "words": [
+      {
+        "id": "caption-word-22-0",
+        "text": "传下去，下游照常跑；不传，这一层说了算。",
+        "start": 97.87,
+        "end": 102.785,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-23",
+    "frame": 5,
+    "start": 103.005,
+    "end": 109.385,
+    "text": "所以它只有两种合法用法：改写结果，或者当场否决。",
+    "words": [
+      {
+        "id": "caption-word-23-0",
+        "text": "所以它只有两种合法用法：改写结果，或者当场否决。",
+        "start": 103.005,
+        "end": 109.165,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-24",
+    "frame": 5,
+    "start": 109.385,
+    "end": 116.21,
+    "text": "这就是洋葱：进门时一层层剥，出门时再包回来。",
+    "words": [
+      {
+        "id": "caption-word-24-0",
+        "text": "这就是洋葱：进门时一层层剥，出门时再包回来。",
+        "start": 109.385,
+        "end": 115.71,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-25",
+    "frame": 6,
+    "start": 116.21,
+    "end": 120.059,
+    "text": "选哪种发法，不用背名字，只问两件事。",
+    "words": [
+      {
+        "id": "caption-word-25-0",
+        "text": "选哪种发法，不用背名字，只问两件事。",
+        "start": 116.21,
+        "end": 119.839,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-26",
+    "frame": 6,
+    "start": 120.059,
+    "end": 121.348,
+    "text": "要不要等结果？",
+    "words": [
+      {
+        "id": "caption-word-26-0",
+        "text": "要不要等结果？",
+        "start": 120.059,
+        "end": 121.128,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-27",
+    "frame": 6,
+    "start": 121.348,
+    "end": 122.778,
+    "text": "要不要用返回值？",
+    "words": [
+      {
+        "id": "caption-word-27-0",
+        "text": "要不要用返回值？",
+        "start": 121.348,
+        "end": 122.558,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-28",
+    "frame": 6,
+    "start": 122.778,
+    "end": 128.003,
+    "text": "不等也不用，是 emit；等全部、不用，是 parallel。",
+    "words": [
+      {
+        "id": "caption-word-28-0",
+        "text": "不等也不用，是 emit；等全部、不用，是 parallel。",
+        "start": 122.778,
+        "end": 127.783,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-29",
+    "frame": 6,
+    "start": 128.003,
+    "end": 134.1,
+    "text": "要第一个答案，是 serial 或 bail；每层都能插手，才是 waterfall。",
+    "words": [
+      {
+        "id": "caption-word-29-0",
+        "text": "要第一个答案，是 serial 或 bail；每层都能插手，才是 waterfall。",
+        "start": 128.003,
+        "end": 133.88,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-30",
+    "frame": 6,
+    "start": 134.1,
+    "end": 136.874,
+    "text": "这不是风格，是事件的契约。",
+    "words": [
+      {
+        "id": "caption-word-30-0",
+        "text": "这不是风格，是事件的契约。",
+        "start": 134.1,
+        "end": 136.374,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-31",
+    "frame": 7,
+    "start": 136.874,
+    "end": 141.148,
+    "text": "仓库把这件事做成了一张表，一条事件一格。",
+    "words": [
+      {
+        "id": "caption-word-31-0",
+        "text": "仓库把这件事做成了一张表，一条事件一格。",
+        "start": 136.874,
+        "end": 140.928,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-32",
+    "frame": 7,
+    "start": 141.148,
+    "end": 143.873,
+    "text": "已经声明的，一共一百条。",
+    "words": [
+      {
+        "id": "caption-word-32-0",
+        "text": "已经声明的，一共一百条。",
+        "start": 141.148,
+        "end": 143.653,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-33",
+    "frame": 7,
+    "start": 143.873,
+    "end": 149.973,
+    "text": "六十六条是 emit，二十二条是 waterfall，parallel 九条。",
+    "words": [
+      {
+        "id": "caption-word-33-0",
+        "text": "六十六条是 emit，二十二条是 waterfall，parallel 九条。",
+        "start": 143.873,
+        "end": 149.753,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-34",
+    "frame": 7,
+    "start": 149.973,
+    "end": 153.671,
+    "text": "serial 只有两条，bail 只有一条。",
+    "words": [
+      {
+        "id": "caption-word-34-0",
+        "text": "serial 只有两条，bail 只有一条。",
+        "start": 149.973,
+        "end": 153.451,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-35",
+    "frame": 7,
+    "start": 153.671,
+    "end": 157.674,
+    "text": "最热的一条是会话事件，挂了三十七个监听者。",
+    "words": [
+      {
+        "id": "caption-word-35-0",
+        "text": "最热的一条是会话事件，挂了三十七个监听者。",
+        "start": 153.671,
+        "end": 157.454,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-36",
+    "frame": 7,
+    "start": 157.674,
+    "end": 161.511,
+    "text": "这张表不是手抄的，是从类型里生成的。",
+    "words": [
+      {
+        "id": "caption-word-36-0",
+        "text": "这张表不是手抄的，是从类型里生成的。",
+        "start": 157.674,
+        "end": 161.011,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-37",
+    "frame": 8,
+    "start": 161.511,
+    "end": 164.729,
+    "text": "唯一那条 bail，在网页服务的授权口。",
+    "words": [
+      {
+        "id": "caption-word-37-0",
+        "text": "唯一那条 bail，在网页服务的授权口。",
+        "start": 161.511,
+        "end": 164.509,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-38",
+    "frame": 8,
+    "start": 164.729,
+    "end": 167.7,
+    "text": "请求进来，先问一句：放不放。",
+    "words": [
+      {
+        "id": "caption-word-38-0",
+        "text": "请求进来，先问一句：放不放。",
+        "start": 164.729,
+        "end": 167.48,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-39",
+    "frame": 8,
+    "start": 167.7,
+    "end": 174.917,
+    "text": "谁先给出决定，后面的就不用再问；一个包就能短路整条授权路径。",
+    "words": [
+      {
+        "id": "caption-word-39-0",
+        "text": "谁先给出决定，后面的就不用再问；一个包就能短路整条授权路径。",
+        "start": 167.7,
+        "end": 174.697,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-40",
+    "frame": 8,
+    "start": 174.917,
+    "end": 178.526,
+    "text": "所以设计上，它只配出现在信任的边界上。",
+    "words": [
+      {
+        "id": "caption-word-40-0",
+        "text": "所以设计上，它只配出现在信任的边界上。",
+        "start": 174.917,
+        "end": 178.306,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-41",
+    "frame": 8,
+    "start": 178.526,
+    "end": 182.242,
+    "text": "别的地方想用它，先得证明自己配得上。",
+    "words": [
+      {
+        "id": "caption-word-41-0",
+        "text": "别的地方想用它，先得证明自己配得上。",
+        "start": 178.526,
+        "end": 181.742,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-42",
+    "frame": 9,
+    "start": 182.242,
+    "end": 185.612,
+    "text": "比选错更麻烦的，是漏掉一次调用。",
+    "words": [
+      {
+        "id": "caption-word-42-0",
+        "text": "比选错更麻烦的，是漏掉一次调用。",
+        "start": 182.242,
+        "end": 185.392,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-43",
+    "frame": 9,
+    "start": 185.612,
+    "end": 189.005,
+    "text": "观察型的监听器只负责看，不负责改。",
+    "words": [
+      {
+        "id": "caption-word-43-0",
+        "text": "观察型的监听器只负责看，不负责改。",
+        "start": 185.612,
+        "end": 188.785,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-44",
+    "frame": 9,
+    "start": 189.005,
+    "end": 193.985,
+    "text": "它要是忘了调 next，下游就再也收不到，也没有任何报错。",
+    "words": [
+      {
+        "id": "caption-word-44-0",
+        "text": "它要是忘了调 next，下游就再也收不到，也没有任何报错。",
+        "start": 189.005,
+        "end": 193.765,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-45",
+    "frame": 9,
+    "start": 193.985,
+    "end": 197.719,
+    "text": "现场跑一次，你会看见下游整个消失。",
+    "words": [
+      {
+        "id": "caption-word-45-0",
+        "text": "现场跑一次，你会看见下游整个消失。",
+        "start": 193.985,
+        "end": 197.499,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-46",
+    "frame": 9,
+    "start": 197.719,
+    "end": 202.57,
+    "text": "规矩只有一条：只观察，就必须把 next 交出去。",
+    "words": [
+      {
+        "id": "caption-word-46-0",
+        "text": "规矩只有一条：只观察，就必须把 next 交出去。",
+        "start": 197.719,
+        "end": 202.07,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-47",
+    "frame": 10,
+    "start": 202.57,
+    "end": 206.723,
+    "text": "带走一句判据：先问要不要结果，再选发法。",
+    "words": [
+      {
+        "id": "caption-word-47-0",
+        "text": "带走一句判据：先问要不要结果，再选发法。",
+        "start": 202.57,
+        "end": 206.503,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-48",
+    "frame": 10,
+    "start": 206.723,
+    "end": 212.764,
+    "text": "三张地图，三句话：谁活多久，话怎么传，全库有几条。",
+    "words": [
+      {
+        "id": "caption-word-48-0",
+        "text": "三张地图，三句话：谁活多久，话怎么传，全库有几条。",
+        "start": 206.723,
+        "end": 212.544,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-49",
+    "frame": 10,
+    "start": 212.764,
+    "end": 216.085,
+    "text": "插件不互相认识，靠这套名字协作",
+    "words": [
+      {
+        "id": "caption-word-49-0",
+        "text": "插件不互相认识，靠这套名字协作",
+        "start": 212.764,
+        "end": 216.085,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-50",
+    "frame": 10,
+    "start": 216.085,
+    "end": 217.508,
+    "text": "那卸载的时候",
+    "words": [
+      {
+        "id": "caption-word-50-0",
+        "text": "那卸载的时候",
+        "start": 216.085,
+        "end": 217.508,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-51",
+    "frame": 10,
+    "start": 217.508,
+    "end": 220.1,
+    "text": "它留下的东西谁来收走？",
+    "words": [
+      {
+        "id": "caption-word-51-0",
+        "text": "它留下的东西谁来收走？",
+        "start": 217.508,
+        "end": 219.88,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-52",
+    "frame": 10,
+    "start": 220.1,
+    "end": 222.628,
+    "text": "下一集，生命周期。",
+    "words": [
+      {
+        "id": "caption-word-52-0",
+        "text": "下一集，生命周期。",
+        "start": 220.1,
+        "end": 222.278,
+        "key": false
+      }
+    ]
+  }
+]

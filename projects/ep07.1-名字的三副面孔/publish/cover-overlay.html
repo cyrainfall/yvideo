@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>EP.07.1 名字的三副面孔 — cover overlay v2</title>
+<style>
+  /* Substrate 叠字层 v2：色值只取 frame.md；唯一彩色 = #4D6BFE（只给一个强调词）。
+     底图换成「三条横轨 + 半身」那张，左侧不再空白，所以标题下移、
+     右列六个英文词取消，改为贴在三条轨旁边的三个时间点标签。 */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; background: #0A0B0D; overflow: hidden; }
+  body { font-family: "Helvetica Neue", "PingFang SC", sans-serif; color: #EDEAE3; }
+  .frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+  .bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+  /* 左上：系列名 + 期号 */
+  .top { position: absolute; left: 110px; top: 88px; display: flex; align-items: baseline; gap: 26px; }
+  .series { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; }
+  .ep { font-family: "SF Mono", Menlo, monospace; font-size: 22px; letter-spacing: 0.18em; color: #9BA2AD; }
+
+  /* 副标签 */
+  .kicker { position: absolute; left: 110px; top: 150px;
+    font-family: "SF Mono", Menlo, monospace; font-size: 20px; letter-spacing: 0.2em; color: #5B6370; }
+
+  /* 三条轨的标签：右对齐到轨道末端，避开人物的头发 */
+  .rail { position: absolute; left: 68px;
+          font-family: "SF Mono", Menlo, monospace; font-size: 18px; letter-spacing: 0.16em;
+          color: #7A8290; white-space: nowrap; }
+  .r1 { top: 456px; }
+  .r2 { top: 600px; }
+  .r3 { top: 745px; }
+  .rail b { font-weight: 500; color: #9BA2AD; }
+
+  /* 主标题：落在左下，避开三条轨与人物的手 */
+  h1 { position: absolute; left: 102px; top: 798px; font-size: 126px; font-weight: 800;
+       letter-spacing: -0.055em; line-height: 1; color: #EDEAE3; }
+
+  /* 副标题：唯一蓝词 */
+  h2 { position: absolute; left: 110px; top: 930px; font-size: 34px; font-weight: 600;
+       letter-spacing: -0.02em; color: #9BA2AD; white-space: nowrap; }
+  h2 em { font-style: normal; color: #4D6BFE; }
+
+  /* 底部一行页脚（不再画发丝线：底图已有三条横轨） */
+  .foot { position: absolute; left: 110px; bottom: 78px;
+          font-family: "SF Mono", Menlo, monospace; font-size: 20px; letter-spacing: 0.06em; color: #5B6370; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <img class="bg" src="covers/ep071-base-v2.png" alt="" />
+
+    <div class="top">
+      <div class="series">拆开 DSH</div>
+      <div class="ep">EP.07.1 · 补丁集</div>
+    </div>
+
+    <div class="kicker">一个服务名 · 三个阶段</div>
+
+    <div class="rail r1">compile</div>
+    <div class="rail r2">composition</div>
+    <div class="rail r3">call</div>
+
+    <h1>三副面孔</h1>
+    <h2>位置就是名字，名字有<em>三次存在</em></h2>
+
+    <div class="foot">S02 · 补丁集 · EP07 的答疑附片（2:47）</div>
+  </div>
+</body>
+</html>

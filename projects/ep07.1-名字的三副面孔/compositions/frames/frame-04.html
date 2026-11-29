@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-04 · 使用期：ctx 是代理</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f4{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;
+          --faint:#7A8290;--accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f4 *{box-sizing:border-box;margin:0;padding:0}
+        #f4 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f4 .plane{position:absolute;inset:0}
+
+        #f4 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.72cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f4 .chrome .r{color:var(--muted)}
+        #f4 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f4 .h{position:absolute;left:6cqw;top:14.4%;font-weight:800;font-size:3.72cqw;letter-spacing:-.035em;line-height:1.0;
+          color:var(--text);white-space:nowrap}
+        #f4 .h em{font-style:normal;color:var(--paper)}
+        #f4 .sub{position:absolute;left:6cqw;top:24.0%;font-size:2.06cqw;font-weight:400;color:var(--muted);white-space:nowrap}
+
+        /* 中轴：ctx 这一根竖线 + 转门 */
+        #f4 .axis{position:absolute;left:16.6cqw;top:31.8%;width:1px;height:41.0%;background:var(--line2);
+          transform-origin:50% 0}
+        #f4 .axis-label{position:absolute;left:6cqw;top:29.6%;font-family:'JB',monospace;font-size:1.72cqw;
+          color:var(--muted);white-space:nowrap}
+        #f4 .gate{position:absolute;left:15.0cqw;top:46.6%;width:3.2cqw;height:8.6%;border:1px solid var(--paper);opacity:0}
+        #f4 .gate i{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--paper);transform-origin:50% 0}
+        #f4 .gate-name{position:absolute;left:12.6cqw;top:57.0%;font-size:1.78cqw;color:var(--paper);white-space:nowrap;opacity:0}
+
+        /* 左支：未声明 → 抛错 */
+        #f4 .left{position:absolute;left:20.4cqw;top:34.0%;width:1px;height:1px}
+        #f4 .lbar{position:absolute;left:18.2cqw;top:42.6%;width:34.0cqw;height:1px;background:var(--line2);
+          transform-origin:0 50%;opacity:0}
+        #f4 .lcard{position:absolute;left:19.0cqw;top:34.6%;width:37.0cqw;border-left:1px solid var(--line);padding-left:1.4cqw;opacity:0}
+        #f4 .lcard .t{font-family:'JB',monospace;font-size:1.72cqw;color:var(--muted);white-space:nowrap}
+        #f4 .lcard .c{font-family:'JB',monospace;font-size:1.78cqw;color:var(--paper);margin-top:.6cqw;white-space:nowrap}
+        #f4 .lcard .n{font-size:1.72cqw;color:var(--muted);margin-top:.5cqw;white-space:nowrap}
+
+        /* 右支：ctx.get → 拿到 */
+        #f4 .rbar{position:absolute;left:18.2cqw;top:50.6%;width:34.0cqw;height:1px;background:var(--accent);opacity:.5;
+          transform-origin:0 50%;opacity:0}
+        #f4 .rcard{position:absolute;left:19.0cqw;top:52.6%;width:37.0cqw;border-left:1px solid var(--accent);padding-left:1.4cqw;opacity:0}
+        #f4 .rcard .t{font-family:'JB',monospace;font-size:1.72cqw;color:var(--muted);white-space:nowrap}
+        #f4 .rcard .c{font-family:'JB',monospace;font-size:1.78cqw;color:var(--text);margin-top:.6cqw;white-space:nowrap}
+        #f4 .rcard .c b{font-weight:400;color:var(--accent)}
+        #f4 .rcard .n{font-size:1.72cqw;color:var(--muted);margin-top:.5cqw;white-space:nowrap}
+
+        /* 右列：真实消费方对照 */
+        #f4 .real{position:absolute;left:62.0cqw;top:34.6%;width:31.0cqw}
+        #f4 .real .ttl{font-family:'JB',monospace;font-size:1.72cqw;letter-spacing:.12em;color:var(--faint);white-space:nowrap}
+        #f4 .real .it{margin-top:1.9cqw;padding-left:1.1cqw;border-left:1px solid var(--line)}
+        #f4 .real .it b{display:block;font-family:'JB',monospace;font-weight:400;font-size:1.72cqw;color:var(--muted)}
+        #f4 .real .it span{display:block;font-size:1.72cqw;color:var(--muted);margin-top:.35cqw;white-space:nowrap}
+        #f4 .real .it span i{font-style:normal;color:var(--paper)}
+
+        #f4 .verd{position:absolute;left:6cqw;top:75.6%;font-size:2.06cqw;color:var(--muted);white-space:nowrap}
+        #f4 .verd b{font-weight:400;color:var(--paper)}
+        #f4 .cite{position:absolute;left:6cqw;top:80.4%;font-family:'JB',monospace;font-size:1.72cqw;color:var(--faint);white-space:nowrap}
+
+        #f4 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f4" data-composition-id="frame-04" data-width="1920" data-height="1080" data-duration="35.218">
+        <div id="f4-clip" class="clip" data-start="0" data-duration="35.218" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f4-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.07.1</span><span class="r">04 — 06</span></div>
+            <div class="rule" id="f4-rule"></div>
+
+            <div class="h" id="f4-h">使用期：ctx 是<em>一次询问</em></div>
+            <div class="sub" id="f4-sub">每读一个属性，代理都要问一次：这个插件能拿吗。</div>
+
+            <div class="axis-label" id="f4-al">你的插件 → ctx</div>
+            <div class="axis" id="f4-axis"></div>
+
+            <div class="lbar" id="f4-lbar"></div>
+            <div class="lcard" id="f4-lcard">
+              <div class="t" id="f4-lt">没写 inject · 直接读</div>
+              <div class="c" id="f4-lc">cannot get property "shell"</div>
+              <div class="n" id="f4-ln">当场抛错，不是返回空</div>
+            </div>
+
+            <div class="gate" id="f4-gate"><i id="f4-gatei"></i></div>
+            <div class="gate-name" id="f4-gn">代理</div>
+
+            <div class="rbar" id="f4-rbar"></div>
+            <div class="rcard" id="f4-rcard">
+              <div class="t" id="f4-rt">ctx.get('shell') · 查表</div>
+              <div class="c" id="f4-rc">→ <b>provided</b></div>
+              <div class="n" id="f4-rn">不看声明；没有就是 undefined</div>
+            </div>
+
+            <div class="real" id="f4-real">
+              <div class="ttl" id="f4-realt">同一个文件，两种写法</div>
+              <div class="it" id="f4-i1">
+                <b id="f4-b1">tool-bash/src/index.ts:36</b>
+                <span id="f4-s1">inject 里有 <i>shell</i> → 缺了不启动</span>
+              </div>
+              <div class="it" id="f4-i2">
+                <b id="f4-b2">tool-bash/src/index.ts:592</b>
+                <span id="f4-s2">ctx.get(<i>'jobs'</i>) → 缺了降级</span>
+              </div>
+            </div>
+
+            <div class="verd" id="f4-verd">同一个名字 · 两条路 · <b>两种缺席</b></div>
+            <div class="cite" id="f4-cite">vendor/cordis/src/reflect.ts:176-212, 269-279</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var DUR = 35.218;
+          var root = document.getElementById("f4");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+          var fade = function (sel, at, dy, dur) {
+            var el = q(sel);
+            if (!el) return;
+            tl.fromTo(el, { opacity: 0, y: dy || 0 }, { opacity: 1, y: 0, duration: dur || .5, ease: P }, at);
+          };
+
+          tl.fromTo(q("#f4-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f4-h"), { y: 14 }, { y: 0, duration: .55, ease: P }, 0);
+
+          // 2.69 你写 CTX 点 shell 的时候，不是在读字段。
+          fade("#f4-sub", 2.69);
+          fade("#f4-al", 3.20);
+          tl.fromTo(q("#f4-axis"), { scaleY: 0 }, { scaleY: 1, duration: .6, ease: P }, 3.26);
+
+          // 6.45 上下文是代理，每一次读，都是一次询问：我能拿吗。
+          tl.fromTo(q("#f4-gate"), { opacity: 0, scaleX: .6 }, { opacity: 1, scaleX: 1, duration: .5, ease: P }, 6.45);
+          tl.fromTo(q("#f4-gatei"), { scaleY: 0 }, { scaleY: 1, duration: .4, ease: P }, 6.90);
+          fade("#f4-gn", 7.40);
+
+          // 11.58 你在依赖声明里写了它，代理就去找，找到给你。
+          tl.fromTo(q("#f4-rbar"), { opacity: 0, scaleX: 0 }, { opacity: .5, scaleX: 1, duration: .5, ease: P }, 11.58);
+          fade("#f4-rcard", 11.90);
+          fade("#f4-rt", 12.06);
+          tl.fromTo(q("#f4-rc"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .46, ease: P }, 12.44);
+          fade("#f4-rn", 13.10);
+
+          // 16.23 你没写，它当场拒绝，说不能在没声明的情况下取属性。
+          tl.fromTo(q("#f4-lbar"), { opacity: 0, scaleX: 0 }, { opacity: .5, scaleX: 1, duration: .5, ease: P }, 16.23);
+          fade("#f4-lcard", 16.55);
+          fade("#f4-lt", 16.71);
+          tl.fromTo(q("#f4-lc"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .46, ease: P }, 17.09);
+          fade("#f4-ln", 17.80);
+
+          // 22.15 另一条路是 get：直接查表，不看声明，有就给，没有就给空。
+          fade("#f4-real", 22.15);
+          fade("#f4-realt", 22.35);
+          fade("#f4-i1", 23.10);
+          fade("#f4-b1", 23.26);
+          fade("#f4-s1", 23.60);
+          fade("#f4-i2", 24.60);
+          fade("#f4-b2", 24.76);
+          fade("#f4-s2", 25.10);
+
+          // 28.39 同一个名字，两条路，两种缺席。
+          fade("#f4-verd", 28.39);
+          // 32.13 这就是上一集那条判据的底。
+          fade("#f4-cite", 32.13);
+
+          tl.fromTo(q("#f4-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

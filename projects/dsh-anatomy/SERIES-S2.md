@@ -14,11 +14,27 @@
 **发布**：`BV1vj1tzNENa`（2026-11-28 00:05 投稿 · aid 117689251070826）· 分区 科技/计算机技术 · 声明 含AI生成内容 · 标签 10 个 · 回执 `publish/ep07/result.json`。
 **留的钩子**：消费方不 import 提供方，那插件之间怎么「听见」彼此？→ 事件。
 
-## EP08 事件的三张地图：插件之间怎么说话 ⬜
+## EP07.1 名字的三副面孔（补丁集）✅
+
+> 不是新一集主线内容：EP07 播完后"一个能力、三个位置"里的**位置**没有定义，本片只补这一处。
+> 对外可叫 EP07.1，内部工程 `projects/ep07.1-名字的三副面孔/`，**不单独占交付表新行**。
+
+**问题**：EP07 说的"位置"，到底是什么？
+**答案链**：**位置就是名字**，名字有三次存在——编译期是类型成员（`declare module` 声明合并，编译后整块擦除，所以定义必须是类：`interface` 编译后不存在，位置就没人站）→ 装配期是表里一格（`super(ctx,'shell')` 占位；第二个实现抛错，而抛错在 `vendor/cordis/src/reflect.ts:326`，不在 shell 包）→ 使用期是一次询问（`ctx` 是 Proxy，读属性即查 inject；`ctx.get` 是另一条路，不看声明）→ 精化：不是"一个上下文一格"，是**一个隔离作用域一格**（`context.ts:126-130`）。
+**现场演示**（一次终端会话、两段收据）：`grep` 产物证明 `interface Context` 在 `lib/index.js` 出现 0 次、在 `lib/types/index.d.ts:14` 还在；`probe/position-probe.ts` 四行输出——占位抛错 / 未声明即抛 / `ctx.get` 拿到 / 两个隔离作用域各有一份。收据 `demo/receipts-s2/E07-1-position/`。
+**证据**：`packages/shell/shell/src/index.ts:30-34,64-67,84,93`；`lib/index.js:83`；`lib/types/index.d.ts:14`；`vendor/cordis/src/service.ts:45-62`、`reflect.ts:176-212,269-279,326`、`context.ts:76,126-130`、`fiber.ts:172-179`；`packages/shell/tool-bash/src/index.ts:36,592`；`scripts/cordis-walk.ts:63-78`。
+**成片**：`projects/ep07.1-名字的三副面孔/renders/ep07.1.mp4`（2:47.4）· 验收包 `renders/ep07.1-review/` · 读法 `voice/读法规则.md`。
+**发布**：2026-11-29 11:20 · [BV1sh15z7Ee8](https://www.bilibili.com/video/BV1sh15z7Ee8) · 回执 `publish/result.json` · 封面 `publish/cover.png`（v2）。
+**留的钩子**：与 EP07 同一个钩子——插件不互相引用，怎么「听见」彼此？→ 事件（EP08）。
+
+## EP08 事件的三张地图：插件之间怎么说话 ✅
 
 **问题**：几十个插件协作，为什么没有 import 地狱？
 **答案链**：事件分三域（`session/event` 持久事实 / `agent/*` 实时协调 / `fs/*`、`tools/*` 能力策略）→ 分发模式是公开契约（`emit` / `waterfall` 必须 `next()` / `serial` 首个非空截断 / `parallel` 扇出 / `bail` 授权短路）→ `bail` 全库只有一处（`webserver/authorize`）→ 观察型 waterfall 监听器不调 `next()` 是静默否决。
-**证据**：ch06、ch18、ch23、`cheatsheet.md` 分发模式表（开工前回仓库核 file:line）。
+**证据**：ch06、ch18、ch23、`cheatsheet.md` 分发模式表；已回仓库核 file:line，逐条落在 `projects/ep08-事件/FACTS.md`。矩阵实测：已声明事件 100 条（emit 66 / waterfall 22 / parallel 9 / serial 2 / bail 1），`session/event` 挂 37 个监听者。
+**成片**：`projects/ep08-事件/renders/ep08.mp4`（3:43.5，10 帧 / 51 句）· 工作区归档 `projects/dsh-anatomy/episodes/ep08/`（含 `NOTE.md`）· 封面 `publish/ep08/cover.png`。
+**发布**：`BV1mC1VzJEBt`（2026-11-29 13:30 投稿 · aid 117698075822966）· 分区 科技/计算机技术 · 声明 含AI生成内容 · 标签 10 个 · 回执 `publish/ep08/result.json`。
+**留的钩子**：事件挂上了，插件挂错了会怎样？→ 生命周期（EP09）。
 
 ## EP09 可逆的世界：热重载凭什么不漏 ⬜
 

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-03 · 为什么不直接调用</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f3{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f3 *{box-sizing:border-box;margin:0;padding:0}
+        #f3 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f3 .plane{position:absolute;inset:0}
+
+        #f3 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f3 .chrome .r{color:var(--muted)}
+        #f3 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f3 .h{position:absolute;left:6cqw;top:14.0%;font-weight:800;font-size:4.0cqw;letter-spacing:-.04em;
+          color:var(--text);white-space:nowrap}
+
+        #f3 .col-rule{position:absolute;left:50cqw;top:27.5%;height:46cqh;width:1px;background:var(--line);transform-origin:50% 0}
+
+        /* 左：直接调用 = 一根必须 import 的线，线被切断 */
+        #f3 .left{position:absolute;left:6cqw;top:29.5%;width:38cqw}
+        #f3 .lead{font-size:2.0cqw;line-height:1.35;font-weight:500;color:var(--text)}
+        #f3 .lead b{font-weight:500;color:var(--paper)}
+        #f3 .cut{position:relative;margin-top:4.2cqh;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f3 .gap{position:absolute;left:62%;top:-.9cqh;width:4.2cqw;height:1.8cqh;background:var(--canvas)}
+        #f3 .x{position:absolute;left:66.4%;top:-1.9cqh;font-family:'JB',monospace;font-size:1.8cqw;color:var(--muted);transform:translateX(-50%)}
+        #f3 .stub{position:absolute;left:0;top:0;width:1px;height:2.6cqh;background:var(--line2)}
+        #f3 .stub.r{left:100%}
+
+        /* 右：事件 = 一个名字，发与听各站一边 */
+        #f3 .right{position:absolute;left:54cqw;top:29.5%;width:38cqw}
+        #f3 .rlead{font-size:2.0cqw;line-height:1.35;font-weight:500;color:var(--text)}
+        #f3 .rlead b{font-weight:500;color:var(--paper)}
+        #f3 .hub{position:relative;margin-top:3.4cqh;padding:2.2cqh 0}
+        #f3 .ev{font-family:'JB',monospace;font-size:2.1cqw;color:var(--accent);white-space:nowrap}
+        #f3 .hub .w{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line2);transform-origin:50% 50%}
+        #f3 .hub .n{position:absolute;left:50%;top:50%;width:.5cqw;height:.5cqw;background:var(--accent);transform:translate(-50%,-50%)}
+
+        #f3 .n1{position:absolute;left:54cqw;top:56.4%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f3 .n2{position:absolute;left:54cqw;top:61.4%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+
+        /* 下：一个真实策略，不改工具源码 */
+        #f3 .policy{position:absolute;left:6cqw;top:69.6%;font-size:1.55cqw;color:var(--text);white-space:nowrap}
+        #f3 .policy b{font-weight:400;color:var(--paper)}
+        #f3 .clean{position:absolute;left:6cqw;top:74.2%;font-size:1.5cqw;color:var(--muted);white-space:nowrap}
+        #f3 .cites{position:absolute;left:6cqw;top:80.6%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap;display:flex;gap:1.8cqw}
+        #f3 .cites div+div{padding-left:1.8cqw;border-left:1px solid var(--line)}
+        #f3 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f3" data-composition-id="frame-03" data-width="1920" data-height="1080" data-duration="17.956">
+        <div id="f3-clip" class="clip" data-start="0" data-duration="17.956" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f3-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.08</span><span class="r">03 — 10</span></div>
+            <div class="rule" id="f3-rule"></div>
+
+            <div class="h" id="f3-h">为什么不直接调用</div>
+
+            <div class="col-rule" id="f3-cr"></div>
+
+            <div class="left" id="f3-left">
+              <div class="lead" id="f3-lead">直接调用：<b>import 对方</b>，还得认识它</div>
+              <div class="cut" id="f3-cut"><i class="gap"></i><i class="stub"></i><i class="stub r"></i></div>
+              <div class="x" id="f3-x">×</div>
+            </div>
+
+            <div class="right" id="f3-right">
+              <div class="rlead" id="f3-rlead">事件：<b>只认一个名字</b></div>
+              <div class="hub" id="f3-hub">
+                <i class="w" id="f3-w"></i>
+                <div class="ev" id="f3-ev">fs/write-intent</div>
+                <i class="n" id="f3-n"></i>
+              </div>
+            </div>
+
+            <div class="n1" id="f3-n1">发的人不知道谁在听</div>
+            <div class="n2" id="f3-n2">听的人不需要认识发的人</div>
+
+            <div class="policy" id="f3-policy"><b>fs-observation-policy</b> 挂在文件事件上</div>
+            <div class="clean" id="f3-clean">策略不改工具源码</div>
+
+            <div class="cites" id="f3-cites"><div id="f3-c1">docs/capability-seams.zh.md:811</div><div id="f3-c2">packages/fs/fs/src/index.ts:67</div></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f3");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 直接调函数，你得 import 对方，还得知道它叫什么。
+          tl.fromTo(q("#f3-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f3-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+          tl.fromTo(q("#f3-lead"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, .6);
+          tl.fromTo(q("#f3-cut"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 1.1);
+          tl.fromTo(q("#f3-x"), { opacity: 0 }, { opacity: 1, duration: .35, ease: P }, 1.65);
+          tl.fromTo(q("#f3-cr"), { scaleY: 0 }, { scaleY: 1, duration: .55, ease: P }, 2.4);
+
+          // 4.26 事件把这两件事都省了：发的人和听的人，只认同一个名字。
+          tl.fromTo(q("#f3-rlead"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 4.26);
+          tl.fromTo(q("#f3-w"), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: P }, 4.9);
+          tl.fromTo(q("#f3-ev"), { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: .5, ease: P }, 5.15);
+          tl.fromTo(q("#f3-n"), { opacity: 0 }, { opacity: 1, duration: .3, ease: P }, 5.5);
+          tl.fromTo(q("#f3-n1"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 6.0);
+          tl.fromTo(q("#f3-n2"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 7.2);
+
+          // 9.38 所以给工具加一条策略，不用进工具的源码。
+          tl.fromTo(q("#f3-policy"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 9.38);
+          tl.fromTo(q("#f3-clean"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 10.4);
+
+          // 13.70 仓库里那条文件策略，就是挂在文件事件上的。
+          tl.fromTo(q("#f3-cites"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 13.70);
+
+          tl.fromTo(q("#f3-prog"), { scaleX: 0 }, { scaleX: 1, duration: 17.956, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-03"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

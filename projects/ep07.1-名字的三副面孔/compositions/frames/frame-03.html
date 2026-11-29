@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-03 · 装配期：名字是一格</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f3{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;
+          --faint:#7A8290;--accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f3 *{box-sizing:border-box;margin:0;padding:0}
+        #f3 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f3 .plane{position:absolute;inset:0}
+
+        #f3 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.72cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f3 .chrome .r{color:var(--muted)}
+        #f3 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f3 .h{position:absolute;left:6cqw;top:14.4%;font-weight:800;font-size:3.72cqw;letter-spacing:-.035em;line-height:1.0;
+          color:var(--text);white-space:nowrap}
+        #f3 .h em{font-style:normal;color:var(--paper)}
+        #f3 .sub{position:absolute;left:6cqw;top:24.0%;font-size:2.06cqw;font-weight:400;color:var(--muted);white-space:nowrap}
+
+        /* 那一格：放大到画面 1/3 */
+        #f3 .slot{position:absolute;left:6cqw;top:28.4%;width:26.0cqw;height:29.0%;border:1px solid var(--line2)}
+        #f3 .slot .sl{position:absolute;left:1.2cqw;top:1.0cqw;font-family:'JB',monospace;font-size:1.72cqw;
+          letter-spacing:.1em;color:var(--faint)}
+        #f3 .slot .sn{position:absolute;left:0;right:0;top:38%;text-align:center;font-family:'JB',monospace;
+          font-size:2.5cqw;color:var(--paper)}
+        #f3 .slot .sc{position:absolute;right:1.2cqw;bottom:1.0cqw;font-family:'JB',monospace;font-size:1.72cqw;color:var(--text)}
+        #f3 .slot .fill{position:absolute;inset:0;background:var(--accent);opacity:.10}
+
+        /* 第二次装载：从右切进来 */
+        #f3 .second{position:absolute;left:34.2cqw;top:34.0%;width:11.4cqw;height:9.0%;border:1px solid var(--line2);
+          display:flex;align-items:center;justify-content:center;opacity:0}
+        #f3 .second span{font-size:1.78cqw;color:var(--muted);white-space:nowrap}
+        #f3 .arrow{position:absolute;left:30.2cqw;top:38.4%;width:3.6cqw;height:1px;background:var(--paper);
+          transform-origin:0 50%;opacity:0}
+
+        /* 报错原文 */
+        #f3 .emark{position:absolute;left:6cqw;top:61.4%;width:1px;height:8.4%;background:var(--paper);opacity:0}
+        #f3 .err{position:absolute;left:7.4cqw;font-family:'JB',monospace;font-size:1.72cqw;line-height:1.34;
+          color:var(--paper);white-space:nowrap}
+        #f3 .e1{top:61.4%}
+        #f3 .e2{top:64.6%}
+        #f3 .etag{position:absolute;left:7.4cqw;top:70.8%;font-family:'JB',monospace;font-size:1.72cqw;color:var(--faint)}
+
+        /* 右：两个来源 */
+        #f3 .where{position:absolute;left:33.8cqw;top:52.0%;width:34.0cqw}
+        #f3 .row{padding-left:1.2cqw;border-left:1px solid var(--line);margin-bottom:1.9cqw}
+        #f3 .row.ac{border-left-color:var(--paper)}
+        #f3 .row .k{font-family:'JB',monospace;font-size:1.72cqw;color:var(--muted);white-space:nowrap}
+        #f3 .row .v{font-size:1.72cqw;color:var(--muted);margin-top:.3cqw;white-space:nowrap}
+        #f3 .row .v b{font-weight:400;color:var(--paper)}
+
+        #f3 .verd{position:absolute;left:6cqw;top:74.6%;font-size:2.06cqw;color:var(--muted);white-space:nowrap}
+        #f3 .verd b{font-weight:400;color:var(--paper)}
+        #f3 .cite{position:absolute;left:6cqw;top:79.4%;font-family:'JB',monospace;font-size:1.72cqw;color:var(--faint);white-space:nowrap}
+
+        #f3 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f3" data-composition-id="frame-03" data-width="1920" data-height="1080" data-duration="26.082">
+        <div id="f3-clip" class="clip" data-start="0" data-duration="26.082" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f3-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.07.1</span><span class="r">03 — 06</span></div>
+            <div class="rule" id="f3-rule"></div>
+
+            <div class="h" id="f3-h">装配期：名字是<em>一格</em></div>
+            <div class="sub" id="f3-sub">插件装载时，构造里调一下 super，名字写进当前上下文那张表。</div>
+
+            <div class="slot" id="f3-slot">
+              <div class="fill" id="f3-fill"></div>
+              <div class="sl" id="f3-sl">ctx 的服务表</div>
+              <div class="sn" id="f3-sn">'shell'</div>
+              <div class="sc" id="f3-sc">1 / 1</div>
+            </div>
+
+            <div class="arrow" id="f3-arrow"></div>
+            <div class="second" id="f3-second"><span>第二个实现</span></div>
+
+            <div class="emark" id="f3-emark"></div>
+            <div class="err e1" id="f3-e1"></div>
+            <div class="err e2" id="f3-e2"></div>
+            <div class="etag" id="f3-etag">现场输出 · demo 探针</div>
+
+            <div class="where" id="f3-where">
+              <div class="row" id="f3-r1">
+                <div class="k" id="f3-k1">packages/shell/shell/src/index.ts:65</div>
+                <div class="v" id="f3-v1">super(ctx, <b>'shell'</b>)</div>
+              </div>
+              <div class="row ac" id="f3-r2">
+                <div class="k" id="f3-k2">vendor/cordis/src/reflect.ts:326</div>
+                <div class="v" id="f3-v2">抛错在这里 · <b>不在 shell 包</b></div>
+              </div>
+            </div>
+
+            <div class="verd" id="f3-verd">不是某个包的守卫 · 是<b>整台机器的地基规则</b></div>
+            <div class="cite" id="f3-cite">一个服务名，一个隔离作用域，只能有一格</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var DUR = 26.082;
+          var root = document.getElementById("f3");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+          var fade = function (sel, at, dy, dur) {
+            var el = q(sel);
+            if (!el) return;
+            tl.fromTo(el, { opacity: 0, y: dy || 0 }, { opacity: 1, y: 0, duration: dur || .5, ease: P }, at);
+          };
+
+          tl.fromTo(q("#f3-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f3-h"), { y: 14 }, { y: 0, duration: .55, ease: P }, 0);
+
+          // 2.37 插件被装载，构造里调一下 super，名字写进当前上下文那张表。
+          fade("#f3-sub", 2.37);
+          tl.fromTo(q("#f3-slot"), { opacity: 0, scale: .985 }, { opacity: 1, scale: 1, duration: .55, ease: P }, 3.10);
+          fade("#f3-sl", 3.28);
+          fade("#f3-sn", 3.52, 6, .46);
+          tl.fromTo(q("#f3-fill"), { opacity: 0 }, { opacity: .10, duration: .5, ease: P }, 3.90);
+          fade("#f3-sc", 4.30);
+
+          // 8.80 表里一格一个名字。
+          fade("#f3-r1", 8.80);
+          fade("#f3-k1", 8.96);
+          fade("#f3-v1", 9.24);
+
+          // 10.85 第二个实现来占同一格，当场抛错。
+          tl.fromTo(q("#f3-arrow"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .34, ease: P }, 10.85);
+          tl.fromTo(q("#f3-second"), { opacity: 0, x: 56 }, { opacity: 1, x: 0, duration: .5, ease: P }, 11.06);
+
+          // 14.53 现场跑一次，报错原文是这样。
+          tl.fromTo(q("#f3-emark"), { opacity: 0, scaleY: .2 }, { opacity: 1, scaleY: 1, duration: .34, ease: P }, 14.53);
+          var E1 = 'service "shell" has been';
+          var E2 = 'registered at <Demo>';
+          var o1 = { n: 0 }, o2 = { n: 0 };
+          tl.to(q("#f3-e1"), { opacity: 1, duration: .12, ease: P }, 14.70);
+          tl.to(o1, { n: E1.length, duration: .7, ease: "none", onUpdate: function () {
+            q("#f3-e1").textContent = E1.slice(0, Math.round(o1.n));
+          } }, 14.70);
+          tl.to(q("#f3-e2"), { opacity: 1, duration: .12, ease: P }, 15.46);
+          tl.to(o2, { n: E2.length, duration: .66, ease: "none", onUpdate: function () {
+            q("#f3-e2").textContent = E2.slice(0, Math.round(o2.n));
+          } }, 15.46);
+          fade("#f3-etag", 16.30);
+
+          // 17.59 这行抛错不在 shell 包里，在框架里。
+          fade("#f3-r2", 17.59);
+          fade("#f3-k2", 17.75);
+          fade("#f3-v2", 18.05);
+
+          // 20.99 所以它不是某个包的守卫，是整台机器的地基规则。
+          fade("#f3-verd", 20.99);
+          fade("#f3-cite", 23.34);
+
+          tl.fromTo(q("#f3-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-03"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

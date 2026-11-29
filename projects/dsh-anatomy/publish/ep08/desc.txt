@@ -1,0 +1,30 @@
+拆开 DSH · 第二季第二集。EP07 说插件彼此不 import，这一集接住那个钩子：它们靠事件名说话。
+
+这一集只回答一个问题：几十个插件协作，为什么没有 import 地狱？
+
+· 事件按寿命分三域：会话事件（session/event）追加进日志、重开进程还在；agent 事件只管正在发生的事、进程停了就没了；能力事件（fs/*、tools/*）不进历史，只给别的包在门口加一道策略。
+· 分发模式是公开契约：emit 旁听 / parallel 扇出 / serial 接力 / bail 同步抢答 / waterfall 洋葱——必须调 next()，不调就是否决。
+· 全库 100 条已声明事件：emit 66 / waterfall 22 / parallel 9 / serial 2 / bail 1；最热的会话事件挂 37 个监听者。这张表是从类型里生成的，不是手抄。
+· bail 全库只有一处（webserver/authorize）：单方短路整条授权路径太危险，稀缺本身就是设计。
+· 现场探针：观察型监听器忘调 next()，下游 0 次、内置 0 次、waterfall 安静返回 undefined——没有报错，功能就是不生效。
+
+屏幕上的出处（HEAD d98f5d6851）：
+vendor/cordis/src/events.ts:12-13 / :250
+packages/core/session/src/index.ts:85
+packages/core/tools/src/events.ts:18 / :29 / :41 / :49
+packages/fs/fs/src/index.ts:67
+packages/host/webserver/src/index.ts:60 / :787
+docs/event-producer-consumer.zh.md:12-115 / :98
+docs/architecture.zh.md:73-74 / :112
+
+时间轴
+00:00 谁也不认识谁
+00:19 三种事件，寿命不同
+00:48 为什么不直接调用
+01:06 五种发法：旁听、扇出、接力
+01:28 五种发法：抢答与洋葱
+01:56 怎么选，只问两个问题
+02:16 一百条事件，五种分布
+02:41 bail 为什么只有一处
+03:02 漏掉的那一次调用
+03:22 带走什么

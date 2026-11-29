@@ -1,8 +1,8 @@
 # AGENTS.md — 「拆开 DSH」系列
 
 B站源码级讲解系列。本目录是**系列共用工程**：换集时替换 `compositions/frames/`、`SCRIPT.md`
-与生成物，配音/字幕/发布三条链复用。已发布 EP01–EP07，成片在 `renders/`，每集发布物在
-`publish/epNN/`，整包归档在 `episodes/epNN/`。
+与生成物，配音/字幕/发布三条链复用。已发布 EP01–EP08（含 EP07.1），成片在 `renders/`，每集发布物在
+`publish/epNN/`，整包归档在 `episodes/epNN/`；近期单集是独立工程（`projects/epNN-*/`）。
 
 工作区级规则见仓库根 `AGENTS.md` 与 `doc/MAP.md`；本文件只讲这个项目。
 
@@ -49,7 +49,7 @@ G7 让错误的位置根本不出现。老工程用 `python3 ../../tools/migrate
 在本目录跑（共享脚本在仓库根 `tools/`）：
 
 ```bash
-make readonly   # 读法 + 多音字 + 自检（秒级，改稿时反复跑）
+make readonly   # 读法 + 多音字 + 断言 + 自检（秒级，改稿时反复跑）
 make chain      # G1–G8：旁白覆盖 / 新鲜度 / 音轨 / 帧时长 / 时间轴 / 生成物指纹
                 #        + G9–G11：屏上内容（清单 ↔ HTML / 出处回链 / 确认未作废）
 make content    # 只跑屏上内容闸门（改内容时秒级反复用）
@@ -107,6 +107,7 @@ make delivery   # 「已交付」表 vs publish/*/result.json 全表对账
 
 1. **英文标识符被读错**：`install_bundle` → "InstallFumble"、`node_modules` → "Node Madules"、`ctx` → "cats"。闸门 `tools/en_check.py` 读 `voice/lexicon.json`。新增经验 = 同时改 `读法规则.md` 与 `lexicon.json`，跑 `make readonly` 回归。
 2. **中文多音字**：TTS 只吃文本，ASR 也听不出 chóng/zhòng。闸门 `tools/polyphone_check.py`，三档：`!` 阻断 / `·` 提示 / `♪` 复听。
+2b. **旁白里编"观众要求"**：开场句写过「被问得最多的是同一个问题」，实际只有一个人问过。闸门 `tools/claim_check.py`（`make readonly`）：社会证明措辞阻断，`评论区`/`弹幕` 提示。**它只判词表，判不了真相**——其余事实断言仍靠 `FACTS.md` 对账。
 3. **改稿后时间轴错位**：`audio_meta.json` 与 `voice_takes.json` 对不上时字幕整体错。闸门 G2——
    比**内容**不比 mtime（时间戳会被 `git checkout`/`cp` 改新，2026-11-28 因此误报过一次）。
 4. **帧内时间码注释会腐烂**：`frame-NN.html` 里 `// 12.80 某句话` 是人的备忘，改文案后整帧平移，

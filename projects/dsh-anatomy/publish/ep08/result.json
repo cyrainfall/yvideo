@@ -1,0 +1,30 @@
+{
+  "bvid": "BV1mC1VzJEBt",
+  "aid": 117698075822966,
+  "url": "https://www.bilibili.com/video/BV1mC1VzJEBt",
+  "tid": 231,
+  "human_type2": 1012,
+  "declaration_id": 1,
+  "cover": "https://archive.biliimg.com/bfs/archive/3c79ca5d7c1b73e14a8e0b704affd97229f1995e.png",
+  "upload_filename": "n261129tx14fjcx9s73nes2ujtve414w",
+  "cid": 44016469832,
+  "submitted_at": "2026-11-29T13:30:25+08:00",
+  "state_after_submit": "开放浏览",
+  "duration_reported": 224,
+  "tags": [
+    "DeepSeek",
+    "DeepSeek Harness",
+    "源码解析",
+    "TypeScript",
+    "事件驱动",
+    "架构设计",
+    "Cordis",
+    "插件系统",
+    "程序员",
+    "知识分享"
+  ],
+  "title": "拆开 DSH EP08：事件的三张地图｜一百条事件，五种发法，为什么只有一条 bail",
+  "video_bytes": 28720771,
+  "checked_at": "2026-11-29T13:33+08:00",
+  "state_checked": "开放浏览"
+}

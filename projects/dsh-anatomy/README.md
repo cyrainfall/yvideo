@@ -4,8 +4,9 @@ HyperFrames 工程（HTML → 视频，逐帧 seek 渲染）。本目录是**系
 `index.html` 是当前这一集，换集时替换 `compositions/frames/`、`SCRIPT.md` 与 `generated/audio_meta.json`。
 已交付的集数整包归档在 `episodes/`（帧、脚本、分镜、旁白、成片各一份）。
 
-**第一季六集全部已发布，第二季已开工（EP07 已发布，EP08–EP18 排队）**（成片都在 `renders/`，
-每集发布物在 `publish/epNN/`）。工作区当前保留的是 EP07《接缝》（4 分 25.2 秒）。
+**第一季六集全部已发布，第二季已开工（EP07、EP07.1、EP08 已发布，EP09–EP18 排队）**（成片都在 `renders/`，
+每集发布物在 `publish/epNN/`）。本工程当前保留的是 EP07《接缝》（4 分 25.2 秒）；
+EP07.1 与 EP08 是独立工程（`projects/ep07.1-名字的三副面孔/`、`projects/ep08-事件/`）。
 换集时按「换集」流程替换 `compositions/frames/`、`SCRIPT.md`、`generated/audio_meta.json` 即可，
 配音/字幕/发布三条链都复用。
 
@@ -20,7 +21,7 @@ HyperFrames 工程（HTML → 视频，逐帧 seek 渲染）。本目录是**系
 ## 重建一条链
 
 ```bash
-make readonly   # 静态闸门：读法 + 多音字 + 规则自检（秒级，改稿时反复跑）
+make readonly   # 静态闸门：读法 + 多音字 + 断言 + 规则自检（秒级，改稿时反复跑）
 make chain      # 链路一致性 G1–G8：旁白覆盖 / 新鲜度 / 音轨 / 帧时长 / 时间轴 / 生成物指纹
 make narrate    # 按句合成旁白 → assets/voice/*.wav + generated/voice_takes.json
 make index      # 重建 index.html 时间轴（依赖 timing，生成 G5 要检查的那份）
@@ -117,6 +118,7 @@ make delivery   # 「已交付」表 vs publish/*/result.json 对账（readonly 
 | EP05 工具：模型的手 | `renders/ep05-模型的手.mp4` | 3:43.9 | `episodes/ep05/` | `BV11yyjzpEXS` |
 | EP06 改它（第一季完结） | `renders/ep06-改它.mp4` | 4:06.3 | `episodes/ep06/` | `BV11yyjzpEsU` |
 | EP07 接缝（S2E01） | `renders/ep07-接缝.mp4` | 4:25.2 | `episodes/ep07/` | `BV1vj1tzNENa` |
+| EP08 事件（S2E02） | `renders/ep08-事件.mp4` | 3:43.5 | `episodes/ep08/` | `BV1mC1VzJEBt` |
 
 > 表里的时长是**发布那一版**。对账由 `tools/delivery_table.py` 做（`make readonly` 会跑）：
 > 已发布却没列进表、bvid 对不上、成片或归档目录不见了 → 红。

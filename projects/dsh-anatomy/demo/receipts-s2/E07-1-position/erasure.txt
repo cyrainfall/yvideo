@@ -1,0 +1,14 @@
+# Erasure receipt · EP07.1 F2 — 编译期那一半在产物里消失
+# 采集：2026-11-28 22:4x +0800 · HEAD d98f5d6851
+
+$ grep -c "interface Context" packages/shell/shell/lib/index.js
+0
+
+$ grep -n "declare module" packages/shell/shell/lib/types/index.d.ts
+14:declare module '@deepseek-ai/cordis' {
+
+$ grep -n "var ShellExecutor = class" packages/shell/shell/lib/index.js
+83:var ShellExecutor = class extends Service {
+
+$ grep -c "abstract resolve" packages/shell/shell/lib/index.js
+0

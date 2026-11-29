@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-05 · 一个作用域一格</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f5{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;
+          --faint:#7A8290;--accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f5 *{box-sizing:border-box;margin:0;padding:0}
+        #f5 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f5 .plane{position:absolute;inset:0}
+
+        #f5 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.72cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f5 .chrome .r{color:var(--muted)}
+        #f5 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f5 .h{position:absolute;left:6cqw;top:14.4%;font-weight:800;font-size:3.72cqw;letter-spacing:-.035em;line-height:1.0;
+          color:var(--text);white-space:nowrap}
+        #f5 .h em{font-style:normal;color:var(--paper)}
+        #f5 .h s{color:var(--faint)}
+
+        #f5 .old{position:absolute;left:6cqw;top:22.6%;font-size:2.06cqw;color:var(--faint);white-space:nowrap}
+        #f5 .old s{color:var(--faint)}
+        #f5 .new{position:absolute;left:6cqw;top:26.8%;font-size:2.26cqw;color:var(--text);white-space:nowrap}
+        #f5 .new b{font-weight:400;color:var(--paper)}
+
+        /* 两个格子并置 */
+        #f5 .cell{position:absolute;top:36.4%;width:20.4cqw;height:26.0%;border:1px solid var(--line2)}
+        #f5 .c1{left:8.6cqw}
+        #f5 .c2{left:44.0cqw}
+        #f5 .cell .t{position:absolute;left:1.1cqw;top:.9cqw;font-family:'JB',monospace;font-size:1.72cqw;color:var(--faint)}
+        #f5 .cell .n{position:absolute;left:0;right:0;top:9.4cqw;text-align:center;font-family:'JB',monospace;
+          font-size:2.06cqw;color:var(--paper)}
+        #f5 .cell .s{position:absolute;right:1.1cqw;bottom:.9cqw;font-family:'JB',monospace;font-size:1.72cqw;color:var(--text)}
+        #f5 .cell .fill{position:absolute;inset:0;background:var(--accent);opacity:0}
+
+        #f5 .seam{position:absolute;left:36.4cqw;top:36.4%;width:1px;height:26.0%;background:var(--line2);
+          transform-origin:50% 0}
+        #f5 .seaml{position:absolute;left:35.6cqw;top:34.0%;font-family:'JB',monospace;font-size:1.72cqw;color:var(--muted)}
+        #f5 .iso{position:absolute;left:33.6cqw;top:64.0%;font-family:'JB',monospace;font-size:1.72cqw;color:var(--faint);white-space:nowrap}
+
+        /* 输出行 */
+        #f5 .out{position:absolute;left:8.6cqw;top:68.6%;font-family:'JB',monospace;font-size:1.95cqw;color:var(--muted);white-space:nowrap}
+        #f5 .out b{font-weight:400;color:var(--paper)}
+        #f5 .out i{font-style:normal;color:var(--paper)}
+
+        #f5 .tail{position:absolute;left:6cqw;top:78.4%;font-size:2.06cqw;color:var(--muted);white-space:nowrap}
+        #f5 .tail b{font-weight:400;color:var(--paper)}
+        #f5 .cite{position:absolute;left:6cqw;top:83.0%;font-family:'JB',monospace;font-size:1.72cqw;color:var(--faint);white-space:nowrap}
+
+        #f5 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f5" data-composition-id="frame-05" data-width="1920" data-height="1080" data-duration="29.082">
+        <div id="f5-clip" class="clip" data-start="0" data-duration="29.082" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f5-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.07.1</span><span class="r">05 — 06</span></div>
+            <div class="rule" id="f5-rule"></div>
+
+            <div class="h" id="f5-h">一个作用域<em>一格</em></div>
+            <div class="old" id="f5-old">上一集的措辞：<s>一个上下文，只容一个实现</s></div>
+            <div class="new" id="f5-new">更准的说法：一个<b>隔离作用域</b>一格 · 跨作用域可以各有一份</div>
+
+            <div class="cell c1" id="f5-c1">
+              <div class="fill" id="f5-f1"></div>
+              <div class="t" id="f5-t1">root</div>
+              <div class="n" id="f5-n1">root-impl</div>
+              <div class="s" id="f5-s1">1 / 1</div>
+            </div>
+
+            <div class="seam" id="f5-seam"></div>
+            <div class="seaml" id="f5-seaml">|</div>
+            <div class="iso" id="f5-iso">isolate('shell')</div>
+
+            <div class="cell c2" id="f5-c2">
+              <div class="fill" id="f5-f2"></div>
+              <div class="t" id="f5-t2">child</div>
+              <div class="n" id="f5-n2">child-impl</div>
+              <div class="s" id="f5-s2">1 / 1</div>
+            </div>
+
+            <div class="out" id="f5-out">现场输出 · root 看到 <b>root-impl</b> ｜ child 看到 <i>child-impl</i></div>
+
+            <div class="tail" id="f5-tail">一格一个实现 · 跨作用域<b>各有一份</b></div>
+            <div class="cite" id="f5-cite">vendor/cordis/src/context.ts:126-130</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var DUR = 29.082;
+          var root = document.getElementById("f5");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+          var fade = function (sel, at, dy, dur) {
+            var el = q(sel);
+            if (!el) return;
+            tl.fromTo(el, { opacity: 0, y: dy || 0 }, { opacity: 1, y: 0, duration: dur || .5, ease: P }, at);
+          };
+
+          tl.fromTo(q("#f5-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f5-h"), { y: 14 }, { y: 0, duration: .55, ease: P }, 0);
+
+          // 0.00 还有一处，上一集的措辞不够准。
+          fade("#f5-old", 0.35, 8, .5);
+          // 2.86 不是"一个上下文一个实现"，是"一个隔离作用域一格"。
+          fade("#f5-new", 2.86, 8, .56);
+          // 空框先立起来：结构先到，内容后到（避免 2.9–8.1s 的纯文字空档）
+          tl.fromTo(q("#f5-c1"), { opacity: 0 }, { opacity: .55, duration: .5, ease: P }, 3.60);
+          tl.fromTo(q("#f5-c2"), { opacity: 0 }, { opacity: .55, duration: .5, ease: P }, 3.80);
+          tl.fromTo(q("#f5-seam"), { scaleY: 0, opacity: .55 }, { scaleY: 1, opacity: .55, duration: .5, ease: P }, 4.10);
+          fade("#f5-t1", 4.30);
+          fade("#f5-t2", 4.48);
+          fade("#f5-seaml", 4.66);
+          fade("#f5-iso", 4.86);
+
+          // 8.10 隔离作用域是上下文的子树，能给同一个名字换一个标签。
+          tl.fromTo(q("#f5-c1"), { opacity: .55, y: 0 }, { opacity: 1, y: 0, duration: .5, ease: P }, 8.10);
+          fade("#f5-n1", 8.52, 6, .46);
+          tl.fromTo(q("#f5-f1"), { opacity: 0 }, { opacity: .10, duration: .5, ease: P }, 8.90);
+          fade("#f5-s1", 9.20);
+
+          tl.to(q("#f5-seam"), { opacity: 1, duration: .5, ease: P }, 9.60);
+
+          // 13.57 换过标签的子树，装自己的实现，父级不受影响。
+          tl.fromTo(q("#f5-c2"), { opacity: .55, y: 0 }, { opacity: 1, y: 0, duration: .5, ease: P }, 13.57);
+          fade("#f5-n2", 13.99, 6, .46);
+          tl.fromTo(q("#f5-f2"), { opacity: 0 }, { opacity: .10, duration: .5, ease: P }, 14.37);
+          fade("#f5-s2", 14.67);
+
+          // 18.02 现场跑一次：两个实现同时存在，各看各的。
+          fade("#f5-out", 18.02, 8, .55);
+
+          // 22.46 所以那句话该改成：一格一个实现，跨作用域可以各有一份。
+          fade("#f5-tail", 22.46, 8, .55);
+          fade("#f5-cite", 26.10);
+
+          tl.fromTo(q("#f5-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

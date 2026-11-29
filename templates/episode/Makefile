@@ -50,8 +50,11 @@ readonly:
 	@python3 $(TOOLS)/en_check.py --strict
 	@echo "── 多音字闸门（需改写项阻断，必用词进复听清单）"
 	@python3 $(TOOLS)/polyphone_check.py --strict
-	@echo "── 规则自检（改了 lexicon.json 就跑这个）"
+	@echo "── 断言闸门（旁白里的未证实社会证明）"
+	@python3 $(TOOLS)/claim_check.py --strict
+	@echo "── 规则自检（改了 lexicon.json / claims 词表就跑这个）"
 	@python3 $(TOOLS)/en_check.py --selftest
+	@python3 $(TOOLS)/claim_check.py --selftest
 	@echo "── 交付表对账（README「已交付」 vs publish/epNN/result.json）"
 	@python3 $(TOOLS)/delivery_table.py
 

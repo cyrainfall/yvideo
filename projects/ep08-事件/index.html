@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0A0B0D; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0A0B0D; }
+      .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="223.478" data-width="1920" data-height="1080">
+      <!-- 01 谁也不认识谁 -->
+      <div id="el-frame-01" class="scene" data-composition-id="frame-01" data-composition-src="compositions/frames/frame-01.html" data-start="0.000" data-duration="19.106" data-track-index="1"></div>
+      <audio id="vo-01" src="assets/voice/01-谁也不认识谁.wav" data-start="0.000" data-duration="18.606" data-track-index="10" data-volume="1"></audio>
+      <!-- 02 三种事件，寿命不同 -->
+      <div id="el-frame-02" class="scene" data-composition-id="frame-02" data-composition-src="compositions/frames/frame-02.html" data-start="19.106" data-duration="29.149" data-track-index="0"></div>
+      <audio id="vo-02" src="assets/voice/02-三种事件-寿命不同.wav" data-start="19.106" data-duration="28.649" data-track-index="10" data-volume="1"></audio>
+      <!-- 03 为什么不直接调用 -->
+      <div id="el-frame-03" class="scene" data-composition-id="frame-03" data-composition-src="compositions/frames/frame-03.html" data-start="48.255" data-duration="17.956" data-track-index="1"></div>
+      <audio id="vo-03" src="assets/voice/03-为什么不直接调用.wav" data-start="48.255" data-duration="17.456" data-track-index="10" data-volume="1"></audio>
+      <!-- 04 五种发法：旁听、扇出、接力 -->
+      <div id="el-frame-04" class="scene" data-composition-id="frame-04" data-composition-src="compositions/frames/frame-04.html" data-start="66.211" data-duration="22.236" data-track-index="0"></div>
+      <audio id="vo-04" src="assets/voice/04-五种发法-旁听-扇出-接力.wav" data-start="66.211" data-duration="21.736" data-track-index="10" data-volume="1"></audio>
+      <!-- 05 五种发法：抢答与洋葱 -->
+      <div id="el-frame-05" class="scene" data-composition-id="frame-05" data-composition-src="compositions/frames/frame-05.html" data-start="88.447" data-duration="27.763" data-track-index="1"></div>
+      <audio id="vo-05" src="assets/voice/05-五种发法-抢答与洋葱.wav" data-start="88.447" data-duration="27.263" data-track-index="10" data-volume="1"></audio>
+      <!-- 06 怎么选，只问两个问题 -->
+      <div id="el-frame-06" class="scene" data-composition-id="frame-06" data-composition-src="compositions/frames/frame-06.html" data-start="116.210" data-duration="20.664" data-track-index="0"></div>
+      <audio id="vo-06" src="assets/voice/06-怎么选-只问两个问题.wav" data-start="116.210" data-duration="20.164" data-track-index="10" data-volume="1"></audio>
+      <!-- 07 一百条事件，五种分布 -->
+      <div id="el-frame-07" class="scene" data-composition-id="frame-07" data-composition-src="compositions/frames/frame-07.html" data-start="136.874" data-duration="24.637" data-track-index="1"></div>
+      <audio id="vo-07" src="assets/voice/07-一百条事件-五种分布.wav" data-start="136.874" data-duration="24.137" data-track-index="10" data-volume="1"></audio>
+      <!-- 08 bail 为什么只有一处 -->
+      <div id="el-frame-08" class="scene" data-composition-id="frame-08" data-composition-src="compositions/frames/frame-08.html" data-start="161.511" data-duration="20.731" data-track-index="0"></div>
+      <audio id="vo-08" src="assets/voice/08-bail-为什么只有一处.wav" data-start="161.511" data-duration="20.231" data-track-index="10" data-volume="1"></audio>
+      <!-- 09 漏掉的那一次调用 -->
+      <div id="el-frame-09" class="scene" data-composition-id="frame-09" data-composition-src="compositions/frames/frame-09.html" data-start="182.242" data-duration="20.328" data-track-index="1"></div>
+      <audio id="vo-09" src="assets/voice/09-漏掉的那一次调用.wav" data-start="182.242" data-duration="19.828" data-track-index="10" data-volume="1"></audio>
+      <!-- 10 带走什么 -->
+      <div id="el-frame-10" class="scene" data-composition-id="frame-10" data-composition-src="compositions/frames/frame-10.html" data-start="202.570" data-duration="20.908" data-track-index="0"></div>
+      <audio id="vo-10" src="assets/voice/10-带走什么.wav" data-start="202.570" data-duration="19.708" data-track-index="10" data-volume="1"></audio>
+
+      <!-- captions -->
+      <div id="el-captions" class="scene" data-track-kind="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="223.478" data-track-index="20"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      (function () {
+        var tl = window.__timelines["main"];
+        tl.to({}, { duration: 223.478 }, 0);
+      })();
+    </script>
+  </body>
+</html>

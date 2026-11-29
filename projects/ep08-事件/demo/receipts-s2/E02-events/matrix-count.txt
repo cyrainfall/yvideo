@@ -1,0 +1,13 @@
+# EP08 收据 · 事件矩阵数格子
+# date: 2026-11-29 12:24:47 +0800
+# source: /Users/cyx/repo/deepseek-harness/docs/event-producer-consumer.zh.md（BEGIN/END GENERATED 区间）
+# command: python3 probe/matrix-count.py
+
+session/event listeners: 37
+declared events: 100
+  emit: 66
+  waterfall: 22
+  parallel: 9
+  serial: 2
+  bail: 1
+undeclared event strings: 11

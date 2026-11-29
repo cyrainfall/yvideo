@@ -1,0 +1,12 @@
+# EP08 收据 · waterfall 忘调 next()
+# date: 2026-11-29 12:24:40 +0800
+# cwd: projects/ep08-事件
+# deps: /Users/cyx/repo/deepseek-harness @ d98f5d6851（vendor/cordis/src/events.ts:250 waterfall）
+# command: npx tsx probe/waterfall-probe.ts
+
+[观察者] 看到 hello，调 next
+[下游监听器] 收到 hello → 继续
+[内置行为] 执行
+[汇总] 调 next → 观察者 1 / 下游 1 / 内置 1 / 返回 builtin-result
+[观察者] 看到 hello，忘了调 next
+[汇总] 忘 next → 观察者 1 / 下游 0 / 内置 0 / 返回 undefined

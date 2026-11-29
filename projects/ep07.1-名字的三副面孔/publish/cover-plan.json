@@ -1,0 +1,84 @@
+{
+ "video_key": "ecb1db7eeb",
+ "title": "拆开 DSH EP07.1 名字的三副面孔",
+ "sources": [
+  "/Users/cyx/repo/yvideo/projects/ep07.1-名字的三副面孔/frame.md",
+  "/Users/cyx/repo/yvideo/projects/ep07.1-名字的三副面孔/STORYBOARD.md",
+  "/Users/cyx/repo/yvideo/projects/ep07.1-名字的三副面孔/AGENTS.md",
+  "/Users/cyx/repo/yvideo/projects/ep07.1-名字的三副面孔/BRIEF.md",
+  "/Users/cyx/repo/yvideo/projects/ep07.1-名字的三副面孔/FACTS.md",
+  "/Users/cyx/repo/yvideo/projects/ep07.1-名字的三副面孔/NOTE.md",
+  "/Users/cyx/repo/yvideo/projects/ep07.1-名字的三副面孔/SCRIPT.md",
+  "/Users/cyx/repo/yvideo/projects/ep07.1-名字的三副面孔/meta.json"
+ ],
+ "keywords_matched": [
+  "ui",
+  "渲染",
+  "render",
+  "组件",
+  "css",
+  "设计",
+  "字体"
+ ],
+ "motif": {
+  "id": "anatomy",
+  "name": "拆解与解剖"
+ },
+ "props_kind": "conveyor",
+ "alternatives": [
+  {
+   "id": "plugins",
+   "name": "插件与装配",
+   "score": 30
+  },
+  {
+   "id": "session",
+   "name": "会话与上下文",
+   "score": 27
+  },
+  {
+   "id": "anatomy",
+   "name": "拆解与解剖",
+   "score": 25
+  }
+ ],
+ "scene": "three horizontal luminous rails on her left, small glowing modules moving along the rails, one module splitting into three separated parts, exploded view of a single component, dark studio background, volumetric light beams, floating particles, cinematic, high contrast, sharp focus",
+ "pose": "hold_sheet",
+ "pose_tags": "upper body, holding a glowing blueprint sheet with both hands, calm confident expression",
+ "palette": "tech-dark",
+ "warm": 1.0,
+ "side": "right",
+ "char_ratio": 0.5,
+ "denoise": 0.62,
+ "width": 1280,
+ "height": 720,
+ "out_width": 1920,
+ "out_height": 1080,
+ "seed": 733908,
+ "text_zone": {
+  "side": "left",
+  "width_pct": 42,
+  "safe_margin_pct": 6,
+  "colors": {
+   "accent": "#4D6BFE",
+   "text": "#EDEAE3",
+   "muted": "#9BA2AD"
+  },
+  "note": "标题叠在暗区一侧；颜色取自本期视频 frame.md 的强调色与暖白字色"
+ },
+ "why": "手工改判：自动命中「界面与渲染」是被 frame.md 里的 CSS/字体词带偏；本集讲的是把一个定义拆成三个阶段，母题应为「拆解与解剖」。",
+ "seed_actual": 733908,
+ "seed_note": "v2 重做：换 props 骨架 + 半身；旧版 seed 642434496 作废",
+ "motif_override": "自动命中「界面与渲染」是被 frame.md 里的 CSS/字体词带偏；本集讲的是把一个定义拆成三个阶段，手改为「拆解与解剖」",
+ "char_top": 0.93,
+ "v2": {
+  "date": "2026-11-29",
+  "reason": "旧底图 props_kind=\"exploded\" 不是 whalegen 的合法骨架（只有 panels/gauge/nodes/code/conveyor/swatch/vault），draw_prop_shapes 静默跳过 → init 左侧无任何轮廓 → 模型没有可完成的骨架 → 母题（蓝图/拆解件）整段丢失，只剩被锁定的角色，于是两期封面看起来是同一张。",
+  "fix": "改用合法骨架 conveyor（三条横轨 = 三个阶段），char_ratio 0.45→0.50（半身，手仍在画外/边缘），scene 换成具体名词，seed 重取。",
+  "base_file": "covers/ep071-base-v2.png",
+  "overlay": "cover-overlay.html（v2 版式：标题下移、取消右列六词、三个英文标签贴在线左端上方）",
+  "seed": "733908",
+  "char_ratio": 0.5,
+  "props": "conveyor"
+ }
+}

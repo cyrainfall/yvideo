@@ -1,0 +1,86 @@
+<template id="captions-template" data-composition-id="captions" data-width="1920" data-height="1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face{font-family:'Inter';src:url('assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+  #captions-root{position:absolute;inset:0;pointer-events:none}
+  .caption-stage{position:absolute;left:0;right:0;top:900px;height:180px;display:flex;align-items:center;justify-content:center}
+  .caption-group{position:absolute;left:0;right:0;top:0;height:100%;display:flex;align-items:center;justify-content:center;opacity:0}
+  .caption-line{font-family:'Inter',sans-serif;font-weight:500;font-size:31px;line-height:1.2;letter-spacing:.005em;
+    color:#E9E4D8;display:flex;flex-wrap:nowrap;gap:.02em;white-space:nowrap;max-width:92%}
+  .caption-word{display:inline-block;color:#6E747F;will-change:transform}
+  #captions-root[data-mode="line"] .caption-word,
+  #captions-root[data-mode="keyword"] .caption-word,
+  #captions-root[data-mode="reveal"] .caption-word{color:#E9E4D8}
+  .caption-word.is-active{color:#5C78FF}
+  .caption-word.is-spoken{color:#E9E4D8;box-shadow:none}
+  #captions-root[data-mode="keyword"] .caption-word.cap-key{color:#6F86FF}
+</style>
+<div id="captions-root" data-mode="line" data-composition-id="captions" data-timeline-locked data-start="0" data-duration="166.77" data-fps="30" data-width="1920" data-height="1080">
+  <div class="caption-layer" aria-hidden="true"><div id="caption-stage" class="caption-stage"></div></div>
+</div>
+<script>
+  var GROUPS = [{"id":"caption-group-0","frame":1,"start":0.0,"end":4.083,"text":"上一集少说了一句：位置，到底是什么。","words":[{"id":"caption-word-0-0","text":"上一集少说了一句：位置，到底是什么。","start":0.0,"end":3.863,"key":false}]},{"id":"caption-group-1","frame":1,"start":4.083,"end":6.918,"text":"它给了图，没给位置本身。","words":[{"id":"caption-word-1-0","text":"它给了图，没给位置本身。","start":4.083,"end":6.698,"key":false}]},{"id":"caption-group-2","frame":1,"start":6.918,"end":8.68,"text":"位置就是名字。","words":[{"id":"caption-word-2-0","text":"位置就是名字。","start":6.918,"end":8.46,"key":false}]},{"id":"caption-group-3","frame":1,"start":8.68,"end":15.633,"text":"一个名字，在三个阶段有三副面孔：编译期、装配期、使用期。","words":[{"id":"caption-word-3-0","text":"一个名字，在三个阶段有三副面孔：编译期、装配期、使用期。","start":8.68,"end":15.413,"key":false}]},{"id":"caption-group-4","frame":1,"start":15.633,"end":19.701,"text":"上一集每一帧，都假设你已经把它们分开了。","words":[{"id":"caption-word-4-0","text":"上一集每一帧，都假设你已经把它们分开了。","start":15.633,"end":19.481,"key":false}]},{"id":"caption-group-5","frame":1,"start":19.701,"end":22.681,"text":"这一集只修这一件事。","words":[{"id":"caption-word-5-0","text":"这一集只修这一件事。","start":19.701,"end":22.181,"key":false}]},{"id":"caption-group-6","frame":2,"start":22.681,"end":24.872,"text":"第一副面孔，编译期。","words":[{"id":"caption-word-6-0","text":"第一副面孔，编译期。","start":22.681,"end":24.652,"key":false}]},{"id":"caption-group-7","frame":2,"start":24.872,"end":29.537,"text":"这时名字是一个类型成员，上下文里多一个字段。","words":[{"id":"caption-word-7-0","text":"这时名字是一个类型成员，上下文里多一个字段。","start":24.872,"end":29.317,"key":false}]},{"id":"caption-group-8","frame":2,"start":29.537,"end":33.852,"text":"它写在声明合并里，只给编译器和编辑器看。","words":[{"id":"caption-word-8-0","text":"它写在声明合并里，只给编译器和编辑器看。","start":29.537,"end":33.632,"key":false}]},{"id":"caption-group-9","frame":2,"start":33.852,"end":37.017,"text":"编译完成，这一块整个被擦掉。","words":[{"id":"caption-word-9-0","text":"编译完成，这一块整个被擦掉。","start":33.852,"end":36.797,"key":false}]},{"id":"caption-group-10","frame":2,"start":37.017,"end":41.439,"text":"现场看一眼：产物里搜不到，声明文件里还在。","words":[{"id":"caption-word-10-0","text":"现场看一眼：产物里搜不到，声明文件里还在。","start":37.017,"end":41.219,"key":false}]},{"id":"caption-group-11","frame":2,"start":41.439,"end":44.513,"text":"所以定义必须是类，不能是接口。","words":[{"id":"caption-word-11-0","text":"所以定义必须是类，不能是接口。","start":41.439,"end":44.293,"key":false}]},{"id":"caption-group-12","frame":2,"start":44.513,"end":48.047,"text":"接口编译之后不存在，这个位置就没人站。","words":[{"id":"caption-word-12-0","text":"接口编译之后不存在，这个位置就没人站。","start":44.513,"end":47.827,"key":false}]},{"id":"caption-group-13","frame":2,"start":48.047,"end":51.691,"text":"这不是风格，是语言本身的事实。","words":[{"id":"caption-word-13-0","text":"这不是风格，是语言本身的事实。","start":48.047,"end":51.191,"key":false}]},{"id":"caption-group-14","frame":3,"start":51.691,"end":54.064,"text":"第二副面孔，装配期。","words":[{"id":"caption-word-14-0","text":"第二副面孔，装配期。","start":51.691,"end":53.844,"key":false}]},{"id":"caption-group-15","frame":3,"start":54.064,"end":60.496,"text":"插件被装载，构造里调一下 super，名字写进当前上下文那张表。","words":[{"id":"caption-word-15-0","text":"插件被装载，构造里调一下 super，名字写进当前上下文那张表。","start":54.064,"end":60.276,"key":false}]},{"id":"caption-group-16","frame":3,"start":60.496,"end":62.541,"text":"表里一格一个名字。","words":[{"id":"caption-word-16-0","text":"表里一格一个名字。","start":60.496,"end":62.321,"key":false}]},{"id":"caption-group-17","frame":3,"start":62.541,"end":66.223,"text":"第二个实现来占同一格，当场抛错。","words":[{"id":"caption-word-17-0","text":"第二个实现来占同一格，当场抛错。","start":62.541,"end":66.003,"key":false}]},{"id":"caption-group-18","frame":3,"start":66.223,"end":69.283,"text":"现场跑一次，报错原文是这样。","words":[{"id":"caption-word-18-0","text":"现场跑一次，报错原文是这样。","start":66.223,"end":69.063,"key":false}]},{"id":"caption-group-19","frame":3,"start":69.283,"end":72.678,"text":"这行抛错不在 shell 包里，在框架里。","words":[{"id":"caption-word-19-0","text":"这行抛错不在 shell 包里，在框架里。","start":69.283,"end":72.458,"key":false}]},{"id":"caption-group-20","frame":3,"start":72.678,"end":77.773,"text":"所以它不是某个包的守卫，是整台机器的地基规则。","words":[{"id":"caption-word-20-0","text":"所以它不是某个包的守卫，是整台机器的地基规则。","start":72.678,"end":77.273,"key":false}]},{"id":"caption-group-21","frame":4,"start":77.773,"end":80.467,"text":"第三副面孔，使用期。","words":[{"id":"caption-word-21-0","text":"第三副面孔，使用期。","start":77.773,"end":80.247,"key":false}]},{"id":"caption-group-22","frame":4,"start":80.467,"end":84.221,"text":"你写 C T X 点 shell 的时候，不是在读字段。","words":[{"id":"caption-word-22-0","text":"你写 C T X 点 shell 的时候，不是在读字段。","start":80.467,"end":84.001,"key":false}]},{"id":"caption-group-23","frame":4,"start":84.221,"end":89.352,"text":"上下文是代理，每一次读，都是一次询问：我能拿吗。","words":[{"id":"caption-word-23-0","text":"上下文是代理，每一次读，都是一次询问：我能拿吗。","start":84.221,"end":89.132,"key":false}]},{"id":"caption-group-24","frame":4,"start":89.352,"end":94.002,"text":"你在依赖声明里写了它，代理就去找，找到给你。","words":[{"id":"caption-word-24-0","text":"你在依赖声明里写了它，代理就去找，找到给你。","start":89.352,"end":93.782,"key":false}]},{"id":"caption-group-25","frame":4,"start":94.002,"end":99.922,"text":"你没写，它当场拒绝，说不能在没声明的情况下取属性。","words":[{"id":"caption-word-25-0","text":"你没写，它当场拒绝，说不能在没声明的情况下取属性。","start":94.002,"end":99.702,"key":false}]},{"id":"caption-group-26","frame":4,"start":99.922,"end":106.164,"text":"另一条路是 get：直接查表，不看声明，有就给，没有就给空。","words":[{"id":"caption-word-26-0","text":"另一条路是 get：直接查表，不看声明，有就给，没有就给空。","start":99.922,"end":105.944,"key":false}]},{"id":"caption-group-27","frame":4,"start":106.164,"end":109.903,"text":"同一个名字，两条路，两种缺席。","words":[{"id":"caption-word-27-0","text":"同一个名字，两条路，两种缺席。","start":106.164,"end":109.683,"key":false}]},{"id":"caption-group-28","frame":4,"start":109.903,"end":112.991,"text":"这就是上一集那条判据的底。","words":[{"id":"caption-word-28-0","text":"这就是上一集那条判据的底。","start":109.903,"end":112.491,"key":false}]},{"id":"caption-group-29","frame":5,"start":112.991,"end":115.85,"text":"还有一处，上一集的措辞不够准。","words":[{"id":"caption-word-29-0","text":"还有一处，上一集的措辞不够准。","start":112.991,"end":115.63,"key":false}]},{"id":"caption-group-30","frame":5,"start":115.85,"end":121.086,"text":"不是\"一个上下文一个实现\"，是\"一个隔离作用域一格\"。","words":[{"id":"caption-word-30-0","text":"不是\"一个上下文一个实现\"，是\"一个隔离作用域一格\"。","start":115.85,"end":120.866,"key":false}]},{"id":"caption-group-31","frame":5,"start":121.086,"end":126.563,"text":"隔离作用域是上下文的子树，能给同一个名字换一个标签。","words":[{"id":"caption-word-31-0","text":"隔离作用域是上下文的子树，能给同一个名字换一个标签。","start":121.086,"end":126.343,"key":false}]},{"id":"caption-group-32","frame":5,"start":126.563,"end":131.008,"text":"换过标签的子树，装自己的实现，父级不受影响。","words":[{"id":"caption-word-32-0","text":"换过标签的子树，装自己的实现，父级不受影响。","start":126.563,"end":130.788,"key":false}]},{"id":"caption-group-33","frame":5,"start":131.008,"end":135.456,"text":"现场跑一次：两个实现同时存在，各看各的。","words":[{"id":"caption-word-33-0","text":"现场跑一次：两个实现同时存在，各看各的。","start":131.008,"end":135.236,"key":false}]},{"id":"caption-group-34","frame":5,"start":135.456,"end":142.073,"text":"所以那句话该改成：一格一个实现，跨作用域可以各有一份。","words":[{"id":"caption-word-34-0","text":"所以那句话该改成：一格一个实现，跨作用域可以各有一份。","start":135.456,"end":141.573,"key":false}]},{"id":"caption-group-35","frame":6,"start":142.073,"end":145.871,"text":"现在回头看上一集那三帧，应该都通了。","words":[{"id":"caption-word-35-0","text":"现在回头看上一集那三帧，应该都通了。","start":142.073,"end":145.651,"key":false}]},{"id":"caption-group-36","frame":6,"start":145.871,"end":152.749,"text":"判据还是那一句：写注入，还是写 get，决定缺席时是停摆还是降级。","words":[{"id":"caption-word-36-0","text":"判据还是那一句：写注入，还是写 get，决定缺席时是停摆还是降级。","start":145.871,"end":152.529,"key":false}]},{"id":"caption-group-37","frame":6,"start":152.749,"end":155.489,"text":"停摆是等它来，降级是给你空。","words":[{"id":"caption-word-37-0","text":"停摆是等它来，降级是给你空。","start":152.749,"end":155.269,"key":false}]},{"id":"caption-group-38","frame":6,"start":155.489,"end":157.549,"text":"名字只有三副面孔。","words":[{"id":"caption-word-38-0","text":"名字只有三副面孔。","start":155.489,"end":157.329,"key":false}]},{"id":"caption-group-39","frame":6,"start":157.549,"end":160.524,"text":"记住这个，接缝就没有神秘的部分。","words":[{"id":"caption-word-39-0","text":"记住这个，接缝就没有神秘的部分。","start":157.549,"end":160.304,"key":false}]},{"id":"caption-group-40","frame":6,"start":160.524,"end":165.666,"text":"下一集，插件不互相引用，那它们怎么听见彼此？","words":[{"id":"caption-word-40-0","text":"下一集，插件不互相引用，那它们怎么听见彼此？","start":160.524,"end":165.446,"key":false}]},{"id":"caption-group-41","frame":6,"start":165.666,"end":166.57,"text":"事件。","words":[{"id":"caption-word-41-0","text":"事件。","start":165.666,"end":166.22,"key":false}]}];
+  var DURATION = 166.77;
+  var MODE = "line";
+  (function () {
+    var stage = document.getElementById("caption-stage");
+    GROUPS.forEach(function (group, g) {
+      var groupEl = document.createElement("div");
+      groupEl.className = "caption-group";
+      groupEl.id = "caption-group-" + g;
+      var line = document.createElement("div");
+      line.className = "caption-line";
+      (group.words || []).forEach(function (w, i) {
+        var span = document.createElement("span");
+        span.className = "caption-word" + (w.key ? " cap-key" : "");
+        span.id = "caption-word-" + g + "-" + i;
+        span.textContent = String(w.text);
+        line.appendChild(span);
+      });
+      groupEl.appendChild(line);
+      stage.appendChild(groupEl);
+    });
+
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+
+    GROUPS.forEach(function (group, g) {
+      var groupEl = document.getElementById("caption-group-" + g);
+      var words = group.words || [];
+      var start = Math.max(0, Number(group.start));
+      var end = Math.max(start + 0.1, Number(group.end));
+
+      tl.set(groupEl, { opacity: 1 }, start);
+      tl.set(groupEl, { opacity: 0 }, end);
+
+      if (MODE === "line" || MODE === "keyword") {
+        tl.fromTo(groupEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .24, ease: "power2.out" }, start);
+        tl.to(groupEl, { opacity: 0, duration: .2 }, end);
+      } else if (MODE === "reveal") {
+        tl.set(groupEl, { opacity: 1 }, start);
+        tl.set(groupEl, { opacity: 0 }, end);
+        words.forEach(function (w, i) {
+          var el = document.getElementById("caption-word-" + g + "-" + i);
+          tl.fromTo(el, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .18, ease: "power2.out" },
+            Math.max(start, Number(w.start)));
+        });
+      } else {
+        words.forEach(function (w, i) {
+          var el = document.getElementById("caption-word-" + g + "-" + i);
+          var at = Math.max(start, Number(w.start));
+          tl.set(el, { className: "caption-word" }, start);
+          tl.set(el, { className: "caption-word is-active" }, at);
+          if (i + 1 < words.length) {
+            tl.set(el, { className: "caption-word is-spoken" }, Math.max(at, Number(words[i + 1].start)));
+          }
+        });
+        var lastEl = document.getElementById("caption-word-" + g + "-" + (words.length - 1));
+        tl.set(lastEl, { className: "caption-word is-spoken" }, Math.min(end, Number(words[words.length - 1].end) + 0.12));
+      }
+    });
+
+    tl.to({}, { duration: DURATION }, 0);
+    window.__timelines["captions"] = tl;
+  })();
+</script>
+</template>

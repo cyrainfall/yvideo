@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-06 · 怎么选，只问两个问题</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f6{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f6 *{box-sizing:border-box;margin:0;padding:0}
+        #f6 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f6 .plane{position:absolute;inset:0}
+        #f6 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f6 .chrome .r{color:var(--muted)}
+        #f6 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f6 .h{position:absolute;left:6cqw;top:13.4%;font-weight:800;font-size:3.9cqw;letter-spacing:-.04em;
+          color:var(--text);white-space:nowrap}
+
+        #f6 .q{position:absolute;left:6cqw;font-size:2.2cqw;font-weight:500;color:var(--text);white-space:nowrap}
+        #f6 .q1{top:34.4%}
+        #f6 .q2{top:44.4%}
+        #f6 .q b{font-weight:500;color:var(--accent)}
+
+        #f6 .rail{position:absolute;left:34cqw;top:31.4%;height:26.4%;width:1px;background:var(--accent);
+          transform-origin:50% 0;opacity:.7}
+
+        #f6 .tab{position:absolute;left:40cqw;top:30.6%;width:54cqw}
+        #f6 .row{position:relative;height:7.0cqh;display:grid;grid-template-columns:17cqw 1fr;align-items:center;
+          border-top:1px solid var(--line)}
+        #f6 .row:last-child{border-bottom:1px solid var(--line)}
+        #f6 .mode{font-family:'JB',monospace;font-size:2.0cqw;color:var(--text);white-space:nowrap}
+        #f6 .ans{font-size:1.55cqw;color:var(--muted);white-space:nowrap}
+        #f6 .ans b{font-weight:400;color:var(--paper)}
+
+        #f6 .gold{position:absolute;left:6cqw;top:76.4%;font-size:2.2cqw;font-weight:600;color:var(--paper);white-space:nowrap}
+
+        #f6 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f6" data-composition-id="frame-06" data-width="1920" data-height="1080" data-duration="20.664">
+        <div id="f6-clip" class="clip" data-start="0" data-duration="20.664" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f6-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.08</span><span class="r">06 — 10</span></div>
+            <div class="rule" id="f6-rule"></div>
+
+            <div class="h" id="f6-h">怎么选，只问两个问题</div>
+
+            <div class="q q1" id="f6-q1">要不要<b>等结果</b>？</div>
+            <div class="q q2" id="f6-q2">要不要<b>用返回值</b>？</div>
+            <div class="rail" id="f6-rail"></div>
+
+            <div class="tab" id="f6-tab">
+              <div class="row" id="f6-r1"><div class="mode" id="f6-m1">emit</div><div class="ans" id="f6-a1">不等，也不用</div></div>
+              <div class="row" id="f6-r2"><div class="mode" id="f6-m2">parallel</div><div class="ans" id="f6-a2">等全部，不用</div></div>
+              <div class="row" id="f6-r3"><div class="mode" id="f6-m3">serial</div><div class="ans" id="f6-a3">等第一个，用它</div></div>
+              <div class="row" id="f6-r4"><div class="mode" id="f6-m4">bail</div><div class="ans" id="f6-a4">只认同步</div></div>
+              <div class="row" id="f6-r5"><div class="mode" id="f6-m5">waterfall</div><div class="ans" id="f6-a5">每层都能插手</div></div>
+            </div>
+
+            <div class="gold" id="f6-gold">这不是风格，是契约</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f6");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 选哪种发法，不用背名字，只问两件事。
+          tl.fromTo(q("#f6-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f6-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 3.85 要不要等结果？
+          tl.fromTo(q("#f6-q1"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .45, ease: P }, 3.85);
+          // 5.14 要不要用返回值？
+          tl.fromTo(q("#f6-q2"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .45, ease: P }, 5.14);
+          tl.fromTo(q("#f6-rail"), { scaleY: 0 }, { scaleY: 1, duration: .5, ease: P }, 5.6);
+
+          // 6.57 不等也不用，是 emit；等全部、不用，是 parallel。
+          tl.fromTo(q("#f6-r1"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .35, ease: P }, 6.57);
+          tl.fromTo(q("#f6-r2"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .35, ease: P }, 7.9);
+
+          // 11.79 要第一个答案，是 serial 或 bail；每层都能插手，才是 waterfall。
+          tl.fromTo(q("#f6-r3"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .35, ease: P }, 11.79);
+          tl.fromTo(q("#f6-r4"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .35, ease: P }, 13.0);
+          tl.fromTo(q("#f6-r5"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .35, ease: P }, 15.2);
+
+          // 17.89 这不是风格，是事件的契约。
+          tl.fromTo(q("#f6-gold"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 17.89);
+
+          tl.fromTo(q("#f6-prog"), { scaleX: 0 }, { scaleX: 1, duration: 20.664, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

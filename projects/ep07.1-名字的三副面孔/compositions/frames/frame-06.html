@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-06 · 判据与回看</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f6{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;
+          --faint:#7A8290;--accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f6 *{box-sizing:border-box;margin:0;padding:0}
+        #f6 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f6 .plane{position:absolute;inset:0}
+
+        #f6 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.72cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f6 .chrome .r{color:var(--muted)}
+        #f6 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f6 .h{position:absolute;left:6cqw;top:14.4%;font-weight:800;font-size:3.72cqw;letter-spacing:-.035em;line-height:1.0;
+          color:var(--text);white-space:nowrap}
+        #f6 .h em{font-style:normal;color:var(--paper)}
+
+        /* 三个勾：回看上一集 */
+        #f6 .chk{position:absolute;left:6cqw;font-size:1.95cqw;color:var(--muted);white-space:nowrap}
+        #f6 .k1{top:26.4%}
+        #f6 .k2{top:30.4%}
+        #f6 .k3{top:34.4%}
+        #f6 .chk i{font-style:normal;color:var(--paper);margin-right:.5cqw}
+
+        /* 判据 */
+        #f6 .verd{position:absolute;left:6cqw;top:43.6%;font-weight:700;font-size:2.78cqw;letter-spacing:-.03em;
+          color:var(--text);white-space:nowrap}
+        #f6 .verd .ac{color:var(--accent)}
+        #f6 .verd .pp{color:var(--paper)}
+
+        #f6 .two{position:absolute;left:6cqw;top:54.2%;width:88.0cqw;height:12.0cqw;border-top:1px solid var(--line)}
+        #f6 .two .row{position:absolute;top:2.4cqw;font-size:2.0cqw;color:var(--muted);white-space:nowrap}
+        #f6 .two .l{left:0}
+        #f6 .two .r{left:21.0cqw}
+        #f6 .two .row b{font-weight:400;color:var(--text)}
+        #f6 .two .row em{font-style:normal;color:var(--paper)}
+        #f6 .two .arrow{position:absolute;top:2.9cqw;left:13.4cqw;width:5.6cqw;height:1px;background:var(--line2)}
+
+        #f6 .three{position:absolute;left:6cqw;top:65.4%;font-size:1.95cqw;color:var(--muted);white-space:nowrap}
+        #f6 .three b{font-weight:400;color:var(--paper)}
+
+        /* 钩子：虚线出画 */
+        #f6 .hook{position:absolute;left:6cqw;top:73.4%;font-size:2.06cqw;color:var(--muted);white-space:nowrap}
+        #f6 .hook b{font-weight:400;color:var(--paper)}
+        #f6 .dash{position:absolute;left:6cqw;top:78.4%;width:0;height:1px;
+          background:repeating-linear-gradient(90deg,var(--line2) 0 10px,transparent 10px 20px)}
+
+        #f6 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f6" data-composition-id="frame-06" data-width="1920" data-height="1080" data-duration="25.347">
+        <div id="f6-clip" class="clip" data-start="0" data-duration="25.347" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f6-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.07.1</span><span class="r">06 — 06</span></div>
+            <div class="rule" id="f6-rule"></div>
+
+            <div class="h" id="f6-h">三副面孔，<em>一条判据</em></div>
+
+            <div class="chk k1" id="f6-c1"><i id="f6-i1">✓</i>定义是类 —— 编译期</div>
+            <div class="chk k2" id="f6-c2"><i id="f6-i2">✓</i>一格一个实现 —— 装配期</div>
+            <div class="chk k3" id="f6-c3"><i id="f6-i3">✓</i>只认键 —— 使用期</div>
+
+            <div class="verd" id="f6-verd">写<span class="ac">注入</span>还是写<span class="ac">get</span>，决定缺席时是<span class="pp">停摆</span>还是<span class="pp">降级</span></div>
+
+            <div class="two" id="f6-two">
+              <div class="row l" id="f6-l"><b>inject</b> → <em>停摆</em></div>
+              <div class="row r" id="f6-r"><b>ctx.get</b> → <em>降级</em></div>
+              <div class="arrow" id="f6-arrow"></div>
+            </div>
+
+            <div class="three" id="f6-three">名字只有三副面孔 · 记住这个，接缝就没有<b>神秘的部分</b></div>
+
+            <div class="hook" id="f6-hook">下一集：插件不互相引用，怎么<b>听见彼此</b>？</div>
+            <div class="dash" id="f6-dash"></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var DUR = 25.347;
+          var root = document.getElementById("f6");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+          var fade = function (sel, at, dy, dur) {
+            var el = q(sel);
+            if (!el) return;
+            tl.fromTo(el, { opacity: 0, y: dy || 0 }, { opacity: 1, y: 0, duration: dur || .5, ease: P }, at);
+          };
+
+          tl.fromTo(q("#f6-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f6-h"), { y: 14 }, { y: 0, duration: .55, ease: P }, 0);
+
+          // 0.00 现在回头看上一集那三帧，应该都通了。
+          ["#f6-c1", "#f6-c2", "#f6-c3"].forEach(function (s, i) {
+            fade(s, 0.55 + i * .30, 8, .48);
+          });
+
+          // 3.80 判据还是那一句：写注入，还是写 get，决定缺席时是停摆还是降级。
+          fade("#f6-verd", 3.80, 10, .6);
+
+          // 10.68 停摆是等它来，降级是给你空。
+          tl.fromTo(q("#f6-two"), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: P }, 10.68);
+          fade("#f6-l", 10.92, 8, .46);
+          fade("#f6-arrow", 11.50);
+          fade("#f6-r", 11.80, 8, .46);
+
+          // 13.42 名字只有三副面孔。
+          // 15.48 记住这个，接缝就没有神秘的部分。
+          fade("#f6-three", 15.48, 8, .52);
+
+          // 18.45 下一集，插件不互相引用，那它们怎么听见彼此？
+          fade("#f6-hook", 18.45, 8, .52);
+          tl.fromTo(q("#f6-dash"), { width: 0, opacity: 0 }, { width: "78cqw", opacity: 1, duration: 1.3, ease: P }, 19.30);
+
+          tl.fromTo(q("#f6-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
