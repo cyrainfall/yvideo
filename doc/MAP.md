@@ -29,7 +29,7 @@
 
 | 项目 | 状态 | 规则入口 | 产出 |
 |---|---|---|---|
-| 「拆开 DSH」系列 | 活跃（EP01–EP07 已发布，第二季排队） | `projects/dsh-anatomy/AGENTS.md` | `renders/`、`publish/epNN/`、`episodes/` |
+| 「拆开 DSH」系列 | 活跃（EP01–EP11 已发布，第二季 EP12–EP18 排队） | `projects/dsh-anatomy/AGENTS.md` | `renders/`、`publish/epNN/`、`episodes/` |
 | ydesk 讲解片 | 冻结，不再维护 | `projects/dsh-ydesk-explainer/AGENTS.md` | 同左，自带旧 `tools/` |
 | 插画 / 封面 / 评测 | 零散 | `out/`（无流水线） | `out/whale-girl/`、`out/whale-skill-evals/` |
 

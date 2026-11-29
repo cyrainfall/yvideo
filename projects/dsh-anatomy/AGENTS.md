@@ -1,7 +1,7 @@
 # AGENTS.md — 「拆开 DSH」系列
 
 B站源码级讲解系列。本目录是**系列共用工程**：换集时替换 `compositions/frames/`、`SCRIPT.md`
-与生成物，配音/字幕/发布三条链复用。已发布 EP01–EP10（含 EP07.1），成片在 `renders/`，每集发布物在
+与生成物，配音/字幕/发布三条链复用。已发布 EP01–EP11（含 EP07.1），成片在 `renders/`，每集发布物在
 `publish/epNN/`，整包归档在 `episodes/epNN/`；近期单集是独立工程（`projects/epNN-*/`）。
 
 工作区级规则见仓库根 `AGENTS.md` 与 `doc/MAP.md`；本文件只讲这个项目。

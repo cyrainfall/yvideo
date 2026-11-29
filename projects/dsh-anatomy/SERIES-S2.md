@@ -58,20 +58,33 @@
 **与策划案的出入**：① `plan/mode`「永不进 transcript」更精确的表述是「状态只进日志；切换动作会注入一条用户通知」；② 策划案说「收 goal/团队事件收据」，实际收据是全机日志普查（含历史会话），计划层本机 0 次、如实写进旁白，不补造。
 **留的钩子**：一队 agent 各说各话——流回来的字节长什么样？→ 流式与计量（EP11）。
 
-## EP11 token 的河道：一次回复在代码里是什么形状 ⬜
+## EP11 token 的河道：一次回复在代码里是什么形状 ✅
+
+**工程**：`projects/ep11-token的河道/`（2026-11-29 开工；SCRIPT 已人签，成片已渲、已发布）。
 
 **问题**：模型吐出的那条「河」，代码里怎么接、怎么数、怎么重放？
 **答案链**：封闭七变体 `StreamChunk` → 四件套事实 → `expandAssistantStream()` 必须可逆 → 适配器三件事 → `TokenMeasurement` 是可重放快照 → `TokenUsage` 互不重叠 → `projectedTokens` 只是显示值。
+**现场**：本机 443 份会话日志（380 份有模型流）全部展开：40336 条带流事件 → 15694583 个分片；`reasoning-delta` 61.76% / `tool-call-delta` 34.23% / `text-delta` 2.53%，四种事实合计不到 1.5%。收据 `demo/receipts-s2/E05-stream/chunk-census.txt`。
+**成片**：`projects/ep11-token的河道/renders/ep11.mp4`（3:52.87，11 帧 / 55 句）· 系列副本 `renders/ep11-token的河道.mp4` · 归档 `episodes/ep11/` · 验收包 `renders/ep11-review/` · 封面 `publish/ep11/cover.png`（鲸鱼娘，母题「事件与流」）。
+**发布**：`BV1aS1yz2EoG`（2026-11-29 19:52 投稿 · 19:57 开放浏览 · aid 117699585837341 · 平台时长 233s）· 分区 科技/计算机技术 · 声明 含AI生成内容 · 标签 10 个 · 回执 `publish/result.json`。
 
-## EP12 执行世界：read-only 模式下的 rm -rf ⬜
+## EP12 执行世界：read-only 模式下的 rm -rf ✅
+
+**工程**：`projects/ep12-执行世界/`（2026-11-29 开工并完成：SCRIPT 人审授权后配音，屏上内容授权确认，render + review 已完成并发布）。现场收据 `demo/receipts-s2/E06-sandbox/seatbelt-deny.txt`。
 
 **问题**：受限模式里一条危险命令跑出去，到底发生什么？
 **答案链**：沙箱是 argv 包装器不建进程 → `SandboxMode` 只管文件效果 → 归因三步 → 拒绝签名是后端方言（bwrap EROFS / Landlock EACCES / Seatbelt EPERM）→ `enforcement: 'partial'` 是事实 → 会话 cwd 即边界 → SSH 换的是整个执行世界。
+**成片**：`projects/ep12-执行世界/renders/ep12.mp4`（3:32.48，12 帧 / 57 句）· 验收包 `renders/ep12-review/` · 封面 `renders/ep12-cover.png`（鲸鱼娘插画底图，母题「工具与权限」）。
+**发布**：`BV1rh1yzfEaQ`（2026-11-29 21:53 投稿 · aid 117700055599451）· 分区 科技/计算机技术 · 声明 含AI生成内容 · 标签 10 个 · 回执 `publish/ep12/result.json`。
 
-## EP13 不会撒谎的日志：熬过崩溃与版本更迭 ⬜
+## EP13 不会撒谎的日志：熬过崩溃与版本更迭 ✅
+
+**工程**：`projects/ep13-日志/`（2026-11-29 开工并完成：脚本人工确认后配音，9 帧 / 66 句 / 1038 字）。现场收据 `demo/receipts-s2/E07-log/`（`capture.sh` 取本会话日志快照跑三种读法；`sources.sh` 按行号回仓库取每一行被引用的代码）。
 
 **问题**：为什么敢说「模型可见即已记录」，还敢升级格式不丢老会话？
-**答案链**：`append` resolve ≠ 持久化，flush 才是承诺 → 崩溃留痕可检测 → 已提交代际不可变 → `SESSION_FORMAT_VERSION` 单一真源 → 迁移链每包只管 `vN→vN+1` → 水位只折叠同 session + 同 generation。
+**答案链**：`append` resolve ≠ 持久化，flush 才是承诺（刷盘点全在不可逆动作前）→ 撕裂的尾巴可判、整段丢掉（砍 7 字节实验上屏）→ 崩溃留痕「有 start 没 end」，恢复追加不改写 → 已提交代际不可变、只新建不覆盖 → `SESSION_FORMAT_VERSION` 单一真源、相邻链缺一段就拒 → 迁移物理可复用、语义不复用 → `unknown-state` 与「改小版本号 ≠ 回滚」→ 水位只折叠同 session + 同 format version，允许重发禁止缺口。
+**成片**：`projects/ep13-日志/renders/ep13.mp4`（4:18.72，9 帧 / 66 句 / 68 行字幕）· 验收包 `renders/ep13-review/` · 封面 `renders/ep13-cover.png`（鲸鱼娘插画底图，母题「会话与上下文」）。
+**发布**：`BV1bw1mzjEdQ`（2026-11-29 23:42 投稿 · aid 117700491805541 · cid 44030821367）· 分区 科技/计算机技术 · 声明 含AI生成内容 · 标签 10 个 · 回执 `publish/ep13/result.json`。素材基线 DSH `0.2.3-alpha.1`（HEAD `d98f5d6851`）。
 
 ## EP14 两个程序的世界：Host 与 Client 隔空握手 ⬜
 

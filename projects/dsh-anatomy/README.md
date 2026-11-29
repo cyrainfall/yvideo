@@ -4,9 +4,9 @@ HyperFrames 工程（HTML → 视频，逐帧 seek 渲染）。本目录是**系
 `index.html` 是当前这一集，换集时替换 `compositions/frames/`、`SCRIPT.md` 与 `generated/audio_meta.json`。
 已交付的集数整包归档在 `episodes/`（帧、脚本、分镜、旁白、成片各一份）。
 
-**第一季六集全部已发布，第二季已开工（EP07–EP10 已发布，EP11–EP18 排队）**（成片都在 `renders/`，
+**第一季六集全部已发布，第二季已开工（EP07–EP13 已发布，EP14–EP18 排队）**（成片都在 `renders/`，
 每集发布物在 `publish/epNN/`）。本工程当前保留的是 EP07《接缝》（4 分 25.2 秒）；
-EP07.1、EP08、EP09、EP10 是独立工程（`projects/ep07.1-名字的三副面孔/`、`projects/ep08-事件/`、`projects/ep09-生命周期/`、`projects/ep10-五个刻度/`）。
+EP07.1、EP08、EP09、EP10、EP11、EP12 是独立工程（`projects/ep07.1-名字的三副面孔/`、`projects/ep08-事件/`、`projects/ep09-生命周期/`、`projects/ep10-五个刻度/`、`projects/ep11-token的河道/`、`projects/ep12-执行世界/`、`projects/ep13-日志/`）。
 换集时按「换集」流程替换 `compositions/frames/`、`SCRIPT.md`、`generated/audio_meta.json` 即可，
 配音/字幕/发布三条链都复用。
 
@@ -121,6 +121,9 @@ make delivery   # 「已交付」表 vs publish/*/result.json 对账（readonly 
 | EP08 事件（S2E02） | `renders/ep08-事件.mp4` | 3:43.5 | `episodes/ep08/` | `BV1mC1VzJEBt` |
 | EP09 生命周期（S2E03） | `renders/ep09-生命周期.mp4` | 4:06.1 | `episodes/ep09/` | `BV1xa1jzsEzk` |
 | EP10 五个刻度（S2E04） | `renders/ep10-五个刻度.mp4` | 3:27.8 | `episodes/ep10/` | `BV1cA1jzLEGi` |
+| EP11 token 的河道（S2E05） | `renders/ep11-token的河道.mp4` | 3:52.9 | `episodes/ep11/` | `BV1aS1yz2EoG` |
+| EP12 执行世界（S2E06） | `renders/ep12-执行世界.mp4` | 3:32.5 | `episodes/ep12/` | `BV1rh1yzfEaQ` |
+| EP13 不会撒谎的日志（S2E07） | `renders/ep13-不会撒谎的日志.mp4` | 4:19.5 | `episodes/ep13/` | `BV1bw1mzjEdQ` |
 
 > 表里的时长是**发布那一版**。对账由 `tools/delivery_table.py` 做（`make readonly` 会跑）：
 > 已发布却没列进表、bvid 对不上、成片或归档目录不见了 → 红。
