@@ -110,15 +110,17 @@
           // 7.15 分岔不看配置，看方法在不在。
           tl.fromTo(q("#f5-vu"), { scaleY: 0 }, { scaleY: 1, duration: .45, ease: P }, 7.2);
           tl.fromTo(q("#f5-hu"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 7.55);
-          tl.fromTo(q("#f5-pu"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .45, ease: P }, 7.6);
+          tl.fromTo(q("#f5-vd"), { scaleY: 0 }, { scaleY: 1, duration: .45, ease: P }, 7.7);
+          tl.fromTo(q("#f5-hd"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 8.05);
+          tl.fromTo(q("#f5-pu"), { opacity: 0 }, { opacity: .55, duration: .4, ease: P }, 7.8);
+          tl.fromTo(q("#f5-pd"), { opacity: 0 }, { opacity: .55, duration: .4, ease: P }, 8.1);
 
           // 10.62 有准备可继续的那个方法，走本地。
-          tl.fromTo(q("#f5-vd"), { scaleY: 0 }, { scaleY: 1, duration: .45, ease: P }, 10.7);
-          tl.fromTo(q("#f5-hd"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 11.05);
-          tl.fromTo(q("#f5-pd"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .45, ease: P }, 11.1);
+          tl.to(q("#f5-pu"), { opacity: 1, duration: .35, ease: P }, 10.7);
 
           // 13.54 只有启动方法的，走外部一次。
-          tl.fromTo(q("#f5-quip"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 13.7);
+          tl.to(q("#f5-pd"), { opacity: 1, duration: .35, ease: P }, 13.6);
+          tl.fromTo(q("#f5-quip"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 13.9);
 
           tl.fromTo(q("#f5-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 12.83);
           tl.fromTo(q("#f5-prog"), { scaleX: 0 }, { scaleX: 1, duration: 16.43, ease: "none" }, 0);

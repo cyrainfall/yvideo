@@ -1,0 +1,20 @@
+# list_agents —— 做这一集时现场开的子代理树（同一会话的两次快照，真输出）
+#
+# 两个子代理是真实工作委派：fact-check 核对 FACTS.md 的 file:line；
+# behavior-facts 从测试文件里提取用户可见行为。
+# 第二次快照里 behavior-facts 变成 inactive：它交付完了。
+# running / inactive 只表示该子会话现在有没有活的 Agent，不是完成度。
+
+## 快照 1（两个都在跑）
+
+Subagent capacity: running=2, limit=8
+lead [running] — root agent
+fact-check [running] — 核对 FACTS 行号
+behavior-facts [running] — 从测试提取用户可见行为
+
+## 快照 2（behavior-facts 交付完，变 inactive）
+
+Subagent capacity: running=1, limit=8
+lead [running] — root agent
+fact-check [running] — 核对 FACTS 行号
+behavior-facts [inactive] — 从测试提取用户可见行为

@@ -47,10 +47,16 @@
 **新增闸门**：`make narrate` 前置 `script-gate`（§7.3 脚本定稿人签）——本集首发跳过了人审，纠正记录见 `doc/corrections.md` 2026-11-29。
 **留的钩子**：语法讲完了。现在把镜头转向干活的——一个 agent 怎么变成一队 agent。→ 编排栈（EP10）。
 
-## EP10 一台机器的五个刻度：多智能体怎么编 ⬜
+## EP10 一台机器的五个刻度：多智能体怎么编 ✅
 
 **问题**：委派、团队、计划、目标、待办——是五个功能，还是一台机器？
-**答案链**：一条栈；委派路由看方法在不在（`prepareContinual` / `start`）；团队 CAS 不用锁（`revision`、`blockedBy`、`writeScopes` 只是提示）；子级失败是 `stopReason` 不是异常；`plan/mode` 只进日志不进 transcript；目标 = 两套状态叠一个修订号。
+**答案链**：一条栈——委派决定谁执行、团队决定多执行者怎么共享、计划约束当前轮、目标约束跨轮，待办是贯穿全栈的最小账本 → 五者同一形状：日志事件（真相）→ 投影（读模型）→ 步骤边界（准入）→ 五档硬度：委派（身份 + 容量）、团队（`revision` CAS + 无环 DAG）、目标（`GoalRef` 修订号 + 轮次预算）是硬的；计划只有一行 `plan/mode` 日志，硬限制在沙箱与审批；待办整表替换、last-write-wins → 委派路由看方法在不在（`prepareContinuable` / `start`）；子级失败是 `stopReason` 不是异常；团队 CAS 不用锁；`blocked` 是唯一「因问题停下」的持久状态。
+**证据**：`projects/ep10-五个刻度/FACTS.md`（五层 file:line 已回仓库核，含子代理 fact-check 的 6 处行号修正）；ch29 索引。
+**现场**：本机 437 份会话日志（264 份子代理会话）事件普查——`subagent/descriptor` 264、`subagent/catalog` 278、`todo/write` 99、`team/task` 33、`goal/change` 30、`plan/mode` **0**；`goal/activation-changed` **0**（`ctx.emit` 不落盘）。做片时真开两个子代理，`list_agents` 两次快照里后一个从 `running` 变 `inactive`。收据 `demo/receipts-s2/E04-orchestration/`。
+**成片**：`projects/ep10-五个刻度/renders/ep10.mp4`（3:27.8，10 帧 / 58 句）· 工作区归档 `episodes/ep10/`（含 `NOTE.md`）· 封面 `publish/cover.png`（鲸鱼娘，母题「并发与调度」，底图镜像 + 围裙印花补绘）。
+**发布**：`BV1cA1jzLEGi`（2026-11-29 16:07 投稿 · aid 117698696642908）· 分区 科技/计算机技术 · 声明 含AI生成内容 · 标签 10 个 · 回执 `publish/result.json`。
+**与策划案的出入**：① `plan/mode`「永不进 transcript」更精确的表述是「状态只进日志；切换动作会注入一条用户通知」；② 策划案说「收 goal/团队事件收据」，实际收据是全机日志普查（含历史会话），计划层本机 0 次、如实写进旁白，不补造。
+**留的钩子**：一队 agent 各说各话——流回来的字节长什么样？→ 流式与计量（EP11）。
 
 ## EP11 token 的河道：一次回复在代码里是什么形状 ⬜
 

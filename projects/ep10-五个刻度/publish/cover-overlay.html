@@ -13,6 +13,10 @@
 
   .bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
 
+  /* 左侧压暗：保证标题/页脚在蓝底上仍然可读，角色一侧保持原亮度 */
+  .scrim { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(10,11,13,0.90) 0%, rgba(10,11,13,0.70) 28%, rgba(10,11,13,0.22) 52%, rgba(10,11,13,0) 68%); }
+
   /* 左上：系列名 + 期号（S1 铬件纪律） */
   .top { position: absolute; left: 110px; top: 88px; display: flex; align-items: baseline; gap: 26px; }
   .series { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; }
@@ -20,7 +24,7 @@
 
   /* 副标签：等宽、弱色、不抢蓝 */
   .kicker { position: absolute; left: 110px; top: 150px;
-    font-family: "SF Mono", Menlo, monospace; font-size: 20px; letter-spacing: 0.2em; color: #5B6370; }
+    font-family: "SF Mono", Menlo, monospace; font-size: 20px; letter-spacing: 0.2em; color: #9BA2AD; opacity: 0.86; }
 
   /* 主标题：落在左下的暗区，避开插件面板与角色 */
   h1 { position: absolute; left: 102px; top: 704px; font-size: 146px; font-weight: 800;
@@ -42,12 +46,13 @@
   /* 底部发丝线 + 一行页脚 */
   .rule { position: absolute; left: 110px; right: 110px; bottom: 148px; height: 1px; background: rgba(57,64,78,0.9); }
   .foot { position: absolute; left: 110px; bottom: 96px;
-          font-family: "SF Mono", Menlo, monospace; font-size: 20px; letter-spacing: 0.06em; color: #5B6370; }
+          font-family: "SF Mono", Menlo, monospace; font-size: 20px; letter-spacing: 0.06em; color: #9BA2AD; opacity: 0.82; }
 </style>
 </head>
 <body>
   <div class="frame">
     <img class="bg" src="cover-base.jpg" alt="" />
+    <div class="scrim"></div>
 
     <div class="top">
       <div class="series">{{c-01}}</div>

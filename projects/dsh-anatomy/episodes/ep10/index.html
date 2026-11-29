@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0A0B0D; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0A0B0D; }
+      .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="207.783" data-width="1920" data-height="1080">
+      <!-- 01 五个名字 -->
+      <div id="el-frame-01" class="scene" data-composition-id="frame-01" data-composition-src="compositions/frames/frame-01.html" data-start="0.000" data-duration="12.090" data-track-index="1"></div>
+      <audio id="vo-01" src="assets/voice/01-五个名字.wav" data-start="0.000" data-duration="11.590" data-track-index="10" data-volume="1"></audio>
+      <!-- 02 一条栈 -->
+      <div id="el-frame-02" class="scene" data-composition-id="frame-02" data-composition-src="compositions/frames/frame-02.html" data-start="12.090" data-duration="15.638" data-track-index="0"></div>
+      <audio id="vo-02" src="assets/voice/02-一条栈.wav" data-start="12.090" data-duration="15.138" data-track-index="10" data-volume="1"></audio>
+      <!-- 03 同一个形状 -->
+      <div id="el-frame-03" class="scene" data-composition-id="frame-03" data-composition-src="compositions/frames/frame-03.html" data-start="27.728" data-duration="16.904" data-track-index="1"></div>
+      <audio id="vo-03" src="assets/voice/03-同一个形状.wav" data-start="27.728" data-duration="16.404" data-track-index="10" data-volume="1"></audio>
+      <!-- 04 先看日志 -->
+      <div id="el-frame-04" class="scene" data-composition-id="frame-04" data-composition-src="compositions/frames/frame-04.html" data-start="44.632" data-duration="25.597" data-track-index="0"></div>
+      <audio id="vo-04" src="assets/voice/04-先看日志.wav" data-start="44.632" data-duration="25.097" data-track-index="10" data-volume="1"></audio>
+      <!-- 05 一个入口 -->
+      <div id="el-frame-05" class="scene" data-composition-id="frame-05" data-composition-src="compositions/frames/frame-05.html" data-start="70.229" data-duration="16.430" data-track-index="1"></div>
+      <audio id="vo-05" src="assets/voice/05-一个入口.wav" data-start="70.229" data-duration="15.930" data-track-index="10" data-volume="1"></audio>
+      <!-- 06 一棵树 -->
+      <div id="el-frame-06" class="scene" data-composition-id="frame-06" data-composition-src="compositions/frames/frame-06.html" data-start="86.659" data-duration="24.641" data-track-index="0"></div>
+      <audio id="vo-06" src="assets/voice/06-一棵树.wav" data-start="86.659" data-duration="24.141" data-track-index="10" data-volume="1"></audio>
+      <!-- 07 不用锁 -->
+      <div id="el-frame-07" class="scene" data-composition-id="frame-07" data-composition-src="compositions/frames/frame-07.html" data-start="111.300" data-duration="19.360" data-track-index="1"></div>
+      <audio id="vo-07" src="assets/voice/07-不用锁.wav" data-start="111.300" data-duration="18.860" data-track-index="10" data-volume="1"></audio>
+      <!-- 08 最软的一层 -->
+      <div id="el-frame-08" class="scene" data-composition-id="frame-08" data-composition-src="compositions/frames/frame-08.html" data-start="130.660" data-duration="20.180" data-track-index="0"></div>
+      <audio id="vo-08" src="assets/voice/08-最软的一层.wav" data-start="130.660" data-duration="19.680" data-track-index="10" data-volume="1"></audio>
+      <!-- 09 两套状态 -->
+      <div id="el-frame-09" class="scene" data-composition-id="frame-09" data-composition-src="compositions/frames/frame-09.html" data-start="150.840" data-duration="26.017" data-track-index="1"></div>
+      <audio id="vo-09" src="assets/voice/09-两套状态.wav" data-start="150.840" data-duration="25.517" data-track-index="10" data-volume="1"></audio>
+      <!-- 10 五个刻度 -->
+      <div id="el-frame-10" class="scene" data-composition-id="frame-10" data-composition-src="compositions/frames/frame-10.html" data-start="176.857" data-duration="30.926" data-track-index="0"></div>
+      <audio id="vo-10" src="assets/voice/10-五个刻度.wav" data-start="176.857" data-duration="29.726" data-track-index="10" data-volume="1"></audio>
+
+      <!-- captions -->
+      <div id="el-captions" class="scene" data-track-kind="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="207.783" data-track-index="20"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      (function () {
+        var tl = window.__timelines["main"];
+        tl.to({}, { duration: 207.783 }, 0);
+      })();
+    </script>
+  </body>
+</html>

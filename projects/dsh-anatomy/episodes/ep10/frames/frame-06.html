@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-06 · 一棵树</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f6{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f6 *{box-sizing:border-box;margin:0;padding:0}
+        #f6 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f6 .plane{position:absolute;inset:0}
+
+        #f6 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f6 .chrome .r{color:var(--muted)}
+        #f6 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f6 .h{position:absolute;left:6cqw;top:13.6%;font-weight:800;font-size:4.8cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+
+        #f6 .node{position:absolute;font-family:'JB',monospace;font-size:1.9cqw;color:var(--text);
+          border-left:2px solid var(--line2);padding-left:1.0cqw;white-space:nowrap}
+        #f6 .root{left:47.6cqw;top:27.4%;border-left-color:var(--line2)}
+        #f6 .c1{left:27.4cqw;top:46.2%}
+        #f6 .c2{left:61.6cqw;top:46.2%}
+
+        #f6 .stem{position:absolute;left:47.8cqw;top:31.4%;width:1px;height:8.2cqh;background:var(--line2);transform-origin:50% 0}
+        #f6 .arm{position:absolute;top:39.6%;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f6 .arm-l{left:29.2cqw;width:18.6cqw}
+        #f6 .arm-r{left:47.8cqw;width:17.2cqw}
+        #f6 .drop{position:absolute;top:39.6%;width:1px;height:6.6cqh;background:var(--line2);transform-origin:50% 0}
+        #f6 .drop-l{left:29.2cqw}
+        #f6 .drop-r{left:65.0cqw}
+
+        #f6 .status{position:absolute;left:6cqw;top:57.4%;font-size:1.75cqw;color:var(--muted);white-space:nowrap}
+
+        #f6 .strip{position:absolute;left:6cqw;top:65.4%;width:66cqw;height:7.2cqh;border-top:1px solid var(--line2);
+          border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:1.6cqw;
+          font-family:'JB',monospace;font-size:1.6cqw;color:var(--text);white-space:nowrap}
+        #f6 .strip .first{color:var(--text)}
+
+        #f6 .verdict{position:absolute;left:6cqw;top:75.4%;font-weight:700;font-size:2.0cqw;letter-spacing:-.01em;
+          color:var(--paper);white-space:nowrap}
+
+        #f6 .cite{position:absolute;left:6cqw;top:81.2%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f6 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f6" data-composition-id="frame-06" data-width="1920" data-height="1080" data-duration="24.641">
+        <div id="f6-clip" class="clip" data-start="0" data-duration="24.641" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f6-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.10</span><span class="r">06 — 10</span></div>
+            <div class="rule" id="f6-rule"></div>
+
+            <div class="h" id="f6-h">一棵树</div>
+
+            <div class="node root" id="f6-root">lead</div>
+            <div class="stem" id="f6-stem"></div>
+            <div class="arm arm-l" id="f6-alm"></div>
+            <div class="arm arm-r" id="f6-arm"></div>
+            <div class="drop drop-l" id="f6-dl"></div>
+            <div class="drop drop-r" id="f6-dr"></div>
+            <div class="node c1" id="f6-c1">fact-check</div>
+            <div class="node c2" id="f6-c2">behavior-facts</div>
+
+            <div class="status" id="f6-status">running 只表示还活着</div>
+
+            <div class="strip" id="f6-strip"><span class="first">completed</span><span>·</span><span>aborted</span><span>·</span><span>error</span><span>·</span><span>max-tokens</span><span>·</span><span>refusal</span></div>
+
+            <div class="verdict" id="f6-verdict">结局是 stop reason，不是异常</div>
+
+            <div class="cite" id="f6-cite">packages/subagent/subagent/src/types.ts:250-264</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f6");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 子代理组成一棵树，根的名字固定是 lead。
+          tl.fromTo(q("#f6-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f6-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+          tl.fromTo(q("#f6-root"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, .7);
+
+          // 3.52 派活只拿回一个名字，拿不回它的产出。
+          tl.fromTo(q("#f6-stem"), { scaleY: 0 }, { scaleY: 1, duration: .4, ease: P }, 3.6);
+          tl.fromTo(q("#f6-alm"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 3.9);
+          tl.fromTo(q("#f6-arm"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 3.9);
+          tl.fromTo(q("#f6-dl"), { scaleY: 0 }, { scaleY: 1, duration: .3, ease: P }, 4.2);
+          tl.fromTo(q("#f6-dr"), { scaleY: 0 }, { scaleY: 1, duration: .3, ease: P }, 4.2);
+          tl.fromTo(q("#f6-c1"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .45, ease: P }, 4.3);
+          tl.fromTo(q("#f6-c2"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .45, ease: P }, 4.5);
+
+          // 7.28 列表里的 running，只表示它还活着，不表示做完。
+          tl.fromTo(q("#f6-status"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 7.4);
+
+          // 13.39 结局是 stop reason，五个值：完成、中止、错误、超 token、拒答。
+          tl.fromTo(q("#f6-strip"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 13.5);
+
+          // 21.09 结果照常返回，由工具层映射成失败。
+          tl.fromTo(q("#f6-verdict"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 21.2);
+
+          tl.fromTo(q("#f6-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 21.04);
+          tl.fromTo(q("#f6-prog"), { scaleX: 0 }, { scaleX: 1, duration: 24.641, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

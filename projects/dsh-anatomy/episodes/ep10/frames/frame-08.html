@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-08 · 最软的一层</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f8{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f8 *{box-sizing:border-box;margin:0;padding:0}
+        #f8 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f8 .plane{position:absolute;inset:0}
+
+        #f8 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f8 .chrome .r{color:var(--muted)}
+        #f8 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f8 .h{position:absolute;left:6cqw;top:14.6%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+
+        #f8 .logline{position:absolute;left:10cqw;top:34.2%;font-family:'JB',monospace;font-size:2.05cqw;
+          color:var(--accent);white-space:nowrap}
+
+        #f8 .chips{position:absolute;left:10cqw;top:48.6%;display:flex;gap:1.6cqw}
+        #f8 .chip{opacity:0;border:1px solid var(--line2);padding:1.3cqh 1.5cqw;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--text);white-space:nowrap}
+        #f8 .chip.q{border-color:var(--line2);color:var(--text)}
+
+        #f8 .gate{position:absolute;left:58.6cqw;top:44.6%;width:1px;height:18cqh;background:var(--line2);transform-origin:50% 0}
+        #f8 .gatelab{position:absolute;left:60.4cqw;top:50.6%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+
+        #f8 .verdict{position:absolute;left:6cqw;top:72.4%;font-weight:700;font-size:2.1cqw;letter-spacing:-.01em;
+          color:var(--paper);white-space:nowrap}
+
+        #f8 .cite{position:absolute;left:6cqw;top:81.2%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f8 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f8" data-composition-id="frame-08" data-width="1920" data-height="1080" data-duration="20.18">
+        <div id="f8-clip" class="clip" data-start="0" data-duration="20.18" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f8-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.10</span><span class="r">08 — 10</span></div>
+            <div class="rule" id="f8-rule"></div>
+
+            <div class="h" id="f8-h">最软的一层</div>
+
+            <div class="logline" id="f8-logline">'plan/mode': { active: boolean }</div>
+
+            <div class="chips" id="f8-chips">
+              <div class="chip">committed</div>
+              <div class="chip q">queued</div>
+              <div class="chip">cancelled</div>
+              <div class="chip">noop</div>
+            </div>
+
+            <div class="gate" id="f8-gate"></div>
+            <div class="gatelab" id="f8-gatelab">pre-step · 轮内唯一追加点</div>
+
+            <div class="verdict" id="f8-verdict">只改提示词，不改权限</div>
+
+            <div class="cite" id="f8-cite">packages/plan/plan-mode/src/index.ts:49-56</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f8");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var qa = function (s) { return root.querySelectorAll(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 计划是最软的一层。
+          tl.fromTo(q("#f8-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f8-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 1.69 它的全部状态，就是一条日志：开，或者关。
+          tl.fromTo(q("#f8-logline"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .55, ease: P }, 1.8);
+
+          // 6.85 切换有四种结局：立即提交、排队、取消、无变化。
+          tl.to(qa("#f8-chips .chip"), { opacity: 1, duration: .4, ease: P, stagger: .18 }, 7.0);
+
+          // 11.97 轮次开着时只能排队，等到轮内 pre-step 才提交。
+          tl.fromTo(q("#f8-gate"), { scaleY: 0 }, { scaleY: 1, duration: .45, ease: P }, 12.1);
+          tl.fromTo(q("#f8-gatelab"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .45, ease: P }, 12.2);
+
+          // 16.40 它不改权限，只改下一轮提示词里的一段。
+          tl.fromTo(q("#f8-verdict"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 16.5);
+
+          tl.fromTo(q("#f8-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 16.58);
+          tl.fromTo(q("#f8-prog"), { scaleX: 0 }, { scaleX: 1, duration: 20.18, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-08"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

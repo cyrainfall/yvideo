@@ -1,0 +1,70 @@
+{
+  "video_key": "3d1a77fae4",
+  "title": "BRIEF — ep10《五个刻度》",
+  "sources": [
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/frame.md",
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/STORYBOARD.md",
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/AGENTS.md",
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/BRIEF.md",
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/CONTENT.md",
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/FACTS.md",
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/SCRIPT.md",
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/content-lock.json",
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/meta.json",
+    "/Users/cyx/repo/yvideo/projects/ep10-五个刻度/script-lock.json"
+  ],
+  "keywords_matched": [
+    "源码",
+    "代码",
+    "文件",
+    "目录",
+    "分析"
+  ],
+  "motif": {
+    "id": "concurrency",
+    "name": "并发与调度"
+  },
+  "props_kind": "conveyor",
+  "alternatives": [
+    {
+      "id": "session",
+      "name": "会话与上下文",
+      "score": 66
+    },
+    {
+      "id": "tools-permission",
+      "name": "工具与权限",
+      "score": 41
+    },
+    {
+      "id": "events-stream",
+      "name": "事件与流",
+      "score": 40
+    }
+  ],
+  "scene": "glowing conveyor lines and parallel light tracks behind her, dark industrial space, blue energy pulses, floating parallel light bars, near-black background, single deepseek blue rim light, warm white highlights, high contrast, cinematic",
+  "pose": "side_glance",
+  "pose_tags": "upper body, side view, glancing back at viewer, calm expression",
+  "palette": "tech-dark",
+  "warm": 1.0,
+  "side": "left",
+  "char_ratio": 0.45,
+  "denoise": 0.62,
+  "width": 1280,
+  "height": 720,
+  "out_width": 1920,
+  "out_height": 1080,
+  "seed": 104679099,
+  "text_zone": {
+    "side": "right",
+    "width_pct": 42,
+    "safe_margin_pct": 6,
+    "colors": {
+      "accent": "#4D6BFE",
+      "text": "#EDEAE3",
+      "muted": "#9BA2AD"
+    },
+    "note": "标题叠在暗区一侧；颜色取自本期视频 frame.md 的强调色与暖白字色"
+  },
+  "why": "内容命中母题「并发与调度」（多执行者、任务图、修订号）；conveyor 从未用过，与 EP08 events-stream / EP09 plugins 不同；side=left 与最近两期（均 right）交替。"
+}

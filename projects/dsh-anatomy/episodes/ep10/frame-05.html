@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-05 · 一个入口</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+
+        #f5{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f5 *{box-sizing:border-box;margin:0;padding:0}
+        #f5 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f5 .plane{position:absolute;inset:0}
+
+        #f5 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f5 .chrome .r{color:var(--muted)}
+        #f5 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%}
+
+        #f5 .h{position:absolute;left:6cqw;top:14.6%;font-weight:800;font-size:5.0cqw;letter-spacing:-.045em;
+          color:var(--text);white-space:nowrap}
+
+        #f5 .entry{position:absolute;left:10cqw;top:39.6%;width:28cqw;height:8.6cqh;border:1px solid var(--line2);
+          display:flex;align-items:center;justify-content:center;font-family:'JB',monospace;font-size:1.9cqw;
+          color:var(--text);white-space:nowrap}
+
+        #f5 .diamond{position:absolute;left:45.4cqw;top:41.4%;width:4.6cqh;height:4.6cqh;border:1px solid var(--accent);
+          transform:rotate(45deg)}
+        #f5 .k{position:absolute;left:40.4cqw;top:33.4%;font-size:1.8cqw;color:var(--text);white-space:nowrap}
+
+        #f5 .vline{position:absolute;left:46.7cqw;width:1px;background:var(--line2);transform-origin:50% 0}
+        #f5 .v-up{top:30.4%;height:10.2cqh}
+        #f5 .v-dn{top:52.2%;height:10.2cqh}
+        #f5 .hline{position:absolute;height:1px;background:var(--line2);transform-origin:0 50%}
+        #f5 .h-up{left:46.7cqw;top:30.4%;width:16cqw}
+        #f5 .h-dn{left:46.7cqw;top:62.4%;width:16cqw}
+        #f5 .link{position:absolute;left:38.2cqw;top:43.9%;width:6.8cqw;height:1px;background:var(--line2);transform-origin:0 50%}
+
+        #f5 .path{position:absolute;left:64.4cqw;font-size:2.0cqw;color:var(--text);white-space:nowrap}
+        #f5 .pu{top:27.6%}
+        #f5 .pd{top:62.0%}
+
+        #f5 .quip{position:absolute;left:6cqw;top:72.4%;font-weight:700;font-size:2.2cqw;letter-spacing:-.01em;
+          color:var(--paper);white-space:nowrap}
+
+        #f5 .cite{position:absolute;left:6cqw;top:81.2%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--muted);white-space:nowrap}
+        #f5 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f5" data-composition-id="frame-05" data-width="1920" data-height="1080" data-duration="16.43">
+        <div id="f5-clip" class="clip" data-start="0" data-duration="16.43" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f5-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.10</span><span class="r">05 — 10</span></div>
+            <div class="rule" id="f5-rule"></div>
+
+            <div class="h" id="f5-h">一个入口</div>
+
+            <div class="entry" id="f5-entry">startActivation</div>
+
+            <div class="k" id="f5-k">方法在不在</div>
+            <div class="diamond" id="f5-diamond"></div>
+
+            <div class="link" id="f5-link"></div>
+            <div class="vline v-up" id="f5-vu"></div>
+            <div class="hline h-up" id="f5-hu"></div>
+            <div class="vline v-dn" id="f5-vd"></div>
+            <div class="hline h-dn" id="f5-hd"></div>
+
+            <div class="path pu" id="f5-pu">本地可继续</div>
+            <div class="path pd" id="f5-pd">外部一次</div>
+
+            <div class="quip" id="f5-quip">方法存在，就是路由开关</div>
+
+            <div class="cite" id="f5-cite">packages/subagent/subagent/src/index.ts:274-299</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f5");
+          if (!root) return;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 回到栈顶。
+          tl.fromTo(q("#f5-rule"), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: P }, 0);
+          tl.fromTo(q("#f5-h"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: P }, .1);
+
+          // 1.02 委派只有一个入口。
+          tl.fromTo(q("#f5-entry"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 1.1);
+
+          // 3.03 本地可继续的和外部一次的，走同一个函数。
+          tl.fromTo(q("#f5-link"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 3.1);
+          tl.fromTo(q("#f5-k"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 3.2);
+          tl.fromTo(q("#f5-diamond"), { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .5, ease: P }, 3.2);
+
+          // 7.15 分岔不看配置，看方法在不在。
+          tl.fromTo(q("#f5-vu"), { scaleY: 0 }, { scaleY: 1, duration: .45, ease: P }, 7.2);
+          tl.fromTo(q("#f5-hu"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 7.55);
+          tl.fromTo(q("#f5-vd"), { scaleY: 0 }, { scaleY: 1, duration: .45, ease: P }, 7.7);
+          tl.fromTo(q("#f5-hd"), { scaleX: 0 }, { scaleX: 1, duration: .4, ease: P }, 8.05);
+          tl.fromTo(q("#f5-pu"), { opacity: 0 }, { opacity: .55, duration: .4, ease: P }, 7.8);
+          tl.fromTo(q("#f5-pd"), { opacity: 0 }, { opacity: .55, duration: .4, ease: P }, 8.1);
+
+          // 10.62 有准备可继续的那个方法，走本地。
+          tl.to(q("#f5-pu"), { opacity: 1, duration: .35, ease: P }, 10.7);
+
+          // 13.54 只有启动方法的，走外部一次。
+          tl.to(q("#f5-pd"), { opacity: 1, duration: .35, ease: P }, 13.6);
+          tl.fromTo(q("#f5-quip"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: P }, 13.9);
+
+          tl.fromTo(q("#f5-cite"), { opacity: 0 }, { opacity: 1, duration: .4, ease: P }, 12.83);
+          tl.fromTo(q("#f5-prog"), { scaleX: 0 }, { scaleX: 1, duration: 16.43, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

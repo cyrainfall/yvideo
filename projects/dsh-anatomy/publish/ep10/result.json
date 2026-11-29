@@ -1,0 +1,30 @@
+{
+  "bvid": "BV1cA1jzLEGi",
+  "aid": 117698696642908,
+  "url": "https://www.bilibili.com/video/BV1cA1jzLEGi",
+  "tid": 231,
+  "human_type2": 1012,
+  "declaration_id": 1,
+  "cover": "https://archive.biliimg.com/bfs/archive/ebd92a1f74c7d8a0cf22f3b7d5e1ccc7c5f1e521.png",
+  "upload_filename": "n261129a2qfqm75n8thql2opgr25ei9q",
+  "cid": 44020203547,
+  "submitted_at": "2026-11-29T16:08+08:00",
+  "state_after_submit": "开放浏览",
+  "duration_reported": 208,
+  "tags": [
+    "DeepSeek",
+    "DeepSeek Harness",
+    "源码解析",
+    "TypeScript",
+    "多智能体",
+    "Agent",
+    "架构设计",
+    "插件系统",
+    "程序员",
+    "知识分享"
+  ],
+  "title": "拆开 DSH EP10：一台机器的五个刻度｜委派、团队、计划、目标、待办，原来是一条栈",
+  "video_bytes": 23877605,
+  "checked_at": "2026-11-29T16:26:06+08:00",
+  "state_checked": "开放浏览"
+}

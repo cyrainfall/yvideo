@@ -1,0 +1,37 @@
+拆开 DSH · 第二季第四集。EP09 讲完「拆得干净」，这一集把镜头转向干活的：一个 agent 怎么变成一队 agent？
+
+这一集只回答一个问题：委派、团队、计划、目标、待办——是五个功能，还是一台机器？
+
+· 一条栈：委派决定谁执行，团队决定多个执行者怎么共享任务，计划约束当前这一轮，目标约束跨轮；待办不占一层，它是贯穿全栈的一本小账。
+· 同一个形状：五者都是「日志事件是唯一真相 → 投影是读模型 → 准入发生在步骤边界」。状态没生效，先问它落在哪一格。
+· 五档硬度：委派靠身份与容量、团队靠 revision 比较并设置与无环依赖、目标靠修订号与轮次预算——这三档是硬的；计划只有一行 plan/mode 日志，硬限制在沙箱与审批；待办整表替换、last-write-wins，最软。把软的一档当硬闸门，是这一集要拆掉的主要误解。
+· 委派：只有 startActivation 一个入口；prepareContinuable 方法在不在就是路由开关——带它走本地可继续，只有 start 走外部一次。子级失败不是异常，结局是 stop reason（completed / aborted / error / max-tokens / refusal）。
+· 团队：每条任务存完整快照，revision 每次获准变更 +1，提交带期望值，对不上就拒绝；blockedBy 必须无环；writeScopes 只是提示，重叠只产生警告。
+· 计划：切换有四种结局（committed / queued / cancelled / noop），轮内只排队，轮内 pre-step 才是唯一追加点；它只改提示词，不改权限。
+· 目标：持久阶段（active / paused / blocked / complete）叠一层进程本地 activation——日志里有 goal/change，没有 activation 变更，因为它永不落盘；blocked 是唯一「因问题而停」的持久状态。
+· 待办：刻意最小——只有 content 与三态 status，没有 id，每次整表替换。
+· 现场：本机 437 份会话日志（其中 264 份子代理会话）里数事件——子代理目录 278、待办写入 99、团队任务 33、目标变更 30、计划模式 0；做这集时真开了两个子代理，list_agents 两次快照里后一个从 running 变 inactive。
+
+屏幕上的出处（HEAD d98f5d6851）：
+packages/core/session/src/known-event-types.ts:42,52,63-64,71-72
+packages/subagent/subagent/src/index.ts:274-299
+packages/subagent/subagent/src/types.ts:250-264
+packages/team/agent-team/src/task-board.ts:129-134
+packages/team/agent-team/src/task-view.ts:36-57
+packages/plan/plan-mode/src/index.ts:49-56,227-247,453-471
+packages/goal/goal/src/types.ts:43-49,64-66,97-98
+packages/todo/tool-todo/src/types.ts:17-28
+
+时间轴
+00:00 五个名字
+00:12 一条栈
+00:27 同一个形状
+00:44 先看日志
+01:10 一个入口
+01:26 一棵树
+01:51 不用锁
+02:10 最软的一层
+02:30 两套状态
+02:50 五个刻度
+
+封面角色：DeepSeek 鲸鱼娘；原型上善无形「溟月」、女仆装二创 ZipZipPipe，CC BY-NC-SA 4.0。

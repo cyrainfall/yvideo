@@ -1,0 +1,21 @@
+编排事件普查 · 本机会话日志
+会话文件：437 份（解压失败 0 份，其中子代理会话 264 份）
+目录：/Users/cyx/.dsh/sessions
+时间：2026-11-29T15:08:17+08:00
+
+事件                             次数       出现的会话数
+subagent/descriptor           264          264
+subagent/catalog              278          107
+team/task                      33            3
+team/mode                       1            1
+plan/mode                       0            0
+goal/change                    30           13
+todo/write                     99           26
+
+goal/activation-changed：0 次
+  （不是 session 事件——它由 ctx.emit 发出，进程内实时推送，永不落盘）
+
+team/task 样本（只抽结构字段，不打印任务正文）：
+  {"blockedBy": [], "id": "task-1", "revision": 1, "status": "pending", "type": "team/task", "writeScopes": [".agents/skills/bilibili-skills"]}
+goal/change 样本：
+  {"hasActivationField": false, "operation": "create", "phase": "active", "revision": 1, "roundsStarted": 0, "type": "goal/change"}

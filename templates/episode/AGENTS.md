@@ -180,6 +180,16 @@ make content-approve # 确认这一版（写 content-lock.json）；之后再改
    引导小字、图例编号要么先进清单，要么 `data-layout-ignore`。
 3. `<br>`（非自闭合）**不切块**——想分两块就写两个 div，别指望换行。
 
+### 帧内动效：多目标用 querySelectorAll
+
+`frame-NN.html` 里的 `q()` 是 `querySelector`，**只返回一个元素**。一组元素一起动
+（stagger、整组淡入）必须用 `querySelectorAll`；写成 `q()` 不会报错，只会静默地
+只动第一个——而 CSS 里已置 `opacity:0` 的其余元素就永远不出现。
+
+`fromTo` 的初始态也一律写进 CSS，不要依赖 stagger 的 immediateRender：否则第一个目标
+进了动画、其余保持出厂态，画面会在帧开头「提前亮」。这两个症状 hyperframes check 都不报，
+只有在验收包的**开头连拍**里看得见。
+
 ### 帧内时间码注释（G8）
 
 `frame-NN.html` 里写 `// 12.80 某句旁白` 当锚点是可以的，但**它不是生成物、没人替你更新**：
