@@ -22,7 +22,8 @@ cd projects/ep08-<标题>
 | # | 命令 | 期望输出（实测样例） |
 |---|---|---|
 | 0 | `make readonly` | `✓ 旁白读法全部通过` / `✓ selftest 通过`（写 SCRIPT 之后跑） |
-| 0.5 | **人审 SCRIPT.md** → `make script-approve` | §7.3 的「脚本定稿」节点：人逐句过目按 y；没签或改稿后没重签，narrate 直接拒绝（EP09 的教训，见 corrections.md） |
+| 0.4 | `make readability-stub` → 子智能体用 `/feynman-perspective` 写 `READABILITY.md` → `make readability-check` | **费曼审阅**：「讲不明白就是没搞明白」。审阅指纹绑在 SCRIPT.md 上，改一句稿审阅即作废；`make readability` 打印要发给子智能体的整段指令 |
+| 0.5 | **人审 SCRIPT.md** → `make script-approve` | §7.3 的「脚本定稿」节点：人逐句过目按 y；没签或改稿后没重签，narrate 直接拒绝（EP09 的教训，见 corrections.md）。**前置 readability-check**：没做过费曼审阅，人签也会被拦 |
 | 1 | `make narrate` | `frame 1: 1 句 → 1.78s  01-<标题>.wav` + `✓ 3 帧，旁白总时长 4.00s` |
 | 2 | `make captions` | 依次 voice_build → timing → index_build → captions_build；`✓ index.html：3 帧，总时长 6.201s` |
 | 3 | `make frames` | `+ frame-02.html 1.62s 第二帧` / `~ frame-01.html DUR → 2.283s` |

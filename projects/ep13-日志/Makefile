@@ -13,7 +13,7 @@ MODE  ?= line
 # 仓库级共享工具：一集一工程，tools/ 只有一份（在仓库根）
 TOOLS ?= ../../tools
 
-.PHONY: help verify readonly chain narrate script-gate script-approve script-status timing index frames captions listen asr check check-full preview render review review-check delivery content content-approve content-status stills cover cover-check
+.PHONY: help verify readonly chain narrate readability-stub readability readability-check readability-status script-gate script-approve script-status timing index frames captions listen asr check check-full preview render review review-check delivery content content-approve content-status stills cover cover-check
 
 help:
 	@echo "make verify    全部闸门：读法 + 多音字 + 链路 G1–G8 + hyperframes check"
@@ -43,7 +43,7 @@ help:
 	@echo "改一句文案的正确顺序：make narrate && make timing && make captions && make verify"
 
 ## ── 闸门 ──────────────────────────────────────────────
-verify: readonly chain check
+verify: readonly readability-check chain check
 	@echo "✓ 全部闸门通过"
 
 readonly:
@@ -94,7 +94,24 @@ cover-check:
 script-gate:
 	@python3 $(TOOLS)/script_lock.py require
 
-script-approve:
+
+## ── 费曼审阅（SCRIPT 定稿后、人签之前）────────────────
+# 讲不明白就是没搞明白。旁白稿出来后先用 /feynman-perspective 子智能体审一遍「外行能不能看懂」，
+# 审阅结果指纹绑在 SCRIPT.md 上：改一句稿，审阅即作废，人签也被拦。
+readability-stub:
+	@python3 $(TOOLS)/readability_gate.py stub
+
+readability:
+	@python3 $(TOOLS)/readability_gate.py prompt
+
+readability-check:
+	@python3 $(TOOLS)/readability_gate.py check
+
+readability-status:
+	@python3 $(TOOLS)/readability_gate.py status
+
+# 人签之前先过审阅：没审过、或审的是旧版 SCRIPT，approve 直接拒绝。
+script-approve: readability-check
 	@python3 $(TOOLS)/script_lock.py approve
 
 script-status:

@@ -52,6 +52,9 @@ G7 让错误的位置根本不出现。老工程用 `python3 ../../tools/migrate
 make readonly   # 读法 + 多音字 + 断言 + 自检（秒级，改稿时反复跑）
 make chain      # G1–G8：旁白覆盖 / 新鲜度 / 音轨 / 帧时长 / 时间轴 / 生成物指纹
                 #        + G9–G11：屏上内容（清单 ↔ HTML / 出处回链 / 确认未作废）
+make readability-stub   # SCRIPT 定稿后：生成 READABILITY.md 骨架（指纹绑 SCRIPT.md）
+make readability        # 打印要发给子智能体的整段指令（加载 /feynman-perspective）
+make readability-check  # 费曼审阅闸门：没审 / 审的是旧版 / 四道必答题没答 → 红
 make content    # 只跑屏上内容闸门（改内容时秒级反复用）
 make content-approve  # 确认这一版屏上内容（写 content-lock.json，改稿即作废）
 make stills     # 每帧静帧（只截图不编码，十几秒）——配音之前先看这一屏
@@ -78,6 +81,24 @@ make delivery   # 「已交付」表 vs publish/*/result.json 全表对账
 `make verify-all` / `make list` / `make gc`（磁盘体检，默认只报告）。
 
 **开一集的完整流程与每步期望输出**见 `doc/START-EPISODE.md`（实测推演产物）。
+
+### 费曼审阅是硬节点，不是建议
+
+`SCRIPT.md` 定稿后的第一件事不是送人签，是**让没写过代码的人听一遍**：
+
+```bash
+make readability-stub   # 骨架：当前 SCRIPT 指纹 + 四道必答题
+make readability        # 整段指令，贴给 subagent；它加载 /feynman-perspective 审阅
+make readability-check  # 判据：文件在 / 审的是这一版 / 四道必答题答了 / 改稿建议不是空壳
+```
+
+`make script-approve` 前置 `readability-check`——**没审过，人签也签不了**。改一句旁白，
+指纹对不上，审阅作废，必须重审。
+
+判据只有一条：**讲不明白，就是没搞明白**。而「外行卡在哪」这件事，写稿的人自己看不出来——
+EP13 就是这么漏过去的：稿子里「逻辑上没收尾」被读成 mòshōu、「只往后长」读成 cháng，
+写的时候完全没觉得有问题。闸门 `tools/readability_gate.py` 判不了审阅好不好，
+它只保证「有人站在外行的位置上认真读过这一版」。
 **配音怎么调**见 `doc/配音指导.md`。
 
 ## 验收包（`make review`）

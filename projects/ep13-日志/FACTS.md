@@ -82,7 +82,7 @@
 
 | 收据 | 内容 | 重跑 |
 |---|---|---|
-| `capture.txt` | 同一份快照的三种读法：完整 239 帧 / 537 行；砍 7 字节 → 1 帧校验失败、238 帧 535 行；丢掉最后一个完整帧 → 238 帧 535 行、0 失败。头部是 `version: 4`，`turn/start` 1 条、`turn/end` 0 条；50 条 `delivery-accepted`，最后 `throughSeq` 533 | `sh demo/receipts-s2/E07-log/capture.sh` |
+| `capture.txt` | 同一份快照的三种读法：完整 306 帧 / 662 行；砍 7 字节 → 1 帧校验失败、305 帧 660 行；丢掉最后一个完整帧 → 305 帧 660 行、0 失败。**两种砍法结果完全相同（660 行，前面一条不少）**——这是「能读到哪是算得出来的」那半句的证据。头部是 `version: 4`，`turn/start` 1 条、`turn/end` 0 条；66 条 `delivery-accepted`，最后 `throughSeq` 658 | `sh demo/receipts-s2/E07-log/capture.sh` |
 | `sources.txt` | 本集引用的每一行代码/文档，按行号从仓库取一次（含 `SESSION_FORMAT_VERSION = 4`、`200`、相邻链报错句、`unknown-state`、水位三个条件） | `sh demo/receipts-s2/E07-log/sources.sh` |
 | `README.md` | 快照 sha256 与来源路径；拷贝跑完即删，不留在仓库 | — |
 

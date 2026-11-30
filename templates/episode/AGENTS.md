@@ -133,6 +133,21 @@ G6 会在 `make chain` 里校验：手改或漏跑都会红。G7 校验这些生
 
 ### 脚本定稿是人工节点（§7.3）——配音前人签
 
+### 写完之后先过费曼审阅，再送人签
+
+`SCRIPT.md` 定稿后的第一件事不是送签，是**让没写过代码的人听一遍**：
+
+```bash
+make readability-stub   # 生成 READABILITY.md 骨架（带当前 SCRIPT 指纹与四道必答题）
+make readability        # 打印要发给子智能体的整段指令，整段贴给 subagent
+                        #   让它加载 /feynman-perspective 技能审阅，产出覆写 READABILITY.md
+make readability-check  # 判据：文件在不在、审的是不是这一版、四道必答题答没答
+```
+
+`make script-approve` **前置 readability-check**：没审过、或审的是旧版 SCRIPT，人签直接被拒。
+改一句旁白，审阅指纹就对不上——必须重审。这不是形式：判据只有一条，
+**讲不明白就是没搞明白**；而「读者卡在哪」这件事，写稿的人自己看不出来。
+
 `make narrate` 前置 `script-gate`：`SCRIPT.md` 没被 `make script-approve` 签过、
 或签过之后又改了稿，配音一律拒绝。这不是仪式——旁白是人审校链路上**最便宜的拦截点**
 （改稿只重配改的句子），烧完 GPU 才发现稿子不对才是最贵的。

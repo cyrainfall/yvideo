@@ -67,6 +67,36 @@ def make_project(dst: Path) -> Path:
     (dst / "SCRIPT.md").write_text(
         f"# 自测夹具\n\n## Frame 1 — 第一帧\n\n{SENT1}\n\n## Frame 2 — 第二帧\n\n{SENT2}\n",
         encoding="utf-8")
+    # 费曼审阅：夹具默认是「已审且指纹对得上」的绿态，用例各自把它弄坏
+    from hashlib import sha256 as _sha
+    _sc = _sha((dst / "SCRIPT.md").read_bytes()).hexdigest()[:10]
+    (dst / "READABILITY.md").write_text(f"""# READABILITY · 夹具
+
+审阅对象：SCRIPT.md @ {_sc}
+
+## 结论
+
+外行听完能复述出一件事。
+
+## 逐帧卡点
+
+- F1 第一帧：没有卡点。
+
+## 三个必答
+
+1. 命名 ≠ 理解：没有裸标识符。
+2. 演示 > 论证：有画面。
+3. 术语预算：零个新词。
+
+## 改稿建议
+
+- 无需改稿：夹具稿子只有两句，没有可删的地方。
+
+## 我不确定的
+
+- 观众画像。
+""", encoding="utf-8")
+
     for name in ("01-fixture.wav", "02-fixture.wav"):
         (dst / "assets" / "voice" / name).write_bytes(wav(0.5))
 
@@ -256,6 +286,30 @@ def poly_hard(d: Path) -> None:
     edit(d / "SCRIPT.md", SENT1, "重载这个插件。")
 
 
+
+# ── 费曼审阅闸门 ──────────────────────────────────────
+def readability_none(d: Path) -> None:
+    """没有 READABILITY.md：还没审过。"""
+    p = d / "READABILITY.md"
+    if p.exists():
+        p.unlink()
+
+
+def readability_stale(d: Path) -> None:
+    """审过，但之后改了 SCRIPT.md：审阅已作废。"""
+    p = d / "READABILITY.md"
+    p.write_text(p.read_text(encoding="utf-8"), encoding="utf-8")
+    edit(d / "SCRIPT.md", SENT1, "这句话被改过了。")
+
+
+def readability_empty(d: Path) -> None:
+    """有文件、指纹也对，但「改稿建议」是空骨架：等于没审。"""
+    p = d / "READABILITY.md"
+    txt = p.read_text(encoding="utf-8")
+    head, _, tail = txt.partition("## 改稿建议")
+    _, _, rest = tail.partition("\n## ")
+    p.write_text(head + "## 改稿建议\n\n（待填）\n\n## " + rest, encoding="utf-8")
+
 def poly_mei(d: Path) -> None:
     edit(d / "SCRIPT.md", SENT1, "这个是逻辑上没收尾。")
 
@@ -387,6 +441,14 @@ CASES: list[dict] = [
      "mutate": poly_mei, "exit": 1, "text": "需改写"},
     {"name": "多音字：复听档不阻断", "tool": ["tools/polyphone_check.py", "--strict"],
      "mutate": poly_listen, "exit": 0, "text": "复听"},
+    {"name": "审阅：没审过就签", "tool": ["tools/readability_gate.py", "check"],
+     "mutate": readability_none, "exit": 1, "text": "费曼审阅"},
+    {"name": "审阅：改了稿没重审", "tool": ["tools/readability_gate.py", "check"],
+     "mutate": readability_stale, "exit": 1, "text": "审阅已作废"},
+    {"name": "审阅：改稿建议是空壳", "tool": ["tools/readability_gate.py", "check"],
+     "mutate": readability_empty, "exit": 1, "text": "空骨架"},
+    {"name": "审阅：齐全放行", "tool": ["tools/readability_gate.py", "check"],
+     "mutate": None, "exit": 0, "text": "费曼审阅有效"},
     {"name": "交付表：已发布没列", "tool": ["tools/delivery_table.py"], "mutate": delivery_missing,
      "exit": 1, "text": "没有它"},
     {"name": "交付表：bvid 不符", "tool": ["tools/delivery_table.py"], "mutate": delivery_bvid,

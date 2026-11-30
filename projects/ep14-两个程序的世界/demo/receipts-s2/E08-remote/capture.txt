@@ -1,0 +1,43 @@
+# Remote 调用收据 — 对运行中的 DSH Host 发真调用，只记结构不记内容
+# base http://100.64.0.2:3080
+# taken 2026-11-30T13:14:34.716Z
+
+## 0 · 没带 cookie 的裸调用
+  POST /api/session/list（无 cookie）
+    → 401 non-json  unauthorized
+
+# 认证：GET /?token=… → 303（拿到 1 张 cookie）
+
+## 1 · 一元调用：真拿回一个值
+  session/list
+    → 200 ok  value=object keys=items
+    （后续调用用的 sessionId：列表第一条）
+
+## 2 · 复杂对象过 wire：Host 签名收 Agent，Client 只发 agentId
+  fileReferences/list  agentId=真实值  query="tools/co"
+    → 200 ok  value=array(4)
+  fileReferences/list  agentId=全零 UUID（lookup 解析不到）
+    → 200 error.code=session/not-found  details.keys=sessionId
+
+## 3 · 失败面收敛：同一个信封，不同的码
+  缺参数  session/state { }
+    → 200 error.code=gateway/arguments-invalid  details.keys=endpoint
+  多参数  session/state { request, extra }
+    → 200 error.code=gateway/arguments-invalid  details.keys=endpoint
+  类型错  session/state { request: { sessionId: 123 } }
+    → 200 error.code=gateway/input-invalid  details.keys=endpoint,field
+  端点与方法不符  POST /api/session/state + method=session/list
+    → 200 error.code=gateway/bad-request  details.keys=issues
+  信封本身不合法（少 type/rpcId/method）
+    → 200 error.code=gateway/bad-request  details.keys=issues
+
+## 4 · 不是 Remote 的东西不冒充 Remote：不存在的端点直接 404
+  POST /api/session/nosuch
+    → 404 non-json  not found
+
+## 5 · 流走另一个通道：同一个 /api 上的 WebSocket
+  GET /api/remote.mux  Upgrade: websocket
+    → 101
+  GET /api/remote.mux  无 cookie
+    → 401
+

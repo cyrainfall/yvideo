@@ -1,0 +1,320 @@
+# sources — DSH 仓库 /Users/cyx/repo/deepseek-harness
+# HEAD d98f5d6851   taken 2026-11-30T13:32:19Z
+
+## census · 所有上屏数字的算法
+
+### C1 · 两个 program 各有多少文件
+$ ./node_modules/.bin/tsc -p tsconfig.host.json --listFilesOnly | wc -l
+    8541
+$ ./node_modules/.bin/tsc -p tsconfig.client.json --listFilesOnly | wc -l
+    3515
+
+### C2 · 源码里的 @Remote 装饰器行（只数有 src 的包，排除 typert 自身）
+decorators=264 packages=44 stream_decorators=31
+
+### C3 · 生成物里的端点（只数仍有 src 的包）
+endpoints=264 packages=44 stream=31 unary=233
+stale_packages=4
+  stale: packages/api/account-controller  endpoints=11
+  stale: packages/document/office-to-pdf  endpoints=2
+  stale: packages/experimental/action-cards  endpoints=1
+  stale: packages/experimental/plugin-recommendations  endpoints=1
+orphan_endpoints=15
+all_endpoints=279
+
+### C4 · @RemoteScope 在 src 里有几处
+# src 里真正的装饰器（排除测试与注释）：
+       1
+# 全仓库（含测试与 fixture）共：
+      28
+# 那一条 src 命中是什么：
+packages/typert/generator/src/analyzer.ts:1443:   * Read the options object of `@Remote` or `@RemoteScope`. `resources`
+
+### C5 · 错误码：总数、域数、每域分布
+codes=109 domains=22
+per_domain=agent-preset:4 credential:1 directory-picker:4 document-render:1 gateway:24 job:1 llm:1 pairing:1 plan:3 plugin-manager:3 plugin-market:8 remote-access:1 remote-connection:5 schedule:2 session:18 session-status:2 settings:2 speech:2 subagent:7 terminal:4 workspace:5 workspace-file:10
+gateway_codes=24
+
+### C6 · TypertLookupMap 一共几个键
+$ grep -rn "interface TypertLookupMap" --include=*.ts packages/*/*/src/
+packages/api/workspace-files/src/index.ts:93:  interface TypertLookupMap {
+packages/core/agent/src/types.ts:29:  interface TypertLookupMap {
+packages/core/session/src/index.ts:98:  interface TypertLookupMap {
+packages/typert/protocol/src/types.ts:38:export interface TypertLookupMap {}
+# 逐个列出 merge 进去的键：
+  key agent  <- packages/core/agent/src/types.ts
+  key session  <- packages/core/session/src/index.ts
+  key workspaceFileScope  <- packages/api/workspace-files/src/index.ts
+keys=3
+
+### C7 · 生成器禁令的测试跑一遍
+$ ./node_modules/.bin/vitest run packages/typert/generator/tests/remote-model.spec.ts -t rejects
+ Test Files  1 passed (1)
+      Tests  45 passed | 11 skipped (56)
+
+## lines · 表 A–H 引用的原文
+
+### 表 A · 两个程序
+--- tsconfig.json:5-8
+  // resolves workspace imports through this file. `files: []` keeps it
+  // program-less, so the host/client cordis Context merges never meet.
+  // NEVER add include/files entries, and NEVER flatten this solution into a
+  // single ts.Program (scripts seed tsconfig.host.json or tsconfig.client.json).
+--- tsconfig.host.json:2-4
+  // Host aggregate (one of the two check units; see tsconfig.json). packages/client
+  // type-checks in tsconfig.client.json: the two sides merge cordis Context under
+  // the same keys, one program cannot see both.
+--- scripts/typert-faces.ts:5
+export const WORKSPACE_TYPERT_FACES = ['host'] as const
+--- analyzer.ts:374-384（逐 face 建 program，按 face 选 aggregate）
+        const aggregatePath = resolve(this.options.root, face === 'host' ? this.options.hostConfig : this.options.clientConfig)
+        const aggregate = this.caches.aggregate(aggregatePath)
+        const rootNames = [...new Set(registrations.flatMap(registration => registration.config.parsed.fileNames))]
+        const options: ts.CompilerOptions = {
+          ...aggregate.options,
+          composite: false,
+          incremental: false,
+          noEmit: true,
+        }
+        const host = this.caches.programHost(face, options)
+        const program = ts.createProgram({ rootNames, options, host })
+
+### 表 B · @Remote
+--- packages/typert/protocol/src/index.ts:278-296
+ * Mark one public instance method as a direct Remote invocation.
+ * @param _method - decorated method; retained only by the class itself.
+ * @param context - standard decorator context used to schedule private marking.
+ */
+export function Remote<This extends object, Args extends unknown[], Result>(
+  _method: (this: This, ...args: Args) => Result,
+  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>,
+): void
+/**
+ * Mark one public instance method with an endpoint name.
+ * @param name - exported endpoint method.
+ * @returns a standard method decorator.
+ */
+export function Remote(name: string): RemoteMethodDecorator
+/**
+ * Mark one public instance method with endpoint, stream, or resource options.
+ * @param options - Remote options; each reader's parameters are inferred from the decorated method.
+ * @returns a standard method decorator.
+ */
+--- 端点写法 examples（session-controller 生成物 47 行）
+    'fileReferences/list': (agentId: SessionId, query: string, signal?: AbortSignal) => Promise<RemoteResult<FileReferenceCandidate[]>>
+
+### 表 C · 六条禁令
+--- analyzer.ts:1144p（泛型）
+      this.fail(method, 'generic Remote methods are not supported')
+--- analyzer.ts:1157p（标识符绑定）
+        this.fail(parameter, 'Remote parameters must use identifier bindings')
+--- analyzer.ts:1159p（rest）
+      if (parameter.dotDotDotToken !== undefined) this.fail(parameter, 'Remote parameters cannot be rest parameters')
+--- analyzer.ts:1160p（默认值）
+      if (parameter.initializer !== undefined) this.fail(parameter, 'Remote parameters cannot have default values')
+--- analyzer.ts:1163,1172p（signal）
+      const authoredType = this.requiredType(parameter, parameter.type, 'parameter')
+      const cancellationName = parameter.name.text === 'signal'
+      const cancellationType = this.isGlobalAbortSignal(authoredType)
+      if (cancellationName || cancellationType) {
+        if (!cancellationName || !cancellationType) {
+          this.fail(parameter, 'Remote cancellation must use a parameter named signal with the global AbortSignal type')
+        }
+        if (parameterIndex !== method.parameters.length - 1) {
+          this.fail(parameter, 'Remote cancellation signal must be the final parameter')
+        }
+--- analyzer.ts:1198p（lookup）
+          this.fail(parameter, `non-JSON class parameter ${hostSymbol.name} requires a TypertLookupMap entry`)
+
+### 表 D · wire identity
+--- file-references.ts:34-37（Host 签名收 Agent）
+    agent: Agent,
+    query: string,
+    signal: AbortSignal,
+  ): Promise<FileReferenceCandidate[]> {
+--- typert.remote-client.d.ts:47（Client 签名收 agentId）
+    'fileReferences/list': (agentId: SessionId, query: string, signal?: AbortSignal) => Promise<RemoteResult<FileReferenceCandidate[]>>
+--- typert.remote-client.d.ts:86（描述符只有两个字段）
+  readonly 'fileReferences/list': TypertRemoteMethod<{ readonly 'agentId': SessionId; readonly 'query': string }, FileReferenceCandidate[]>
+--- protocol/src/types.ts:38-41（默认空的 lookup 表）
+export interface TypertLookupMap {}
+
+/** Merge-extensible scoped Context declarations. */
+export interface TypertContextMap {}
+--- core/agent/src/types.ts:28-36（键 agent）
+declare module '@deepseek-ai/dsh-typert-protocol' {
+  interface TypertLookupMap {
+    agent: TypertLookup<Agent, SessionId>
+  }
+
+  interface TypertContextMap {
+    /** Agent Context identity shared by Host and Client adapters. */
+    agent: TypertContext<SessionId>
+  }
+--- core/session/src/index.ts:97-101（键 session）
+declare module '@deepseek-ai/dsh-typert-protocol' {
+  interface TypertLookupMap {
+    session: TypertLookup<Session, SessionId>
+  }
+}
+--- api/workspace-files/src/index.ts:92-97（键 workspaceFileScope）
+declare module '@deepseek-ai/dsh-typert-protocol' {
+  interface TypertLookupMap {
+    /** Resolve a Session id to its workspace root without loading its event body or activating an Agent. */
+    workspaceFileScope: TypertLookup<WorkspaceFileScope, SessionId>
+  }
+}
+--- api/workspace-files/src/index.ts:242-249（一个 lookup 登记什么）
+      scope.typert.lookups.register('workspaceFileScope', {
+        parameter: 'workspaceFileScope',
+        wire: 'workspaceFileScopeId',
+        resource: 'session',
+        hostTypeSymbol: '@deepseek-ai/dsh-api-workspace-files#WorkspaceFileScope',
+        wireTypeSymbol: '@deepseek-ai/dsh-session/types#SessionId',
+        resolve: sessionId => workspaceFileScopeOf(scope, sessionId),
+      })
+--- api/workspace-files/lib/typert.remote-client.d.ts:15（wire 名变成 Client 形参名）
+    list: (workspaceFileScopeId: SessionId, path: string, signal?: AbortSignal) => Promise<RemoteResult<WorkspaceDirectoryListing>>
+
+### 表 E · 一个失败类 + 一张码表
+--- remote-error.ts:14-16
+export class RemoteError<Code extends RemoteErrorCode = RemoteErrorCode> extends HarnessError {
+  /** Structural marker: cross-realm/bundle identification never uses instanceof. */
+  readonly isDSHRemoteError: true = true
+--- protocol/src/types.ts:103-110（三个载体码）
+export interface RemoteErrorDetailsMap {
+  /** Owner-side business validation refused the request; `issues` carries codec output when one produced it. */
+  'gateway/bad-request': { readonly issues?: readonly object[] }
+  /** The call was cancelled by the carrier signal or the backend. */
+  'gateway/cancelled': {}
+  /** Carrier, dispatch, or unclassified Host failure. */
+  'gateway/internal': {}
+}
+--- remote-error-codes.ts:11-38（21 个网关基础设施码）
+  /** Affected wire field when the failure is field-specific. */
+  readonly field?: string
+}
+
+declare module '@deepseek-ai/dsh-typert-protocol' {
+  interface RemoteErrorDetailsMap {
+    'gateway/ambiguous-endpoint': TypertGatewayFaultDetails
+    'gateway/arguments-invalid': TypertGatewayFaultDetails
+    'gateway/binding-invalid': TypertGatewayFaultDetails
+    'gateway/context-failed': TypertGatewayFaultDetails
+    'gateway/context-not-found': TypertGatewayFaultDetails
+    'gateway/context-unavailable': TypertGatewayFaultDetails
+    'gateway/definition-unavailable': TypertGatewayFaultDetails
+    'gateway/input-invalid': TypertGatewayFaultDetails
+    'gateway/interactions-forbidden': TypertGatewayFaultDetails
+    'gateway/invocation-unavailable': TypertGatewayFaultDetails
+    'gateway/lookup-failed': TypertGatewayFaultDetails
+    'gateway/lookup-not-found': TypertGatewayFaultDetails
+    'gateway/lookup-unavailable': TypertGatewayFaultDetails
+    'gateway/method-unavailable': TypertGatewayFaultDetails
+    'gateway/peer-disposed': TypertGatewayFaultDetails
+    'gateway/protocol': TypertGatewayFaultDetails
+    'gateway/provider-mismatch': TypertGatewayFaultDetails
+    'gateway/result-invalid': TypertGatewayFaultDetails
+    'gateway/service-unavailable': TypertGatewayFaultDetails
+    'gateway/signature-invalid': TypertGatewayFaultDetails
+    'gateway/uplink-overflow': TypertGatewayFaultDetails
+  }
+--- gateway/src/index.ts:1493-1506（唯一的折叠点）
+function rpcFailure(error: unknown): ConnectionRpcResult {
+  const remote = remoteErrorOf(error)
+  if (remote !== undefined) {
+    return { ok: false, error: { code: remote.code, message: remote.message, details: remote.details } }
+  }
+  return {
+    ok: false,
+    error: {
+      code: 'gateway/internal',
+      message: error instanceof Error ? error.message : String(error),
+      details: {},
+    },
+  }
+}
+--- session-controller/src/agent.ts:104-114（业务码 session/agent-busy）
+ * Build the stable caller-facing subagent ownership rejection.
+ * @param sessionId - Session identity owned by subagent routing.
+ * @returns a stable Session-domain failure.
+ */
+export function apiSessionSubagentOwnershipError(sessionId: SessionId): ApiSessionAgentError {
+  return new RemoteError(
+    'session/agent-busy',
+    `session "${sessionId}" is owned by subagent routing`,
+    { reason: 'use subagent delivery for this child session' },
+  )
+}
+
+### 表 G · 流走另一个通道
+--- stream-protocol.ts:6-13
+/** Exact WebSocket route carrying every Typert Remote stream. */
+export const REMOTE_STREAM_MUX_PATH = '/api/remote.mux'
+
+/** Gateway-internal logical stream carrying application-selected Cordis events. */
+export const REMOTE_EVENT_STREAM_ENDPOINT = '$events'
+
+/** Gateway-internal unary endpoint returning one Client Remote Event outcome. */
+export const REMOTE_EVENT_RESULT_ENDPOINT = '$events/result'
+--- client/index.ts:459（一元走 HTTP RPC）
+      const result = await connection.rpc.call('/api', endpoint, { args: prepared.args }, prepared.signal)
+--- client/index.ts:39-49（Journal / Snapshot 流是另一套协议）
+export { RemoteJournalStream } from './journal-stream.ts'
+export type {
+  RemoteJournalChange,
+  RemoteJournalFrame,
+  RemoteJournalStreamOptions,
+  RemoteStreamFactory,
+} from './journal-stream.ts'
+export { RemoteStream } from './remote-stream.ts'
+export type { RemoteStreamItem, RemoteStreamOptions } from './remote-stream.ts'
+export { RemoteSnapshotStream } from './snapshot-stream.ts'
+export type { RemoteSnapshotStreamOptions } from './snapshot-stream.ts'
+--- docs/api-gateway.md:164（边界句）
+Remote handles unary method calls with one request and one result, and stream methods whose items flow Host → Client while the Client's items reach the running Host method through `this.ctx.invocation.uplink()`. Session event streams, pagination, incremental reduce, projection, and entity substreams still require a separate data protocol and registration model; even when they reuse the Connection, they must not masquerade as Remote methods or enter invocation descriptors.
+
+### 表 H · 构建顺序
+--- docs/api-gateway.md:102
+The root build first runs source-only Host analysis through `scripts/generate-typert.ts`, then compiles and bundles the Host and Client faces and builds Web ([step order](development.md#typescript-project-layout)). The generator uses the Host aggregate as its only `ts.Program` seed and writes Remote declarations before package compilation. The Host tsdown pass lowers decorators without generating metadata again; the Client pass consumes those declarations and runtime contributions.
+--- docs/api-gateway.md:108-116（四个生成物）
+Each contributing business package writes generated files to its own `lib/` directory, not to its source directory:
+
+| File | Consumer | Contents |
+|---|---|---|
+| `typert.host.js` | Host Loader | Runtime reflection for the Host face, strict invocation descriptors, and schema registration values |
+| `typert.host.d.ts` | Host type system | Generated declarations for the Host face |
+| `typert.remote-client.js` | `api-remotes` | A mountable `TypertRemoteContribution` containing strict descriptors and runtime codecs |
+| `typert.remote-client.d.ts` | Client type system | Declaration merges for `TypertRemoteNamespaceMap` and `TypertRemoteScopeMap`, plus Client-safe type references |
+| `typert.remote-client.d.ts.map` | Editor | Maps generated method properties back to Remote method declarations in the Host package |
+--- docs/api-gateway.md:154-160（改约定才要重建；干净工作区不能跳过 Host 段）
+Changing only a Remote method's implementation body without changing its contract does not require regenerating the Typert files. After adding or removing a decorator or changing an export name, namespace, parameter, return value, lookup, Context, or cancellation signature, rerun the ordered lib build so the Host generates the strict contract before the Client compiles and bundles the new contribution:
+
+```sh
+pnpm run build:lib
+```
+
+The running Client watcher consumes these generated files when it rebundles. If `pnpm run build:lib:host` has already refreshed the Host contract, `pnpm run build:lib:client` can complete the Client side; a clean worktree cannot skip the Host phase. Recompiling only the frontend source cannot infer new types from Host decorators. `pnpm run typecheck` generates the Host contract with the bundle-free Typert pass before Client tsc, and the CI build lanes and release builds use the same source-only generation before package compilation.
+--- docs/api-gateway.md:166（层序）
+The API layers are organized as `remotes → gateway → connection → webserver`. The BFF and Typert RPC layers live under `packages/api`; Connection and WebServer live at `packages/client/connection` and `packages/host/webserver`. Unary results containing `Uint8Array`, including nested fields and array entries, use [binary Remote transfer](../.agents/notes/implemented/architecture/2026-09-17-workspace-file-binary-transfer.md). A feature that needs a response outside the RPC envelope registers an exact Connection Fetch route.
+
+## rules · 生成器拒绝不合规签名的原文（逐句从 analyzer.ts 抠出，不是手抄）
+
+analyzer.ts:1144
+generic Remote methods are not supported
+
+analyzer.ts:1157
+Remote parameters must use identifier bindings
+
+analyzer.ts:1159
+Remote parameters cannot be rest parameters
+
+analyzer.ts:1160
+Remote parameters cannot have default values
+
+analyzer.ts:1168
+Remote cancellation must use a parameter named signal with the global AbortSignal type
+
+analyzer.ts:1198
+non-JSON class parameter Agent requires a TypertLookupMap entry
+
