@@ -32,6 +32,13 @@
   h2 em { font-style: normal; color: #4D6BFE; }
 
   /* 右列：等宽小字，右上暗区，向右对齐、逐行变淡 */
+  /* 右列暗幕：底图人物靠右、发色偏亮，白字需要一层柔和的底色才读得清。
+     只在右上角做径向渐隐，不压到人物脸部，也不改变系列版式。 */
+  .col-scrim { position: absolute; right: 0; top: 0; width: 1200px; height: 900px;
+    background: radial-gradient(120% 120% at 100% 0%, rgba(10,11,13,.96) 0%,
+                rgba(10,11,13,.92) 20%, rgba(10,11,13,.72) 38%,
+                rgba(10,11,13,.34) 54%, rgba(10,11,13,0) 66%);
+    pointer-events: none; }
   .col { position: absolute; right: 110px; top: 88px; width: 470px; text-align: right; }
   .col div { font-family: "SF Mono", Menlo, monospace; font-size: 19px; letter-spacing: 0.04em;
              color: #EDEAE3; opacity: 0.82; padding: 14px 0; border-bottom: 1px solid #232833; }
@@ -48,6 +55,7 @@
 <body>
   <div class="frame">
     <img class="bg" src="cover-base.jpg" alt="" />
+    <div class="col-scrim"></div>
 
     <div class="top">
       <div class="series">{{c-01}}</div>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-06 · 失败只有一个形状</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f6{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f6 *{box-sizing:border-box;margin:0;padding:0}
+        #f6 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f6 .plane{position:absolute;inset:0}
+        #f6 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f6 .chrome .r{color:var(--muted)}
+        #f6 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f6 .h{position:absolute;left:6cqw;top:12.6%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f6 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+
+        /* 三行码：五次错法收敛到这里 */
+        #f6 .code{position:absolute;left:6cqw;font-family:'JB',monospace;font-size:1.86cqw;
+          color:var(--paper);white-space:nowrap;opacity:0}
+        #f6 .code.a{top:36%}
+        #f6 .code.b{top:48%}
+        #f6 .code.c{top:60%}
+        #f6 .code .pre{color:var(--muted)}
+
+        /* 左侧五次错法的刻度：两条并到同一个码 */
+        #f6 .tick{position:absolute;left:1.6cqw;width:3.6cqw;height:1px;background:var(--line2);
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f6 .t1{top:36%}
+        #f6 .t2{top:38.4%}
+        #f6 .t3{top:48%}
+        #f6 .t4{top:60%}
+        #f6 .t5{top:62.4%}
+        #f6 .merge{position:absolute;left:5.2cqw;width:1px;background:var(--accent);transform-origin:50% 0;transform:scaleY(0)}
+        #f6 .merge.a{top:36%;height:2.4%}
+        #f6 .merge.b{top:60%;height:2.4%}
+
+        /* 底部数字行 */
+        #f6 .foot{position:absolute;font-family:'JB',monospace;font-size:1.62cqw;
+          color:var(--paper);letter-spacing:.04em;opacity:0;white-space:nowrap;font-weight:700}
+        #f6 .foot#f6-f1{left:6cqw;top:74.5%}
+        #f6 .foot#f6-f2{left:20cqw;top:74.5%}
+        #f6 .foot#f6-f3{left:35cqw;top:74.5%}
+        #f6 .judge{position:absolute;left:6cqw;top:83%;font-size:1.9cqw;color:var(--accent);font-weight:600;opacity:0;white-space:nowrap}
+        #f6 .bar{position:absolute;left:6cqw;right:6cqw;top:70.5%;height:1px;background:var(--line2);transform-origin:0 50%;transform:scaleX(0)}
+      </style>
+
+      <div id="f6" data-composition-id="frame-06" data-width="1920" data-height="1080" data-duration="29.550">
+        <div id="f6-clip" class="clip" data-start="0" data-duration="29.550" data-track-index="0">
+          <div class="ground"></div>
+          <div class="prog" id="f6-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.14</span><span class="r">06 — 08</span></div>
+            <div class="rule" id="f6-rule"></div>
+            <div class="h" id="f6-title">失败只有一个形状</div>
+
+            <div class="tick t1" id="f6-t1"></div>
+            <div class="tick t2" id="f6-t2"></div>
+            <div class="tick t3" id="f6-t3"></div>
+            <div class="tick t4" id="f6-t4"></div>
+            <div class="tick t5" id="f6-t5"></div>
+            <div class="merge a" id="f6-m1"></div>
+            <div class="merge b" id="f6-m2"></div>
+
+            <div class="code a" id="f6-c1"><span class="pre">gateway/</span>arguments-invalid</div>
+            <div class="code b" id="f6-c2"><span class="pre">gateway/</span>input-invalid</div>
+            <div class="code c" id="f6-c3"><span class="pre">gateway/</span>bad-request</div>
+
+            <div class="bar" id="f6-bar"></div>
+            <div class="foot" id="f6-f1">109 个码</div>
+            <div class="foot" id="f6-f2">22 个前缀</div>
+            <div class="foot" id="f6-f3">gateway 占 24</div>
+            <div class="judge" id="f6-judge">五个错法，三个码</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f6");
+          if (!root) return;
+          var DUR = 29.550;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 这些码，凑成一张码表。
+          tl.fromTo(q("#f6-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f6-title"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: P }, 0.1);
+          // 2.31 失败不是一堆各自乱飞的东西，是一个码。
+          // 6.00 斜杠前面写是哪一块出的错，后面写错在哪。
+          tl.fromTo(q("#f6-c1"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 6.0);
+          tl.fromTo(q("#f6-c2"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 7.2);
+          tl.fromTo(q("#f6-c3"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 8.4);
+          // 10.27 我故意错了五次：少给一件，多给一件，给错类型，方法用错，信封写坏。
+          tl.fromTo(q("#f6-t1"), { scaleX: 0 }, { scaleX: 1, duration: .35, ease: P }, 10.27);
+          tl.fromTo(q("#f6-t2"), { scaleX: 0 }, { scaleX: 1, duration: .35, ease: P }, 11.6);
+          tl.fromTo(q("#f6-t3"), { scaleX: 0 }, { scaleX: 1, duration: .35, ease: P }, 13.2);
+          tl.fromTo(q("#f6-t4"), { scaleX: 0 }, { scaleX: 1, duration: .35, ease: P }, 14.8);
+          tl.fromTo(q("#f6-t5"), { scaleX: 0 }, { scaleX: 1, duration: .35, ease: P }, 16.4);
+          // 18.72 五次错法，只出来三个码——有两对撞在了同一个码上。
+          tl.fromTo(q("#f6-m1"), { scaleY: 0 }, { scaleY: 1, duration: .45, ease: P }, 18.72);
+          tl.fromTo(q("#f6-m2"), { scaleY: 0 }, { scaleY: 1, duration: .45, ease: P }, 19.3);
+          // 23.76 全仓库的码都长这同一个形状——所以你读失败，只读那个码。
+          tl.fromTo(q("#f6-bar"), { scaleX: 0 }, { scaleX: 1, duration: .6, ease: P }, 23.76);
+          tl.fromTo(q("#f6-f1"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 24.3);
+          tl.fromTo(q("#f6-f2"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 24.75);
+          tl.fromTo(q("#f6-f3"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 25.2);
+          tl.fromTo(q("#f6-judge"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .55, ease: P }, 25.9);
+
+          tl.fromTo(q("#f6-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

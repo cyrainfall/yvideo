@@ -489,6 +489,8 @@ CASES: list[dict] = [
 SELF = [
     {"name": "en_check 规则自测", "cmd": ["tools/en_check.py", "--selftest"]},
     {"name": "claim_check 规则自测", "cmd": ["tools/claim_check.py", "--selftest"]},
+    {"name": "script_meta_check 规则自测", "cmd": ["tools/script_meta_check.py", "--selftest"]},
+    {"name": "script_lock 句数口径", "cmd": ["tools/script_lock.py", "stats-selftest"]},
 ]
 
 

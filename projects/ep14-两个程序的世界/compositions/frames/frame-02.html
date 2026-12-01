@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-02 · 一条正道</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f2{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f2 *{box-sizing:border-box;margin:0;padding:0}
+        #f2 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f2 .plane{position:absolute;inset:0}
+        #f2 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f2 .chrome .r{color:var(--muted)}
+        #f2 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f2 .h{position:absolute;left:6cqw;top:12.6%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f2 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f2 .seam{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line2);transform-origin:50% 0;transform:scaleY(0);z-index:1}
+
+        /* 两侧刻度纹理：只是"很多条"，不承载任何字 */
+        #f2 .tex{position:absolute;top:30%;height:38cqh;width:9cqw;overflow:hidden}
+        #f2 .tex.l{left:1.4cqw}
+        #f2 .tex.r{right:1.4cqw}
+        #f2 .tex div{height:1px;background:var(--faint);opacity:0;margin-bottom:.92cqh}
+
+        /* 同一份东西的两次投影：左是源码里的标记，右是生成出来的入口，中间同一个数 */
+        #f2 .code{position:absolute;font-family:'JB',monospace;font-size:1.46cqw;color:var(--paper);white-space:nowrap;opacity:0}
+        #f2 .code.l{left:11.5cqw;top:44.5%}
+        #f2 .code.r{left:50%;top:44.5%;transform:translateX(1.6cqw)}
+        #f2 .codelbl{position:absolute;font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.18em;color:var(--faint);opacity:0}
+        #f2 .codelbl.l{left:11.5cqw;top:41.6%}
+        #f2 .codelbl.r{left:calc(50% + 1.6cqw);top:41.6%}
+
+        #f2 .big{position:absolute;left:50%;top:59%;transform:translate(-50%,-50%);z-index:3;
+          padding:0 2.2cqw;background:var(--canvas);
+          font-family:'JB',monospace;font-weight:700;font-size:9.4cqw;line-height:1;color:var(--text);
+          font-variant-numeric:tabular-nums;letter-spacing:-.03em;opacity:0}
+        #f2 .lead{position:absolute;top:59%;height:1px;background:var(--line2);transform-origin:50% 50%;transform:scaleX(0);z-index:2}
+        #f2 .lead.l{left:calc(50% - 13.6cqw);width:7.4cqw}
+        #f2 .lead.r{left:calc(50% + 6.2cqw);width:7.4cqw}
+
+        /* 三个计数：每一块自己是一个 div（span 不切块，会糊成一块） */
+        #f2 .cnt{position:absolute;top:75%;font-family:'JB',monospace;font-size:1.46cqw;letter-spacing:.08em;
+          color:var(--muted);white-space:nowrap;opacity:0}
+        #f2 .cnt.a{left:11.5cqw}
+        #f2 .cnt.b{left:32cqw}
+        #f2 .cnt.c{left:48cqw}
+        #f2 .lab{position:absolute;top:75%;font-size:1.46cqw;color:var(--text);white-space:nowrap;opacity:0}
+        #f2 .lab.a{left:32cqw;top:80.4%}
+        #f2 .lab.b{left:48cqw;top:80.4%}
+      </style>
+
+      <div id="f2" data-composition-id="frame-02" data-width="1920" data-height="1080" data-duration="47.470">
+        <div id="f2-clip" class="clip" data-start="0" data-duration="47.470" data-track-index="0">
+          <div class="ground"></div>
+          <div class="prog" id="f2-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.14</span><span class="r">02 — 08</span></div>
+            <div class="rule" id="f2-rule"></div>
+            <div class="h" id="f2-title">一条正道</div>
+
+            <div class="seam" id="f2-seam"></div>
+
+            <div class="tex l" id="f2-tex-l" data-layout-ignore>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+            </div>
+            <div class="tex r" id="f2-tex-r" data-layout-ignore>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+            </div>
+
+            <div class="codelbl l" id="f2-lbl-l">源码</div>
+            <div class="codelbl r" id="f2-lbl-r">生成物</div>
+            <div class="code l" id="f2-code-l">export function Remote&lt;</div>
+            <div class="code r" id="f2-code-r">'fileReferences/list': (agentId: SessionId</div>
+
+            <div class="lead l" id="f2-lead-l"></div>
+            <div class="lead r" id="f2-lead-r"></div>
+            <div class="big" id="f2-big">264</div>
+
+            <div class="cnt a" id="f2-c-a">44 个包</div>
+            <div class="cnt b" id="f2-c-b">31 条流</div>
+            <div class="cnt c" id="f2-c-c">233 条一元</div>
+            <div class="lab a" id="f2-l-b">流</div>
+            <div class="lab b" id="f2-l-c">一问一答</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f2");
+          if (!root) return;
+          var DUR = 47.470;
+          var q = function (s) { return root.querySelector(s); };
+          var qa = function (s) { return root.querySelectorAll(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 那这两份程序靠什么对齐？
+          tl.fromTo(q("#f2-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f2-title"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: P }, 0.1);
+          // 2.16 靠一份契约——两边都认的同一张单子。
+          tl.fromTo(q("#f2-seam"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .9, ease: P }, 2.16);
+          // 5.78 单子怎么立？
+          // 7.06 给动作加个标记，说它能远程调。
+          tl.fromTo(qa("#f2-tex-l div"), { opacity: 0 }, { opacity: .5, duration: .3, ease: P, stagger: .05 }, 7.06);
+          tl.fromTo(q("#f2-lbl-l"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 7.2);
+          tl.fromTo(q("#f2-code-l"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 7.8);
+          // 10.01 仓库里这样的标记，两百六十四个。
+          tl.fromTo(q("#f2-big"), { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .65, ease: P }, 10.01);
+          tl.fromTo(q("#f2-lead-l"), { scaleX: 0 }, { scaleX: 1, duration: .45, ease: P }, 10.5);
+          tl.fromTo(q("#f2-lead-r"), { scaleX: 0 }, { scaleX: 1, duration: .45, ease: P }, 10.65);
+          // 13.29 打包的时候——就是把源码做成成品那一步——每个标记被读一遍，长出同样多的入口。
+          tl.fromTo(qa("#f2-tex-r div"), { opacity: 0 }, { opacity: .5, duration: .3, ease: P, stagger: .05 }, 13.29);
+          tl.fromTo(q("#f2-lbl-r"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 14.0);
+          // 20.31 我数过一遍：源码里的，和生成出来的，一个不多一个不少。
+          tl.to(q("#f2-tex-l div"), { opacity: .78, duration: .5, ease: "power2.inOut" }, 20.31);
+          tl.to(q("#f2-tex-r div"), { opacity: .78, duration: .5, ease: "power2.inOut" }, 20.31);
+          // 26.32 入口长这样：一个名字，一道斜杠，一个动作。
+          tl.fromTo(q("#f2-code-r"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 26.32);
+          // 30.92 比如，文件引用，斜杠，列候选路径。——那一行单独提亮
+          tl.to(q("#f2-code-r"), { color: "#4D6BFE", duration: .45, ease: P }, 30.92);
+          tl.to(q("#f2-code-r"), { color: "#E9E4D8", duration: .6, ease: P }, 32.4);
+          // 35.49 这些入口里，绝大多数是一问一答；少数是流——不是一问一答，是开着一条线一直往下推。
+          tl.fromTo(q("#f2-c-c"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 35.49);
+          tl.fromTo(q("#f2-c-b"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 36.6);
+          tl.fromTo(q("#f2-l-b"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 38.2);
+          tl.fromTo(q("#f2-l-c"), { opacity: 0 }, { opacity: 1, duration: .45, ease: P }, 39.4);
+          tl.fromTo(q("#f2-c-a"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 40.6);
+          // 44.50 流不走这条路，后面单独说。——31 那条流单独亮一下再压回去
+          tl.to(q("#f2-c-b"), { color: "#4D6BFE", duration: .4, ease: P }, 44.50);
+          tl.to(q("#f2-l-b"), { color: "#4D6BFE", duration: .4, ease: P }, 44.50);
+          tl.to(q("#f2-c-b"), { color: "#9BA2AD", duration: .6, ease: P }, 45.5);
+          tl.to(q("#f2-l-b"), { color: "#EDEAE3", duration: .6, ease: P }, 45.5);
+
+          tl.fromTo(q("#f2-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-02"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

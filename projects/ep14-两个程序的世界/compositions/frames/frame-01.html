@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-01 · 两个尺寸</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f1{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f1 *{box-sizing:border-box;margin:0;padding:0}
+        #f1 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f1 .plane{position:absolute;inset:0}
+        #f1 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f1 .chrome .r{color:var(--muted)}
+        #f1 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f1 .h{position:absolute;left:6cqw;top:12.6%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f1 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+
+        /* 中缝：整集唯一的隐喻，本帧是"断的"——两边各站一半，谁也不通谁 */
+        #f1 .seam{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line2);transform-origin:50% 0;transform:scaleY(0)}
+
+        #f1 .num{font-family:'JB',monospace;font-weight:700;font-size:8.4cqw;line-height:1;color:var(--text);
+          font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+        #f1 .lft .num{position:absolute;left:6cqw;top:34%}
+        #f1 .rgt .num{position:absolute;left:56cqw;top:34%}
+        #f1 .cap{position:absolute;font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.16em;color:var(--muted)}
+        #f1 .lft .cap{left:6cqw;top:47.5%}
+        #f1 .rgt .cap{left:56cqw;top:47.5%}
+
+        /* 刻度尺：长度按比例，左边明显更长 */
+        #f1 .bar{position:absolute;top:54%;height:1px;background:var(--line2);transform-origin:0 50%;transform:scaleX(0)}
+        #f1 .bar i{position:absolute;inset:0;background:var(--accent);opacity:.75;transform-origin:0 50%;transform:scaleX(0)}
+        #f1 .bar.lft{left:6cqw;width:38cqw}
+        #f1 .bar.rgt{left:56cqw;width:15.6cqw}
+
+        /* 中缝上的空方块：这一份里什么都没有 */
+        #f1 .empty{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);
+          border:1px solid var(--line2);background:var(--canvas);padding:1.1cqh 1.5cqw;opacity:0}
+        #f1 .empty .code{font-family:'JB',monospace;font-size:1.5cqw;color:var(--paper);letter-spacing:.02em}
+        #f1 .tick{position:absolute;top:70%;height:1px;background:var(--line2);transform-origin:50% 50%;transform:scaleX(0)}
+        #f1 .tick.l{left:50%;width:7cqw;margin-left:-7cqw}
+        #f1 .tick.r{left:50%;width:7cqw}
+
+        #f1 .cmt{position:absolute;left:6cqw;top:82%;font-family:'JB',monospace;font-size:1.5cqw;color:var(--faint);letter-spacing:.01em}
+        #f1 .src{position:absolute;right:6cqw;top:82%;font-family:'JB',monospace;font-size:1.5cqw;color:var(--muted);letter-spacing:.06em}
+        #f1 .rv{opacity:0}
+      </style>
+
+      <div id="f1" data-composition-id="frame-01" data-width="1920" data-height="1080" data-duration="27.356">
+        <div id="f1-clip" class="clip" data-start="0" data-duration="27.356" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f1-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.14</span><span class="r">01 — 08</span></div>
+            <div class="rule" id="f1-rule"></div>
+            <div class="h" id="f1-title">两个尺寸</div>
+
+            <div class="seam" id="f1-seam"></div>
+
+            <div class="lft">
+              <div class="num rv" id="f1-host">8541</div>
+              <div class="cap rv" id="f1-hostcap">左边那一份</div>
+            </div>
+            <div class="rgt">
+              <div class="num rv" id="f1-client">3515</div>
+              <div class="cap rv" id="f1-clientcap">右边那一份</div>
+            </div>
+
+            <div class="bar lft rv" id="f1-bar-l"><i id="f1-bar-l-fill"></i></div>
+            <div class="bar rgt rv" id="f1-bar-r"><i id="f1-bar-r-fill"></i></div>
+
+            <div class="tick l" id="f1-tick-l"></div>
+            <div class="tick r" id="f1-tick-r"></div>
+            <div class="empty" id="f1-empty"><div class="code">"files": []</div></div>
+
+            <div class="cmt rv" id="f1-cmt">NEVER flatten this solution into a</div>
+            <div class="src rv" id="f1-src">tsconfig.json</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f1");
+          if (!root) return;
+          var DUR = 27.356;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 前面几集都在讲一个程序里的事。
+          tl.fromTo(q("#f1-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f1-title"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: P }, 0.1);
+          // 2.48 这一集是两个程序——不是同一个跑在两处，是两份，各自打包，各自检查。
+          tl.fromTo(q("#f1-seam"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .9, ease: P }, 2.48);
+          tl.fromTo(q("#f1-hostcap"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 3.5);
+          tl.fromTo(q("#f1-clientcap"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 3.9);
+          // 10.58 左边能看见八千五百四十一个文件。
+          tl.fromTo(q("#f1-host"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .6, ease: P }, 10.58);
+          tl.fromTo(q("#f1-bar-l"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .5, ease: P }, 11.1);
+          tl.fromTo(q("#f1-bar-l-fill"), { scaleX: 0 }, { scaleX: 1, duration: .9, ease: P }, 11.25);
+          // 13.50 右边三千五百一十五个，差了将近两倍半。
+          tl.fromTo(q("#f1-client"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .6, ease: P }, 13.50);
+          tl.fromTo(q("#f1-bar-r"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .5, ease: P }, 14.0);
+          tl.fromTo(q("#f1-bar-r-fill"), { scaleX: 0 }, { scaleX: 1, duration: .9, ease: P }, 14.15);
+          // 17.52 浏览器那一半，看不见服务端那堆依赖。——只让右半边暗下去，不加字
+          tl.to(q("#f1-client"), { opacity: .34, duration: .8, ease: "power2.inOut" }, 17.52);
+          tl.to(q("#f1-clientcap"), { opacity: .34, duration: .8, ease: "power2.inOut" }, 17.52);
+          tl.to(q("#f1-bar-r-fill"), { opacity: .2, duration: .8, ease: "power2.inOut" }, 17.52);
+          // 20.87 而最外层那份配置，是故意空着的。
+          tl.fromTo(q("#f1-empty"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .6, ease: P }, 20.87);
+          tl.fromTo(q("#f1-tick-l"), { scaleX: 0 }, { scaleX: 1, duration: .45, ease: P }, 21.35);
+          tl.fromTo(q("#f1-tick-r"), { scaleX: 0 }, { scaleX: 1, duration: .45, ease: P }, 21.55);
+          // 23.80 它的注释写着：别把这两份并成一份。
+          tl.fromTo(q("#f1-cmt"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 23.80);
+          tl.fromTo(q("#f1-src"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 24.4);
+
+          tl.fromTo(q("#f1-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-01"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

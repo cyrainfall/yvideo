@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-04 · 名字怎么变</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f4{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f4 *{box-sizing:border-box;margin:0;padding:0}
+        #f4 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f4 .plane{position:absolute;inset:0}
+        #f4 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f4 .chrome .r{color:var(--muted)}
+        #f4 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f4 .h{position:absolute;left:6cqw;top:12.6%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f4 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f4 .seam{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line2);transform-origin:50% 0;transform:scaleY(0)}
+
+        /* 两侧代码：同一行高对齐 */
+        #f4 .side{position:absolute;top:27%;width:40cqw}
+        #f4 .side.l{left:5.4cqw}
+        #f4 .side.r{left:52.6cqw;width:42cqw}
+        #f4 .cl{font-family:'JB',monospace;font-size:1.5cqw;color:var(--paper);line-height:1.5;margin-top:1.5cqh;
+          white-space:nowrap;opacity:0}
+        #f4 .cl2{font-family:'JB',monospace;font-size:1.5cqw;color:var(--paper);line-height:1.5;
+          white-space:nowrap;opacity:0}
+        #f4 .side.r .cl{font-size:1.5cqw;white-space:normal;width:38cqw;line-height:1.6}
+        #f4 .cl2 em{font-style:normal;color:var(--accent)}
+
+        /* 唯一一次蓝线跨界：画在字下面，不穿字 */
+        #f4 .wline{position:absolute;top:37.9%;left:9.9cqw;width:42.7cqw;height:1px;background:var(--accent);
+          transform-origin:0 50%;transform:scaleX(0);opacity:.9}
+        #f4 .wris{position:absolute;width:1px;height:2.0cqh;background:var(--accent);transform-origin:50% 100%;transform:scaleY(0)}
+        #f4 .wris.l{left:9.9cqw;top:36.2%}
+        #f4 .wris.r{left:52.6cqw;top:36.2%}
+
+        /* 三个键的小表 */
+        #f4 .tbl{position:absolute;left:6cqw;top:51%;border-top:1px solid var(--line2);padding-top:1.3cqh}
+        #f4 .tbl .cap{font-family:'JB',monospace;font-size:1.5cqw;letter-spacing:.02em;color:var(--muted);opacity:0}
+        #f4 .tbl .k{font-family:'JB',monospace;font-size:1.5cqw;color:var(--paper);line-height:1.55;white-space:nowrap;opacity:0}
+        #f4 .tbl .k.on{color:var(--accent)}
+
+        /* wire 那一行：被引线连到表第三行 */
+        #f4 .wire{position:absolute;left:36cqw;top:68.6%;font-family:'JB',monospace;font-size:1.5cqw;
+          color:var(--paper);white-space:nowrap;opacity:0}
+        #f4 .wire .q{color:var(--faint)}
+        #f4 .lead{position:absolute;left:28.4cqw;top:70.1%;width:7cqw;height:1px;background:var(--line2);
+          transform-origin:0 50%;transform:scaleX(0)}
+
+      </style>
+
+      <div id="f4" data-composition-id="frame-04" data-width="1920" data-height="1080" data-duration="44.717">
+        <div id="f4-clip" class="clip" data-start="0" data-duration="44.717" data-track-index="0">
+          <div class="ground"></div>
+          <div class="prog" id="f4-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.14</span><span class="r">04 — 08</span></div>
+            <div class="rule" id="f4-rule"></div>
+            <div class="h" id="f4-title">名字怎么变</div>
+
+            <div class="seam" id="f4-seam"></div>
+
+            <div class="side l">
+              <div class="cl" id="f4-c-l1">list(</div>
+              <div class="cl2" id="f4-c-l2">agent: Agent,</div>
+            </div>
+            <div class="side r">
+              <div class="cl" id="f4-c-r1">'fileReferences/list': (<br>agentId: SessionId,<br>query: string, signal?: AbortSignal)</div>
+            </div>
+
+            <div class="wline" id="f4-cross"></div>
+            <div class="wris l" id="f4-ris-l"></div>
+            <div class="wris r" id="f4-ris-r"></div>
+
+            <div class="tbl">
+              <div class="cap" id="f4-tcap">interface TypertLookupMap {</div>
+              <div class="k" id="f4-k1">agent: TypertLookup&lt;Agent, SessionId&gt;</div>
+              <div class="k" id="f4-k2">session: TypertLookup&lt;Session, SessionId&gt;</div>
+              <div class="k" id="f4-k3">workspaceFileScope: TypertLookup&lt;WorkspaceFileScope, SessionId&gt;</div>
+            </div>
+
+            <div class="lead" id="f4-lead"></div>
+            <div class="wire" id="f4-wire"><span class="q">wire: </span>'workspaceFileScopeId',</div>
+
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f4");
+          if (!root) return;
+          var DUR = 44.717;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 拦下来的，只是一半。
+          tl.fromTo(q("#f4-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f4-title"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: P }, 0.1);
+          tl.fromTo(q("#f4-seam"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .9, ease: P }, 0.4);
+          // 2.01 左边那个动作，收的是东西本身——活的，会变的。
+          tl.fromTo(q("#f4-c-l1"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 2.4);
+          tl.fromTo(q("#f4-c-l2"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 3.1);
+          // 6.52 右边拿到的，是同一个动作，可手里只有一张号牌。
+          tl.fromTo(q("#f4-c-r1"), { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 6.9);
+          // 11.50 像存包处。
+          // 12.55 你把包递进去，换回一张号牌；另一边拿着号牌去柜台，把包取回来。
+          // 18.83 号牌上只有一串字，包本身从不过这条线。——唯一一次蓝线跨界，只跨这一个词
+          tl.fromTo(q("#f4-ris-l"), { scaleY: 0 }, { scaleY: 1, duration: .3, ease: P }, 18.83);
+          tl.fromTo(q("#f4-ris-r"), { scaleY: 0 }, { scaleY: 1, duration: .3, ease: P }, 19.0);
+          tl.fromTo(q("#f4-cross"), { scaleX: 0 }, { scaleX: 1, duration: .8, ease: P }, 19.2);
+          // 23.14 中间那一步，靠一张查找表。
+          tl.fromTo(q("#f4-tcap"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 23.14);
+          // 25.78 全仓库这张表只登记三样东西：谁在做哪件事，哪个会话，哪些文件。
+          tl.fromTo(q("#f4-k1"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 25.78);
+          tl.fromTo(q("#f4-k2"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 27.4);
+          tl.fromTo(q("#f4-k3"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 29.2);
+          // 33.14 名字怎么变也写在登记里。
+          tl.to(q("#f4-k3"), { color: "#4D6BFE", duration: .5, ease: P }, 33.14);
+          // 35.52 比如左边叫工作区文件，登记时给它写个线上的名字：工作区文件编号。
+          tl.fromTo(q("#f4-lead"), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: P }, 35.52);
+          tl.fromTo(q("#f4-wire"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: P }, 36.1);
+          // 42.29 右边收到的，就叫这个。
+
+          tl.fromTo(q("#f4-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

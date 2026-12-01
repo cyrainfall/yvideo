@@ -49,29 +49,31 @@
 |---|---|---|---|
 | f02-01 | 标题 | 一条正道 | 文案 |
 | f02-02 | 数据 | 264 | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f02-03 | 数据 | 44 | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f02-04 | 数据 | 31 | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f02-05 | 数据 | 233 | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f02-06 | 代码 | export function Remote< | 文件:packages/typert/protocol/src/index.ts:282 |
-| f02-07 | 代码 | 'fileReferences/list': (agentId: SessionId | 文件:packages/api/session-controller/lib/typert.remote-client.d.ts:47 |
-| f02-08 | 标注 | 流 | 文案 |
-| f02-09 | 标注 | 一问一答 | 文案 |
+| f02-03 | 标注 | 44 个包 | 采集:demo/receipts-s2/E08-remote/sources.txt |
+| f02-04 | 标注 | 31 条流 | 采集:demo/receipts-s2/E08-remote/sources.txt |
+| f02-05 | 标注 | 233 条一元 | 采集:demo/receipts-s2/E08-remote/sources.txt |
+| f02-06 | 标注 | 源码 | 文案 |
+| f02-07 | 标注 | 生成物 | 文案 |
+| f02-08 | 代码 | export function Remote< | 文件:packages/typert/protocol/src/index.ts:282 |
+| f02-09 | 代码 | 'fileReferences/list': (agentId: SessionId | 文件:packages/api/session-controller/lib/typert.remote-client.d.ts:47 |
+| f02-10 | 标注 | 流 | 文案 |
+| f02-11 | 标注 | 一问一答 | 文案 |
 
-## F3 构建期就把话说死
+## F3 打包时就拦下
 
 六句报错原文都挂同一份收据——它们是「生成器会打出来的话」，`sources.sh rules` 逐句从
 `packages/typert/generator/src/analyzer.ts` 抠出，连行号一起落进 `sources.txt`。
 
 | id | 角色 | 屏上文字 | 出处 |
 |---|---|---|---|
-| f03-01 | 标题 | 构建期就把话说死 | 文案 |
+| f03-01 | 标题 | 打包时就拦下 | 文案 |
 | f03-02 | 代码 | generic Remote methods are not supported | 采集:demo/receipts-s2/E08-remote/sources.txt |
 | f03-03 | 代码 | Remote parameters must use identifier bindings | 采集:demo/receipts-s2/E08-remote/sources.txt |
 | f03-04 | 代码 | Remote parameters cannot be rest parameters | 采集:demo/receipts-s2/E08-remote/sources.txt |
 | f03-05 | 代码 | Remote parameters cannot have default values | 采集:demo/receipts-s2/E08-remote/sources.txt |
 | f03-06 | 代码 | Remote cancellation must use a parameter named signal | 采集:demo/receipts-s2/E08-remote/sources.txt |
 | f03-07 | 代码 | non-JSON class parameter Agent requires a TypertLookupMap entry | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f03-08 | 标注 | 构建期，不是运行期 | 文案 |
+| f03-08 | 标注 | 打包的时候，不是调用的时候 | 文案 |
 
 ## F4 名字怎么变
 
@@ -98,6 +100,7 @@
 | f05-05 | 标注 | fileReferences.list | 文案 |
 | f05-06 | 代码 | 200 ok | 采集:demo/receipts-s2/E08-remote/capture.txt |
 | f05-07 | 代码 | session/not-found | 采集:demo/receipts-s2/E08-remote/capture.txt |
+| f05-08 | 代码 | 200 ok | 采集:demo/receipts-s2/E08-remote/capture.txt |
 
 ## F6 失败只有一个形状
 
@@ -107,10 +110,10 @@
 | f06-02 | 代码 | gateway/arguments-invalid | 采集:demo/receipts-s2/E08-remote/capture.txt |
 | f06-03 | 代码 | gateway/input-invalid | 采集:demo/receipts-s2/E08-remote/capture.txt |
 | f06-04 | 代码 | gateway/bad-request | 采集:demo/receipts-s2/E08-remote/capture.txt |
-| f06-05 | 数据 | 109 | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f06-06 | 数据 | 22 | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f06-07 | 数据 | 24 | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f06-08 | 标注 | 五个错法，三个码 | 文案 |
+| f06-05 | 数据 | 109 个码 | 采集:demo/receipts-s2/E08-remote/sources.txt |
+| f06-06 | 标注 | 22 个前缀 | 采集:demo/receipts-s2/E08-remote/sources.txt |
+| f06-07 | 标注 | gateway 占 24 | 采集:demo/receipts-s2/E08-remote/sources.txt |
+| f06-08 | 判据 | 五个错法，三个码 | 文案 |
 
 ## F7 不冒充
 
@@ -120,9 +123,10 @@
 | f07-02 | 代码 | POST /api/session/nosuch | 采集:demo/receipts-s2/E08-remote/capture.txt |
 | f07-03 | 代码 | 404 | 采集:demo/receipts-s2/E08-remote/capture.txt |
 | f07-04 | 代码 | not found | 采集:demo/receipts-s2/E08-remote/capture.txt |
-| f07-05 | 代码 | export const REMOTE_STREAM_MUX_PATH = '/api/remote.mux' | 文件:packages/api/gateway/src/stream-protocol.ts:7 |
+| f07-05 | 代码 | GET /api/remote.mux | 采集:demo/receipts-s2/E08-remote/capture.txt |
 | f07-06 | 代码 | 101 | 采集:demo/receipts-s2/E08-remote/capture.txt |
 | f07-07 | 标注 | WebSocket | 文案 |
+| f07-08 | 判据 | 不是远程调用的东西，不冒充远程调用 | 文案 |
 
 ## F8 改约定，按顺序
 

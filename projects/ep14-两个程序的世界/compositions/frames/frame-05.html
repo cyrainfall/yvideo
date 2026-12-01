@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-05 · 跨过去</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f5{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f5 *{box-sizing:border-box;margin:0;padding:0}
+        #f5 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f5 .plane{position:absolute;inset:0}
+        #f5 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f5 .chrome .r{color:var(--muted)}
+        #f5 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f5 .h{position:absolute;left:6cqw;top:12.6%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f5 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f5 .seam{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line2);transform-origin:50% 0;transform:scaleY(0);z-index:1}
+
+        /* 右侧 Client：请求行 */
+        #f5 .req{position:absolute;left:52.6cqw;top:29%;font-family:'JB',monospace;font-size:1.62cqw;
+          color:var(--paper);white-space:nowrap;opacity:0;z-index:2}
+        #f5 .req .m{color:var(--accent)}
+
+        /* 上行：从 Client 跨到 Host */
+        #f5 .go{position:absolute;top:41.7%;left:19.8cqw;width:32.6cqw;height:1px;background:var(--accent);
+          transform-origin:100% 50%;transform:scaleX(0);z-index:2}
+        #f5 .gohead{position:absolute;top:41.05%;left:18.8cqw;width:0;height:0;opacity:0;z-index:2;
+          border-top:.62cqh solid transparent;border-bottom:.62cqh solid transparent;border-right:.72cqw solid var(--accent)}
+
+        /* 左侧 Host：三格，中间用短竖线连 */
+        #f5 .step{position:absolute;left:6cqw;border:1px solid var(--line2);padding:1.0cqh 1.1cqw;opacity:0;z-index:2}
+        #f5 .step .t{font-family:'JB',monospace;font-size:1.5cqw;color:var(--paper);white-space:nowrap}
+        #f5 .step.a{top:39.4%}
+        #f5 .step.b{top:47.4%}
+        #f5 .step.c{top:55.4%}
+        #f5 .vlink{position:absolute;left:11.4cqw;width:1px;background:var(--line2);transform-origin:50% 0;transform:scaleY(0);z-index:1}
+        #f5 .vlink.a{top:44.0%;height:3.4cqh}
+        #f5 .vlink.b{top:52.0%;height:3.4cqh}
+
+        /* 下行：从 Host 回到 Client */
+        #f5 .back{position:absolute;top:65.2%;left:11.4cqw;width:41.2cqw;height:1px;background:var(--line2);
+          transform-origin:0 50%;transform:scaleX(0);z-index:2}
+
+        /* 右侧响应框：同一个位置，先成功、后失败 */
+        #f5 .res{position:absolute;left:52.6cqw;top:62.4%;border:1px solid var(--line2);padding:1.4cqh 1.5cqw;opacity:0;z-index:2}
+        #f5 .res .s{font-family:'JB',monospace;font-size:1.62cqw;color:var(--paper);white-space:nowrap}
+        #f5 .res2{position:absolute;left:52.6cqw;top:62.4%;border:1px solid var(--accent);padding:1.4cqh 1.5cqw;opacity:0;z-index:2}
+        #f5 .res2 .s{font-family:'JB',monospace;font-size:1.62cqw;color:var(--paper);white-space:nowrap}
+        #f5 .res2 .c{font-family:'JB',monospace;font-size:1.5cqw;color:var(--accent);margin-top:.9cqh;white-space:nowrap}
+      </style>
+
+      <div id="f5" data-composition-id="frame-05" data-width="1920" data-height="1080" data-duration="46.881">
+        <div id="f5-clip" class="clip" data-start="0" data-duration="46.881" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f5-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.14</span><span class="r">05 — 08</span></div>
+            <div class="rule" id="f5-rule"></div>
+            <div class="h" id="f5-title">跨过去</div>
+
+            <div class="seam" id="f5-seam"></div>
+
+            <div class="req" id="f5-req"><span class="m">POST</span> /api/fileReferences/list</div>
+
+            <div class="go" id="f5-go"></div>
+            <div class="gohead" id="f5-gohead"></div>
+
+            <div class="step a" id="f5-s1"><span class="t">lookup agent</span></div>
+            <div class="vlink a" id="f5-v1"></div>
+            <div class="step b" id="f5-s2"><span class="t">resolve</span></div>
+            <div class="vlink b" id="f5-v2"></div>
+            <div class="step c" id="f5-s3"><span class="t">fileReferences.list</span></div>
+
+            <div class="back" id="f5-back"></div>
+
+            <div class="res" id="f5-ok"><div class="s">200 ok</div></div>
+            <div class="res2" id="f5-fail">
+              <div class="s">200 ok</div>
+              <div class="c">session/not-found</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f5");
+          if (!root) return;
+          var DUR = 46.881;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 说这么多，不如真发一发。
+          tl.fromTo(q("#f5-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f5-title"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: P }, 0.1);
+          tl.fromTo(q("#f5-seam"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .9, ease: P }, 0.3);
+          // 2.26 现在对这台机器上跑着的那一半，发一个真调用。
+          tl.fromTo(q("#f5-req"), { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: .55, ease: P }, 2.26);
+          // 6.17 这一组入口叫文件引用，只有一个动作：列候选路径。
+          // 11.19 我只发一个会话编号，和一段路径。
+          // 14.29 请求跨过那条线进到左边
+          tl.fromTo(q("#f5-go"), { scaleX: 0 }, { scaleX: 1, duration: .7, ease: P }, 14.29);
+          tl.fromTo(q("#f5-gohead"), { opacity: 0 }, { opacity: 1, duration: .3, ease: P }, 14.9);
+          // 先拿编号把那件东西从柜台取回来
+          tl.fromTo(q("#f5-s1"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 16.4);
+          tl.fromTo(q("#f5-v1"), { scaleY: 0 }, { scaleY: 1, duration: .3, ease: P }, 17.3);
+          tl.fromTo(q("#f5-s2"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 17.9);
+          tl.fromTo(q("#f5-v2"), { scaleY: 0 }, { scaleY: 1, duration: .3, ease: P }, 18.8);
+          // 才真的去做那件事，返回一串候选路径。
+          tl.fromTo(q("#f5-s3"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 19.4);
+          tl.fromTo(q("#f5-back"), { scaleX: 0 }, { scaleX: 1, duration: .7, ease: P }, 21.2);
+          tl.fromTo(q("#f5-ok"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .55, ease: P }, 22.4);
+          // 23.90 同一个入口，编号换成一个不存在的，返回的状态还是成功——两百。
+          // 成功框一直留到切换前，再上移让位——否则右边会空六秒
+          tl.to(q("#f5-ok"), { y: -26, opacity: 0, duration: .5, ease: "power2.inOut" }, 30.35);
+          // 30.97 回来的是一封信。
+          // 32.47 信封上印着成功，拆开，里面写的是失败。
+          tl.fromTo(q("#f5-fail"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .55, ease: P }, 30.97);
+          // 42.05 信封里有一个码：会话，斜杠，没找到。
+          tl.to(q("#f5-fail .c"), { color: "#4D6BFE", duration: .5, ease: P }, 42.05);
+
+          tl.fromTo(q("#f5-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

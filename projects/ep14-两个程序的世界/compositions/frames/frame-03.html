@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-03 · 打包时就拦下</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f3{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f3 *{box-sizing:border-box;margin:0;padding:0}
+        #f3 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f3 .plane{position:absolute;inset:0}
+        #f3 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f3 .chrome .r{color:var(--muted)}
+        #f3 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f3 .h{position:absolute;left:6cqw;top:12.6%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f3 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+
+        /* 六行报错：从上到下逐行落下，每行左边一个细叉 */
+        #f3 .rows{position:absolute;left:6cqw;right:6cqw;top:30.5%}
+        #f3 .r{display:flex;align-items:baseline;gap:1.1cqw;padding:.86cqh 0;opacity:0}
+        #f3 .r .x{flex:0 0 auto;font-family:'JB',monospace;font-size:1.5cqw;color:var(--line2);line-height:1}
+        #f3 .r .t{font-family:'JB',monospace;font-size:1.52cqw;color:var(--paper);line-height:1.35;white-space:nowrap}
+        #f3 .r .t em{font-style:normal;color:var(--muted)}
+
+        #f3 .tail{position:absolute;right:6cqw;top:30.5%;font-size:1.9cqw;color:var(--accent);font-weight:600;
+          white-space:nowrap;opacity:0}
+      </style>
+
+      <div id="f3" data-composition-id="frame-03" data-width="1920" data-height="1080" data-duration="35.112">
+        <div id="f3-clip" class="clip" data-start="0" data-duration="35.112" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f3-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.14</span><span class="r">03 — 08</span></div>
+            <div class="rule" id="f3-rule"></div>
+            <div class="h" id="f3-title">打包时就拦下</div>
+
+            <div class="rows">
+              <div class="r" id="f3-r1"><span class="x">×</span><span class="t">generic Remote methods are not supported</span></div>
+              <div class="r" id="f3-r2"><span class="x">×</span><span class="t">Remote parameters must use identifier bindings</span></div>
+              <div class="r" id="f3-r3"><span class="x">×</span><span class="t">Remote parameters cannot be rest parameters</span></div>
+              <div class="r" id="f3-r4"><span class="x">×</span><span class="t">Remote parameters cannot have default values</span></div>
+              <div class="r" id="f3-r5"><span class="x">×</span><span class="t">Remote cancellation must use a parameter named signal</span></div>
+              <div class="r" id="f3-r6"><span class="x">×</span><span class="t">non-JSON class parameter Agent requires a TypertLookupMap entry</span></div>
+            </div>
+
+            <div class="tail" id="f3-tail">打包的时候，不是调用的时候</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f3");
+          if (!root) return;
+          var DUR = 35.112;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 凭什么敢说一定对得上？
+          tl.fromTo(q("#f3-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f3-title"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: P }, 0.1);
+          // 2.28 有一类写法，打包时就被拦下来了。
+          // 5.27 拦的标准只有一条：凡是到调用那一刻才决定的，都不许。
+          // 10.15 类型要到调用才定的，不许——「什么类型都能收」听着最灵活，也最先被拦。
+          tl.fromTo(q("#f3-r1"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 10.15);
+          // 17.59 值要到调用才补的，不许。
+          tl.fromTo(q("#f3-r2"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 12.6);
+          // 20.61 数量要到调用才变的，也不许。
+          tl.fromTo(q("#f3-r3"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 14.9);
+          tl.fromTo(q("#f3-r4"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 17.59);
+          tl.fromTo(q("#f3-r5"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 20.61);
+          // 23.98 另一边发请求前，就得把每个参数的名字和位置写死——它没有你的机器，猜不出来。
+          tl.fromTo(q("#f3-r6"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: P }, 23.98);
+          // 31.16 屏幕上那六行英文，就是它拦下来时说的话。
+          tl.fromTo(q("#f3-tail"), { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: .55, ease: P }, 31.16);
+
+          tl.fromTo(q("#f3-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-03"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
