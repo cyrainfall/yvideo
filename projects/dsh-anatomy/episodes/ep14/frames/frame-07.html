@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>frame-07 · 不冒充</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face{font-family:'Inter';src:url('../../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        @font-face{font-family:'JB';src:url('../../assets/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+        #f7{--canvas:#0A0B0D;--line:#232833;--line2:#39404E;--text:#EDEAE3;--muted:#9BA2AD;--faint:#5B6370;
+          --accent:#4D6BFE;--paper:#E9E4D8;
+          position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size;
+          background:transparent;font-family:'Inter',sans-serif}
+        #f7 *{box-sizing:border-box;margin:0;padding:0}
+        #f7 .ground{position:absolute;inset:0;background:var(--canvas)}
+        #f7 .plane{position:absolute;inset:0}
+        #f7 .chrome{position:absolute;left:6cqw;right:6cqw;top:5.4cqw;display:flex;justify-content:space-between;
+          font-family:'JB',monospace;font-size:1.0cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+        #f7 .chrome .r{color:var(--muted)}
+        #f7 .rule{position:absolute;left:6cqw;right:6cqw;top:6.5cqw;height:1px;background:var(--line);transform-origin:0 50%;transform:scaleX(0)}
+        #f7 .h{position:absolute;left:6cqw;top:12.6%;font-weight:800;font-size:4.9cqw;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+        #f7 .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);opacity:.42;
+          transform-origin:0 50%;transform:scaleX(0)}
+
+        /* 上半：不存在的入口 → 空框（虚线，没有信封） */
+        #f7 .req{position:absolute;left:6cqw;top:30%;font-family:'JB',monospace;font-size:1.58cqw;
+          color:var(--paper);white-space:nowrap;opacity:0}
+        #f7 .req .m{color:var(--accent)}
+        #f7 .arrow{position:absolute;left:40.4cqw;top:31.4%;width:6.4cqw;height:1px;background:var(--line2);
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f7 .void{position:absolute;left:48cqw;top:26.4%;width:20cqw;padding:2.0cqh 1.6cqw;
+          border:1px dashed var(--line2);opacity:0}
+        #f7 .void .big{font-family:'JB',monospace;font-weight:700;font-size:3.4cqw;color:var(--text);line-height:1}
+        #f7 .void .sm{font-family:'JB',monospace;font-size:1.5cqw;color:var(--muted);margin-top:.9cqh}
+
+        /* 下半：流走另一个通道 → 101 */
+        #f7 .mux{position:absolute;left:6cqw;top:56%;font-family:'JB',monospace;font-size:1.58cqw;
+          color:var(--paper);white-space:nowrap;opacity:0}
+        #f7 .mux .m{color:var(--accent)}
+        #f7 .arrow2{position:absolute;left:40.4cqw;top:57.4%;width:6.4cqw;height:1px;background:var(--line2);
+          transform-origin:0 50%;transform:scaleX(0)}
+        #f7 .up{position:absolute;left:48cqw;top:52.4%;padding:1.6cqh 1.4cqw;border:1px solid var(--accent);opacity:0}
+        #f7 .up .n{font-family:'JB',monospace;font-weight:700;font-size:2.6cqw;color:var(--accent);line-height:1}
+        #f7 .up .w{font-family:'JB',monospace;font-size:1.5cqw;color:var(--muted);margin-top:.8cqh}
+
+        #f7 .foot{position:absolute;left:6cqw;top:79.5%;font-size:1.85cqw;color:var(--muted);opacity:0;white-space:nowrap}
+      </style>
+
+      <div id="f7" data-composition-id="frame-07" data-width="1920" data-height="1080" data-duration="23.211">
+        <div id="f7-clip" class="clip" data-start="0" data-duration="23.211" data-track-index="1">
+          <div class="ground"></div>
+          <div class="prog" id="f7-prog"></div>
+          <div class="plane">
+            <div class="chrome" data-layout-ignore><span>拆开 DSH / EP.14</span><span class="r">07 — 08</span></div>
+            <div class="rule" id="f7-rule"></div>
+            <div class="h" id="f7-title">不冒充</div>
+
+            <div class="req" id="f7-req"><span class="m">POST</span> /api/session/nosuch</div>
+            <div class="arrow" id="f7-arrow"></div>
+            <div class="void" id="f7-void">
+              <div class="big">404</div>
+              <div class="sm">not found</div>
+            </div>
+
+            <div class="mux" id="f7-mux"><span class="m">GET</span> /api/remote.mux</div>
+            <div class="arrow2" id="f7-arrow2"></div>
+            <div class="up" id="f7-up">
+              <div class="n">101</div>
+              <div class="w">WebSocket</div>
+            </div>
+
+            <div class="foot" id="f7-foot">不是远程调用的东西，不冒充远程调用</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var root = document.getElementById("f7");
+          if (!root) return;
+          var DUR = 23.211;
+          var q = function (s) { return root.querySelector(s); };
+          var tl = gsap.timeline({ paused: true });
+          var P = "power3.out";
+
+          // 0.00 还有一个反面。
+          tl.fromTo(q("#f7-rule"), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: .55, ease: P }, 0.0);
+          tl.fromTo(q("#f7-title"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: P }, 0.1);
+          // 1.19 随便编一个不存在的入口，打过去。
+          tl.fromTo(q("#f7-req"), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: .5, ease: P }, 1.19);
+          tl.fromTo(q("#f7-arrow"), { scaleX: 0 }, { scaleX: 1, duration: .45, ease: P }, 2.2);
+          // 3.98 回来的不是信封，只是一段纯文本：没找到。
+          tl.fromTo(q("#f7-void"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .55, ease: P }, 3.98);
+          // 8.18 不是远程调用的东西，不冒充远程调用。
+          tl.fromTo(q("#f7-foot"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .55, ease: P }, 8.18);
+          // 11.57 流我也打过一次。
+          tl.fromTo(q("#f7-mux"), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: .5, ease: P }, 11.57);
+          tl.fromTo(q("#f7-arrow2"), { scaleX: 0 }, { scaleX: 1, duration: .45, ease: P }, 12.5);
+          // 13.08 它不回信封，它回一个状态：一百零一——意思是：这条线，接上了。
+          tl.fromTo(q("#f7-up"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .55, ease: P }, 13.08);
+          // 19.78 哪条路该走哪条，边界是画死的。
+          tl.to(q("#f7-void"), { borderColor: "#39404E", duration: .6, ease: P }, 19.78);
+
+          tl.fromTo(q("#f7-prog"), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["frame-07"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

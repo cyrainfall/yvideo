@@ -1,0 +1,1330 @@
+[
+  {
+    "id": "caption-group-0",
+    "frame": 1,
+    "start": 0.0,
+    "end": 2.476,
+    "text": "前面几集都在讲一个程序里的事。",
+    "words": [
+      {
+        "id": "caption-word-0-0",
+        "text": "前面几集都在讲一个程序里的事。",
+        "start": 0.0,
+        "end": 2.256,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-1",
+    "frame": 1,
+    "start": 2.476,
+    "end": 10.579,
+    "text": "这一集是两个程序——不是同一个跑在两处，是两份，各自打包，各自检查。",
+    "words": [
+      {
+        "id": "caption-word-1-0",
+        "text": "这一集是两个程序——不是同一个跑在两处，是两份，各自打包，各自检查。",
+        "start": 2.476,
+        "end": 10.359,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-2",
+    "frame": 1,
+    "start": 10.579,
+    "end": 13.498,
+    "text": "左边能看见八千五百四十一个文件。",
+    "words": [
+      {
+        "id": "caption-word-2-0",
+        "text": "左边能看见八千五百四十一个文件。",
+        "start": 10.579,
+        "end": 13.278,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-3",
+    "frame": 1,
+    "start": 13.498,
+    "end": 17.519,
+    "text": "右边三千五百一十五个，差了将近两倍半。",
+    "words": [
+      {
+        "id": "caption-word-3-0",
+        "text": "右边三千五百一十五个，差了将近两倍半。",
+        "start": 13.498,
+        "end": 17.299,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-4",
+    "frame": 1,
+    "start": 17.519,
+    "end": 20.869,
+    "text": "浏览器那一半，看不见服务端那堆依赖。",
+    "words": [
+      {
+        "id": "caption-word-4-0",
+        "text": "浏览器那一半，看不见服务端那堆依赖。",
+        "start": 17.519,
+        "end": 20.649,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-5",
+    "frame": 1,
+    "start": 20.869,
+    "end": 23.803,
+    "text": "而最外层那份配置，是故意空着的。",
+    "words": [
+      {
+        "id": "caption-word-5-0",
+        "text": "而最外层那份配置，是故意空着的。",
+        "start": 20.869,
+        "end": 23.583,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-6",
+    "frame": 1,
+    "start": 23.803,
+    "end": 27.356,
+    "text": "它的注释写着：别把这两份并成一份。",
+    "words": [
+      {
+        "id": "caption-word-6-0",
+        "text": "它的注释写着：别把这两份并成一份。",
+        "start": 23.803,
+        "end": 26.856,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-7",
+    "frame": 2,
+    "start": 27.356,
+    "end": 29.515,
+    "text": "那这两份程序靠什么对齐？",
+    "words": [
+      {
+        "id": "caption-word-7-0",
+        "text": "那这两份程序靠什么对齐？",
+        "start": 27.356,
+        "end": 29.295,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-8",
+    "frame": 2,
+    "start": 29.515,
+    "end": 33.134,
+    "text": "靠一份契约——两边都认的同一张单子。",
+    "words": [
+      {
+        "id": "caption-word-8-0",
+        "text": "靠一份契约——两边都认的同一张单子。",
+        "start": 29.515,
+        "end": 32.914,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-9",
+    "frame": 2,
+    "start": 33.134,
+    "end": 34.416,
+    "text": "单子怎么立？",
+    "words": [
+      {
+        "id": "caption-word-9-0",
+        "text": "单子怎么立？",
+        "start": 33.134,
+        "end": 34.196,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-10",
+    "frame": 2,
+    "start": 34.416,
+    "end": 37.365,
+    "text": "给动作加个标记，说它能远程调。",
+    "words": [
+      {
+        "id": "caption-word-10-0",
+        "text": "给动作加个标记，说它能远程调。",
+        "start": 34.416,
+        "end": 37.145,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-11",
+    "frame": 2,
+    "start": 37.365,
+    "end": 40.644,
+    "text": "仓库里这样的标记，两百六十四个。",
+    "words": [
+      {
+        "id": "caption-word-11-0",
+        "text": "仓库里这样的标记，两百六十四个。",
+        "start": 37.365,
+        "end": 40.424,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-12",
+    "frame": 2,
+    "start": 40.644,
+    "end": 41.674,
+    "text": "打包的时候",
+    "words": [
+      {
+        "id": "caption-word-12-0",
+        "text": "打包的时候",
+        "start": 40.644,
+        "end": 41.674,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-13",
+    "frame": 2,
+    "start": 41.674,
+    "end": 44.147,
+    "text": "就是把源码做成成品那一步",
+    "words": [
+      {
+        "id": "caption-word-13-0",
+        "text": "就是把源码做成成品那一步",
+        "start": 41.674,
+        "end": 44.147,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-14",
+    "frame": 2,
+    "start": 44.147,
+    "end": 45.796,
+    "text": "每个标记被读一遍",
+    "words": [
+      {
+        "id": "caption-word-14-0",
+        "text": "每个标记被读一遍",
+        "start": 44.147,
+        "end": 45.796,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-15",
+    "frame": 2,
+    "start": 45.796,
+    "end": 47.664,
+    "text": "长出同样多的入口。",
+    "words": [
+      {
+        "id": "caption-word-15-0",
+        "text": "长出同样多的入口。",
+        "start": 45.796,
+        "end": 47.444,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-16",
+    "frame": 2,
+    "start": 47.664,
+    "end": 53.673,
+    "text": "我数过一遍：源码里的，和生成出来的，一个不多一个不少。",
+    "words": [
+      {
+        "id": "caption-word-16-0",
+        "text": "我数过一遍：源码里的，和生成出来的，一个不多一个不少。",
+        "start": 47.664,
+        "end": 53.453,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-17",
+    "frame": 2,
+    "start": 53.673,
+    "end": 58.279,
+    "text": "入口长这样：一个名字，一道斜杠，一个动作。",
+    "words": [
+      {
+        "id": "caption-word-17-0",
+        "text": "入口长这样：一个名字，一道斜杠，一个动作。",
+        "start": 53.673,
+        "end": 58.059,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-18",
+    "frame": 2,
+    "start": 58.279,
+    "end": 62.847,
+    "text": "比如，文件引用，斜杠，列候选路径。",
+    "words": [
+      {
+        "id": "caption-word-18-0",
+        "text": "比如，文件引用，斜杠，列候选路径。",
+        "start": 58.279,
+        "end": 62.627,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-19",
+    "frame": 2,
+    "start": 62.847,
+    "end": 66.364,
+    "text": "这些入口里，绝大多数是一问一答",
+    "words": [
+      {
+        "id": "caption-word-19-0",
+        "text": "这些入口里，绝大多数是一问一答",
+        "start": 62.847,
+        "end": 66.364,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-20",
+    "frame": 2,
+    "start": 66.364,
+    "end": 68.876,
+    "text": "少数是流—不是一问一答",
+    "words": [
+      {
+        "id": "caption-word-20-0",
+        "text": "少数是流—不是一问一答",
+        "start": 66.364,
+        "end": 68.876,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-21",
+    "frame": 2,
+    "start": 68.876,
+    "end": 71.859,
+    "text": "是开着一条线一直往下推。",
+    "words": [
+      {
+        "id": "caption-word-21-0",
+        "text": "是开着一条线一直往下推。",
+        "start": 68.876,
+        "end": 71.639,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-22",
+    "frame": 2,
+    "start": 71.859,
+    "end": 74.826,
+    "text": "流不走这条路，后面单独说。",
+    "words": [
+      {
+        "id": "caption-word-22-0",
+        "text": "流不走这条路，后面单独说。",
+        "start": 71.859,
+        "end": 74.326,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-23",
+    "frame": 3,
+    "start": 74.826,
+    "end": 77.106,
+    "text": "凭什么敢说一定对得上？",
+    "words": [
+      {
+        "id": "caption-word-23-0",
+        "text": "凭什么敢说一定对得上？",
+        "start": 74.826,
+        "end": 76.886,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-24",
+    "frame": 3,
+    "start": 77.106,
+    "end": 80.096,
+    "text": "有一类写法，打包时就被拦下来了。",
+    "words": [
+      {
+        "id": "caption-word-24-0",
+        "text": "有一类写法，打包时就被拦下来了。",
+        "start": 77.106,
+        "end": 79.876,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-25",
+    "frame": 3,
+    "start": 80.096,
+    "end": 84.972,
+    "text": "拦的标准只有一条：凡是到调用那一刻才决定的，都不许。",
+    "words": [
+      {
+        "id": "caption-word-25-0",
+        "text": "拦的标准只有一条：凡是到调用那一刻才决定的，都不许。",
+        "start": 80.096,
+        "end": 84.752,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-26",
+    "frame": 3,
+    "start": 84.972,
+    "end": 92.417,
+    "text": "类型要到调用才定的，不许——「什么类型都能收」听着最灵活，也最先被拦。",
+    "words": [
+      {
+        "id": "caption-word-26-0",
+        "text": "类型要到调用才定的，不许——「什么类型都能收」听着最灵活，也最先被拦。",
+        "start": 84.972,
+        "end": 92.197,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-27",
+    "frame": 3,
+    "start": 92.417,
+    "end": 95.44,
+    "text": "值要到调用才补的，不许。",
+    "words": [
+      {
+        "id": "caption-word-27-0",
+        "text": "值要到调用才补的，不许。",
+        "start": 92.417,
+        "end": 95.22,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-28",
+    "frame": 3,
+    "start": 95.44,
+    "end": 98.141,
+    "text": "数量要到调用才变的，也不许。",
+    "words": [
+      {
+        "id": "caption-word-28-0",
+        "text": "数量要到调用才变的，也不许。",
+        "start": 95.44,
+        "end": 97.921,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-29",
+    "frame": 3,
+    "start": 98.141,
+    "end": 98.808,
+    "text": "为什么？",
+    "words": [
+      {
+        "id": "caption-word-29-0",
+        "text": "为什么？",
+        "start": 98.141,
+        "end": 98.588,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-30",
+    "frame": 3,
+    "start": 98.808,
+    "end": 100.285,
+    "text": "另一边发请求前",
+    "words": [
+      {
+        "id": "caption-word-30-0",
+        "text": "另一边发请求前",
+        "start": 98.808,
+        "end": 100.285,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-31",
+    "frame": 3,
+    "start": 100.285,
+    "end": 103.449,
+    "text": "就得把每个参数的名字和位置写死",
+    "words": [
+      {
+        "id": "caption-word-31-0",
+        "text": "就得把每个参数的名字和位置写死",
+        "start": 100.285,
+        "end": 103.449,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-32",
+    "frame": 3,
+    "start": 103.449,
+    "end": 105.99,
+    "text": "它没有你的机器，猜不出来。",
+    "words": [
+      {
+        "id": "caption-word-32-0",
+        "text": "它没有你的机器，猜不出来。",
+        "start": 103.449,
+        "end": 105.77,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-33",
+    "frame": 3,
+    "start": 105.99,
+    "end": 109.938,
+    "text": "屏幕上那六行英文，就是它拦下来时说的话。",
+    "words": [
+      {
+        "id": "caption-word-33-0",
+        "text": "屏幕上那六行英文，就是它拦下来时说的话。",
+        "start": 105.99,
+        "end": 109.438,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-34",
+    "frame": 4,
+    "start": 109.938,
+    "end": 111.945,
+    "text": "拦下来的，只是一半。",
+    "words": [
+      {
+        "id": "caption-word-34-0",
+        "text": "拦下来的，只是一半。",
+        "start": 109.938,
+        "end": 111.725,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-35",
+    "frame": 4,
+    "start": 111.945,
+    "end": 116.461,
+    "text": "左边那个动作，收的是东西本身——活的，会变的。",
+    "words": [
+      {
+        "id": "caption-word-35-0",
+        "text": "左边那个动作，收的是东西本身——活的，会变的。",
+        "start": 111.945,
+        "end": 116.241,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-36",
+    "frame": 4,
+    "start": 116.461,
+    "end": 121.442,
+    "text": "右边拿到的，是同一个动作，可手里只有一张号牌。",
+    "words": [
+      {
+        "id": "caption-word-36-0",
+        "text": "右边拿到的，是同一个动作，可手里只有一张号牌。",
+        "start": 116.461,
+        "end": 121.222,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-37",
+    "frame": 4,
+    "start": 121.442,
+    "end": 122.485,
+    "text": "像存包处。",
+    "words": [
+      {
+        "id": "caption-word-37-0",
+        "text": "像存包处。",
+        "start": 121.442,
+        "end": 122.265,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-38",
+    "frame": 4,
+    "start": 122.485,
+    "end": 128.768,
+    "text": "你把包递进去，换回一张号牌；另一边拿着号牌去柜台，把包取回来。",
+    "words": [
+      {
+        "id": "caption-word-38-0",
+        "text": "你把包递进去，换回一张号牌；另一边拿着号牌去柜台，把包取回来。",
+        "start": 122.485,
+        "end": 128.548,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-39",
+    "frame": 4,
+    "start": 128.768,
+    "end": 133.078,
+    "text": "号牌上只有一串字，包本身从不过这条线。",
+    "words": [
+      {
+        "id": "caption-word-39-0",
+        "text": "号牌上只有一串字，包本身从不过这条线。",
+        "start": 128.768,
+        "end": 132.858,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-40",
+    "frame": 4,
+    "start": 133.078,
+    "end": 135.722,
+    "text": "中间那一步，靠一张查找表。",
+    "words": [
+      {
+        "id": "caption-word-40-0",
+        "text": "中间那一步，靠一张查找表。",
+        "start": 133.078,
+        "end": 135.502,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-41",
+    "frame": 4,
+    "start": 135.722,
+    "end": 143.076,
+    "text": "全仓库这张表只登记三样东西：谁在做哪件事，哪个会话，哪些文件。",
+    "words": [
+      {
+        "id": "caption-word-41-0",
+        "text": "全仓库这张表只登记三样东西：谁在做哪件事，哪个会话，哪些文件。",
+        "start": 135.722,
+        "end": 142.856,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-42",
+    "frame": 4,
+    "start": 143.076,
+    "end": 145.461,
+    "text": "名字怎么变也写在登记里。",
+    "words": [
+      {
+        "id": "caption-word-42-0",
+        "text": "名字怎么变也写在登记里。",
+        "start": 143.076,
+        "end": 145.241,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-43",
+    "frame": 4,
+    "start": 145.461,
+    "end": 147.719,
+    "text": "比如左边叫工作区文件",
+    "words": [
+      {
+        "id": "caption-word-43-0",
+        "text": "比如左边叫工作区文件",
+        "start": 145.461,
+        "end": 147.719,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-44",
+    "frame": 4,
+    "start": 147.719,
+    "end": 150.428,
+    "text": "登记时给它写个线上的名字",
+    "words": [
+      {
+        "id": "caption-word-44-0",
+        "text": "登记时给它写个线上的名字",
+        "start": 147.719,
+        "end": 150.428,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-45",
+    "frame": 4,
+    "start": 150.428,
+    "end": 152.229,
+    "text": "工作区文件编号。",
+    "words": [
+      {
+        "id": "caption-word-45-0",
+        "text": "工作区文件编号。",
+        "start": 150.428,
+        "end": 152.009,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-46",
+    "frame": 4,
+    "start": 152.229,
+    "end": 154.655,
+    "text": "右边收到的，就叫这个。",
+    "words": [
+      {
+        "id": "caption-word-46-0",
+        "text": "右边收到的，就叫这个。",
+        "start": 152.229,
+        "end": 154.155,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-47",
+    "frame": 5,
+    "start": 154.655,
+    "end": 156.915,
+    "text": "说这么多，不如真发一发。",
+    "words": [
+      {
+        "id": "caption-word-47-0",
+        "text": "说这么多，不如真发一发。",
+        "start": 154.655,
+        "end": 156.695,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-48",
+    "frame": 5,
+    "start": 156.915,
+    "end": 160.828,
+    "text": "现在对这台机器上跑着的那一半，发一个真调用。",
+    "words": [
+      {
+        "id": "caption-word-48-0",
+        "text": "现在对这台机器上跑着的那一半，发一个真调用。",
+        "start": 156.915,
+        "end": 160.608,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-49",
+    "frame": 5,
+    "start": 160.828,
+    "end": 165.844,
+    "text": "这一组入口叫文件引用，只有一个动作：列候选路径。",
+    "words": [
+      {
+        "id": "caption-word-49-0",
+        "text": "这一组入口叫文件引用，只有一个动作：列候选路径。",
+        "start": 160.828,
+        "end": 165.624,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-50",
+    "frame": 5,
+    "start": 165.844,
+    "end": 168.94,
+    "text": "我只发一个会话编号，和一段路径。",
+    "words": [
+      {
+        "id": "caption-word-50-0",
+        "text": "我只发一个会话编号，和一段路径。",
+        "start": 165.844,
+        "end": 168.72,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-51",
+    "frame": 5,
+    "start": 168.94,
+    "end": 171.401,
+    "text": "请求跨过那条线进到左边",
+    "words": [
+      {
+        "id": "caption-word-51-0",
+        "text": "请求跨过那条线进到左边",
+        "start": 168.94,
+        "end": 171.401,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-52",
+    "frame": 5,
+    "start": 171.401,
+    "end": 174.756,
+    "text": "先拿编号把那件东西从柜台取回来",
+    "words": [
+      {
+        "id": "caption-word-52-0",
+        "text": "先拿编号把那件东西从柜台取回来",
+        "start": 171.401,
+        "end": 174.756,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-53",
+    "frame": 5,
+    "start": 174.756,
+    "end": 176.545,
+    "text": "才真的去做那件事",
+    "words": [
+      {
+        "id": "caption-word-53-0",
+        "text": "才真的去做那件事",
+        "start": 174.756,
+        "end": 176.545,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-54",
+    "frame": 5,
+    "start": 176.545,
+    "end": 178.555,
+    "text": "返回一串候选路径。",
+    "words": [
+      {
+        "id": "caption-word-54-0",
+        "text": "返回一串候选路径。",
+        "start": 176.545,
+        "end": 178.335,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-55",
+    "frame": 5,
+    "start": 178.555,
+    "end": 185.629,
+    "text": "同一个入口，编号换成一个不存在的，返回的状态还是成功——两百。",
+    "words": [
+      {
+        "id": "caption-word-55-0",
+        "text": "同一个入口，编号换成一个不存在的，返回的状态还是成功——两百。",
+        "start": 178.555,
+        "end": 185.409,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-56",
+    "frame": 5,
+    "start": 185.629,
+    "end": 187.122,
+    "text": "回来的是一封信。",
+    "words": [
+      {
+        "id": "caption-word-56-0",
+        "text": "回来的是一封信。",
+        "start": 185.629,
+        "end": 186.902,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-57",
+    "frame": 5,
+    "start": 187.122,
+    "end": 191.798,
+    "text": "信封上印着成功，拆开，里面写的是失败。",
+    "words": [
+      {
+        "id": "caption-word-57-0",
+        "text": "信封上印着成功，拆开，里面写的是失败。",
+        "start": 187.122,
+        "end": 191.578,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-58",
+    "frame": 5,
+    "start": 191.798,
+    "end": 196.705,
+    "text": "所有回话都装进同一种信封，只是里面写的不同。",
+    "words": [
+      {
+        "id": "caption-word-58-0",
+        "text": "所有回话都装进同一种信封，只是里面写的不同。",
+        "start": 191.798,
+        "end": 196.485,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-59",
+    "frame": 5,
+    "start": 196.705,
+    "end": 201.536,
+    "text": "信封里有一个码：会话，斜杠，没找到。",
+    "words": [
+      {
+        "id": "caption-word-59-0",
+        "text": "信封里有一个码：会话，斜杠，没找到。",
+        "start": 196.705,
+        "end": 201.036,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-60",
+    "frame": 6,
+    "start": 201.536,
+    "end": 203.85,
+    "text": "这些码，凑成一张码表。",
+    "words": [
+      {
+        "id": "caption-word-60-0",
+        "text": "这些码，凑成一张码表。",
+        "start": 201.536,
+        "end": 203.63,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-61",
+    "frame": 6,
+    "start": 203.85,
+    "end": 207.538,
+    "text": "失败不是一堆各自乱飞的东西，是一个码。",
+    "words": [
+      {
+        "id": "caption-word-61-0",
+        "text": "失败不是一堆各自乱飞的东西，是一个码。",
+        "start": 203.85,
+        "end": 207.318,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-62",
+    "frame": 6,
+    "start": 207.538,
+    "end": 211.809,
+    "text": "斜杠前面写是哪一块出的错，后面写错在哪。",
+    "words": [
+      {
+        "id": "caption-word-62-0",
+        "text": "斜杠前面写是哪一块出的错，后面写错在哪。",
+        "start": 207.538,
+        "end": 211.589,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-63",
+    "frame": 6,
+    "start": 211.809,
+    "end": 220.258,
+    "text": "我故意错了五次：少给一件，多给一件，给错类型，方法用错，信封写坏。",
+    "words": [
+      {
+        "id": "caption-word-63-0",
+        "text": "我故意错了五次：少给一件，多给一件，给错类型，方法用错，信封写坏。",
+        "start": 211.809,
+        "end": 220.038,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-64",
+    "frame": 6,
+    "start": 220.258,
+    "end": 225.296,
+    "text": "五次错法，只出来三个码——有两对撞在了同一个码上。",
+    "words": [
+      {
+        "id": "caption-word-64-0",
+        "text": "五次错法，只出来三个码——有两对撞在了同一个码上。",
+        "start": 220.258,
+        "end": 225.076,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-65",
+    "frame": 6,
+    "start": 225.296,
+    "end": 231.086,
+    "text": "全仓库的码都长这同一个形状——所以你读失败，只读那个码。",
+    "words": [
+      {
+        "id": "caption-word-65-0",
+        "text": "全仓库的码都长这同一个形状——所以你读失败，只读那个码。",
+        "start": 225.296,
+        "end": 230.586,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-66",
+    "frame": 7,
+    "start": 231.086,
+    "end": 232.274,
+    "text": "还有一个反面。",
+    "words": [
+      {
+        "id": "caption-word-66-0",
+        "text": "还有一个反面。",
+        "start": 231.086,
+        "end": 232.054,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-67",
+    "frame": 7,
+    "start": 232.274,
+    "end": 235.07,
+    "text": "随便编一个不存在的入口，打过去。",
+    "words": [
+      {
+        "id": "caption-word-67-0",
+        "text": "随便编一个不存在的入口，打过去。",
+        "start": 232.274,
+        "end": 234.85,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-68",
+    "frame": 7,
+    "start": 235.07,
+    "end": 239.27,
+    "text": "回来的不是信封，只是一段纯文本：没找到。",
+    "words": [
+      {
+        "id": "caption-word-68-0",
+        "text": "回来的不是信封，只是一段纯文本：没找到。",
+        "start": 235.07,
+        "end": 239.05,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-69",
+    "frame": 7,
+    "start": 239.27,
+    "end": 242.658,
+    "text": "不是远程调用的东西，不冒充远程调用。",
+    "words": [
+      {
+        "id": "caption-word-69-0",
+        "text": "不是远程调用的东西，不冒充远程调用。",
+        "start": 239.27,
+        "end": 242.438,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-70",
+    "frame": 7,
+    "start": 242.658,
+    "end": 244.166,
+    "text": "流我也打过一次。",
+    "words": [
+      {
+        "id": "caption-word-70-0",
+        "text": "流我也打过一次。",
+        "start": 242.658,
+        "end": 243.946,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-71",
+    "frame": 7,
+    "start": 244.166,
+    "end": 250.868,
+    "text": "它不回信封，它回一个状态：一百零一——意思是：这条线，接上了。",
+    "words": [
+      {
+        "id": "caption-word-71-0",
+        "text": "它不回信封，它回一个状态：一百零一——意思是：这条线，接上了。",
+        "start": 244.166,
+        "end": 250.648,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-72",
+    "frame": 7,
+    "start": 250.868,
+    "end": 254.297,
+    "text": "哪条路该走哪条，边界是画死的。",
+    "words": [
+      {
+        "id": "caption-word-72-0",
+        "text": "哪条路该走哪条，边界是画死的。",
+        "start": 250.868,
+        "end": 253.797,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-73",
+    "frame": 8,
+    "start": 254.297,
+    "end": 258.909,
+    "text": "这套契约是打包的时候写出来的，所以改它得按顺序。",
+    "words": [
+      {
+        "id": "caption-word-73-0",
+        "text": "这套契约是打包的时候写出来的，所以改它得按顺序。",
+        "start": 254.297,
+        "end": 258.689,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-74",
+    "frame": 8,
+    "start": 258.909,
+    "end": 261.865,
+    "text": "先只读源码把左边分析一遍",
+    "words": [
+      {
+        "id": "caption-word-74-0",
+        "text": "先只读源码把左边分析一遍",
+        "start": 258.909,
+        "end": 261.865,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-75",
+    "frame": 8,
+    "start": 261.865,
+    "end": 264.329,
+    "text": "再打包左边，再打包右边",
+    "words": [
+      {
+        "id": "caption-word-75-0",
+        "text": "再打包左边，再打包右边",
+        "start": 261.865,
+        "end": 264.329,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-76",
+    "frame": 8,
+    "start": 264.329,
+    "end": 267.505,
+    "text": "最后才是页面—浏览器那一半。",
+    "words": [
+      {
+        "id": "caption-word-76-0",
+        "text": "最后才是页面—浏览器那一半。",
+        "start": 264.329,
+        "end": 267.285,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-77",
+    "frame": 8,
+    "start": 267.505,
+    "end": 270.906,
+    "text": "顺序反了，右边拿到的还是上一版。",
+    "words": [
+      {
+        "id": "caption-word-77-0",
+        "text": "顺序反了，右边拿到的还是上一版。",
+        "start": 267.505,
+        "end": 270.686,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-78",
+    "frame": 8,
+    "start": 270.906,
+    "end": 272.72,
+    "text": "仓库里还留着证据",
+    "words": [
+      {
+        "id": "caption-word-78-0",
+        "text": "仓库里还留着证据",
+        "start": 270.906,
+        "end": 272.72,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-79",
+    "frame": 8,
+    "start": 272.72,
+    "end": 276.121,
+    "text": "四个包的源码没了，只剩打包的产物",
+    "words": [
+      {
+        "id": "caption-word-79-0",
+        "text": "四个包的源码没了，只剩打包的产物",
+        "start": 272.72,
+        "end": 276.121,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-80",
+    "frame": 8,
+    "start": 276.121,
+    "end": 279.742,
+    "text": "十五个入口还在，可它们的源头没了。",
+    "words": [
+      {
+        "id": "caption-word-80-0",
+        "text": "十五个入口还在，可它们的源头没了。",
+        "start": 276.121,
+        "end": 279.522,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-81",
+    "frame": 8,
+    "start": 279.742,
+    "end": 282.998,
+    "text": "改契约之前，先想清楚这条链。",
+    "words": [
+      {
+        "id": "caption-word-81-0",
+        "text": "改契约之前，先想清楚这条链。",
+        "start": 279.742,
+        "end": 282.778,
+        "key": false
+      }
+    ]
+  },
+  {
+    "id": "caption-group-82",
+    "frame": 8,
+    "start": 282.998,
+    "end": 287.64000000000004,
+    "text": "至于线的另一头，浏览器那一半自己怎么长——那是下一集。",
+    "words": [
+      {
+        "id": "caption-word-82-0",
+        "text": "至于线的另一头，浏览器那一半自己怎么长——那是下一集。",
+        "start": 282.998,
+        "end": 287.29,
+        "key": false
+      }
+    ]
+  }
+]

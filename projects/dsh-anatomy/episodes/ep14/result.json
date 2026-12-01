@@ -1,0 +1,30 @@
+{
+  "episode": "ep14",
+  "title": "拆开 DSH EP14：两个程序的世界｜隔着一条线，它们凭什么对上话？",
+  "bvid": "BV1Mk1izJEoS",
+  "aid": 117711564704757,
+  "cid": 44082529155,
+  "tid": 231,
+  "category": "科技/计算机技术",
+  "declaration": "含AI生成内容",
+  "declaration_id": 1,
+  "tags": [
+    "DeepSeek",
+    "DeepSeek Harness",
+    "源码解析",
+    "RPC",
+    "API网关",
+    "前后端分离",
+    "类型系统",
+    "TypeScript",
+    "AI Agent",
+    "编程"
+  ],
+  "video": "renders/ep14.mp4",
+  "cover": "publish/ep14/cover.png",
+  "duration_s": 288.52,
+  "submitted_at": "2026-12-01T22:43:01+08:00",
+  "ptime": 1796136181,
+  "state": -1,
+  "state_desc": "审核中"
+}
