@@ -30,7 +30,8 @@
         #f4 .side{position:absolute;top:27%;width:40cqw}
         #f4 .side.l{left:5.4cqw}
         #f4 .side.r{left:52.6cqw;width:42cqw}
-        #f4 .cl{font-family:'JB',monospace;font-size:1.5cqw;color:var(--paper);line-height:1.5;margin-top:1.5cqh;
+        #f4 .who{font-family:'Inter',sans-serif;font-size:1.5cqw;color:var(--faint);letter-spacing:.08em;opacity:0}
+        #f4 .cl{font-family:'JB',monospace;font-size:1.5cqw;color:var(--paper);line-height:1.5;margin-top:1.2cqh;
           white-space:nowrap;opacity:0}
         #f4 .cl2{font-family:'JB',monospace;font-size:1.5cqw;color:var(--paper);line-height:1.5;
           white-space:nowrap;opacity:0}
@@ -38,11 +39,11 @@
         #f4 .cl2 em{font-style:normal;color:var(--accent)}
 
         /* 唯一一次蓝线跨界：画在字下面，不穿字 */
-        #f4 .wline{position:absolute;top:37.9%;left:9.9cqw;width:42.7cqw;height:1px;background:var(--accent);
+        #f4 .wline{position:absolute;top:39.7%;left:9.9cqw;width:42.7cqw;height:1px;background:var(--accent);
           transform-origin:0 50%;transform:scaleX(0);opacity:.9}
-        #f4 .wris{position:absolute;width:1px;height:2.0cqh;background:var(--accent);transform-origin:50% 100%;transform:scaleY(0)}
-        #f4 .wris.l{left:9.9cqw;top:36.2%}
-        #f4 .wris.r{left:52.6cqw;top:36.2%}
+        #f4 .wris{position:absolute;width:1px;height:0.9cqh;background:var(--accent);transform-origin:50% 100%;transform:scaleY(0)}
+        #f4 .wris.l{left:9.9cqw;top:38.8%}
+        #f4 .wris.r{left:52.6cqw;top:38.8%}
 
         /* 三个键的小表 */
         #f4 .tbl{position:absolute;left:6cqw;top:51%;border-top:1px solid var(--line2);padding-top:1.3cqh}
@@ -71,10 +72,12 @@
             <div class="seam" id="f4-seam"></div>
 
             <div class="side l">
+              <div class="who" id="f4-who-l">服务端</div>
               <div class="cl" id="f4-c-l1">list(</div>
               <div class="cl2" id="f4-c-l2">agent: Agent,</div>
             </div>
             <div class="side r">
+              <div class="who" id="f4-who-r">浏览器</div>
               <div class="cl" id="f4-c-r1">'fileReferences/list': (<br>agentId: SessionId,<br>query: string, signal?: AbortSignal)</div>
             </div>
 
@@ -110,9 +113,11 @@
           tl.fromTo(q("#f4-title"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: P }, 0.1);
           tl.fromTo(q("#f4-seam"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .9, ease: P }, 0.4);
           // 2.01 左边那个动作，收的是东西本身——活的，会变的。
+          tl.fromTo(q("#f4-who-l"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 2.01);
           tl.fromTo(q("#f4-c-l1"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 2.4);
           tl.fromTo(q("#f4-c-l2"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 3.1);
           // 6.52 右边拿到的，是同一个动作，可手里只有一张号牌。
+          tl.fromTo(q("#f4-who-r"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 6.52);
           tl.fromTo(q("#f4-c-r1"), { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: .5, ease: P }, 6.9);
           // 11.50 像存包处。
           // 12.55 你把包递进去，换回一张号牌；另一边拿着号牌去柜台，把包取回来。

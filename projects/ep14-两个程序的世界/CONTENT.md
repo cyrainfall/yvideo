@@ -36,9 +36,9 @@
 |---|---|---|---|
 | f01-01 | 标题 | 两个尺寸 | 文案 |
 | f01-02 | 数据 | 8541 | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f01-03 | 标注 | 左边那一份 | 文案 |
+| f01-03 | 标注 | 服务端那一份 | 文案 |
 | f01-04 | 数据 | 3515 | 采集:demo/receipts-s2/E08-remote/sources.txt |
-| f01-05 | 标注 | 右边那一份 | 文案 |
+| f01-05 | 标注 | 浏览器那一份 | 文案 |
 | f01-06 | 代码 | "files": [] | 文件:tsconfig.json:10 |
 | f01-07 | 代码 | NEVER flatten this solution into a | 采集:demo/receipts-s2/E08-remote/sources.txt |
 | f01-08 | 标注 | tsconfig.json | 文案 |
@@ -88,6 +88,8 @@
 | f04-07 | 代码 | session: TypertLookup<Session, SessionId> | 文件:packages/core/session/src/index.ts:99 |
 | f04-08 | 代码 | workspaceFileScope: TypertLookup<WorkspaceFileScope, SessionId> | 文件:packages/api/workspace-files/src/index.ts:95 |
 | f04-09 | 代码 | wire: 'workspaceFileScopeId', | 文件:packages/api/workspace-files/src/index.ts:244 |
+| f04-10 | 标注 | 服务端 | 文案 |
+| f04-11 | 标注 | 浏览器 | 文案 |
 
 ## F5 跨过去
 
@@ -101,6 +103,8 @@
 | f05-06 | 代码 | 200 ok | 采集:demo/receipts-s2/E08-remote/capture.txt |
 | f05-07 | 代码 | session/not-found | 采集:demo/receipts-s2/E08-remote/capture.txt |
 | f05-08 | 代码 | 200 ok | 采集:demo/receipts-s2/E08-remote/capture.txt |
+| f05-09 | 标注 | 浏览器 | 文案 |
+| f05-10 | 标注 | 服务端 | 文案 |
 
 ## F6 失败只有一个形状
 

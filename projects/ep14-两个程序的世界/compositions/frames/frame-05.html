@@ -26,6 +26,10 @@
           transform-origin:0 50%;transform:scaleX(0)}
         #f5 .seam{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line2);transform-origin:50% 0;transform:scaleY(0);z-index:1}
 
+        #f5 .who{position:absolute;font-size:1.5cqw;color:var(--faint);letter-spacing:.08em;opacity:0;z-index:2}
+        #f5 .who.r{left:52.6cqw;top:25.6%}
+        #f5 .who.l{left:6cqw;top:36.0%}
+
         /* 右侧 Client：请求行 */
         #f5 .req{position:absolute;left:52.6cqw;top:29%;font-family:'JB',monospace;font-size:1.62cqw;
           color:var(--paper);white-space:nowrap;opacity:0;z-index:2}
@@ -70,11 +74,13 @@
 
             <div class="seam" id="f5-seam"></div>
 
+            <div class="who r" id="f5-who-r">浏览器</div>
             <div class="req" id="f5-req"><span class="m">POST</span> /api/fileReferences/list</div>
 
             <div class="go" id="f5-go"></div>
             <div class="gohead" id="f5-gohead"></div>
 
+            <div class="who l" id="f5-who-l">服务端</div>
             <div class="step a" id="f5-s1"><span class="t">lookup agent</span></div>
             <div class="vlink a" id="f5-v1"></div>
             <div class="step b" id="f5-s2"><span class="t">resolve</span></div>
@@ -106,13 +112,15 @@
           tl.fromTo(q("#f5-title"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: P }, 0.1);
           tl.fromTo(q("#f5-seam"), { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .9, ease: P }, 0.3);
           // 2.26 现在对这台机器上跑着的那一半，发一个真调用。
-          tl.fromTo(q("#f5-req"), { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: .55, ease: P }, 2.26);
+          tl.fromTo(q("#f5-who-r"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 2.26);
+          tl.fromTo(q("#f5-req"), { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: .55, ease: P }, 2.6);
           // 6.17 这一组入口叫文件引用，只有一个动作：列候选路径。
           // 11.19 我只发一个会话编号，和一段路径。
           // 14.29 请求跨过那条线进到左边
           tl.fromTo(q("#f5-go"), { scaleX: 0 }, { scaleX: 1, duration: .7, ease: P }, 14.29);
           tl.fromTo(q("#f5-gohead"), { opacity: 0 }, { opacity: 1, duration: .3, ease: P }, 14.9);
           // 先拿编号把那件东西从柜台取回来
+          tl.fromTo(q("#f5-who-l"), { opacity: 0 }, { opacity: 1, duration: .5, ease: P }, 15.6);
           tl.fromTo(q("#f5-s1"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 16.4);
           tl.fromTo(q("#f5-v1"), { scaleY: 0 }, { scaleY: 1, duration: .3, ease: P }, 17.3);
           tl.fromTo(q("#f5-s2"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: P }, 17.9);
